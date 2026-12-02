@@ -75,6 +75,15 @@ def test_a_disabled_type_is_skipped(tmp_path, types, expected):
     ]
 
 
+def test_a_single_type_can_be_given_as_a_string(tmp_path):
+    text = "ཅ་ག་ཀ།"
+
+    result = normalize_with(tmp_path, text, ONE_ENTRY_PER_TYPE, types="archaic")
+
+    assert result.text == "ཅ་ང་ཀ།"
+    assert [r.replacement_type for r in result.change_log] == ["archaic"]
+
+
 def test_passes_run_in_the_fixed_order_whatever_order_types_are_given(tmp_path):
     # Each pass rewrites what the pass before it wrote: ཀ → ག → ཅ → ཆ. Run in
     # any other order, the chain would stop early.

@@ -103,7 +103,7 @@ def test_types_limits_the_replacement_types(tmp_path):
             "--changes",
             str(changes),
             "--types",
-            "abbreviation,variant-spelling",
+            "abbreviation, variant-spelling ",
             *lexicon_options(tmp_path, ONE_ENTRY_PER_TYPE),
             "--replace",
         ]
@@ -171,6 +171,19 @@ def test_an_unknown_type_is_an_error_and_nothing_is_written(tmp_path, capsys):
     assert "unknown replacement type: 'abbreviations'" in capsys.readouterr().err
     assert not out.exists()
     assert not changes.exists()
+
+
+def test_an_empty_type_is_an_error(tmp_path, capsys):
+    source = write_input(tmp_path, "ཐཾད་")
+    out = tmp_path / "out.txt"
+
+    status = main(
+        ["normalize", str(source), "-o", str(out), "--types", "abbreviation, ,archaic"]
+    )
+
+    assert status != 0
+    assert "unknown replacement type: ''" in capsys.readouterr().err
+    assert not out.exists()
 
 
 def test_a_missing_input_file_is_an_error(tmp_path, capsys):

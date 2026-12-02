@@ -57,7 +57,10 @@ def _run_normalize(args: argparse.Namespace) -> int:
         for t in REPLACEMENT_TYPES
         if (path := getattr(args, _lexicon_dest(t))) is not None
     }
-    types = REPLACEMENT_TYPES if args.types is None else args.types.split(",")
+    if args.types is None:
+        types = REPLACEMENT_TYPES
+    else:
+        types = tuple(t.strip() for t in args.types.split(","))
     try:
         # newline="" everywhere: line endings pass through unchanged.
         with open(args.input, encoding="utf-8", newline="") as f:

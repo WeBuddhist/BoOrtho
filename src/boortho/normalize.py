@@ -25,15 +25,16 @@ class NormalizationResult:
 
 def normalize(
     text: str,
-    types: Iterable[str] = REPLACEMENT_TYPES,
+    types: str | Iterable[str] = REPLACEMENT_TYPES,
     lexicons: Mapping[str, LexiconPath] | None = None,
     replace: bool = False,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
-    `types` are the enabled replacement types. `lexicons` maps a replacement
-    type to a user lexicon file, which extends the bundled lexicon (the user's
-    entry wins on a clash of source), or is used alone when `replace` is set.
+    `types` are the enabled replacement types, or a single type as a string.
+    `lexicons` maps a replacement type to a user lexicon file, which extends
+    the bundled lexicon (the user's entry wins on a clash of source), or is
+    used alone when `replace` is set.
 
     Each enabled type runs as one pass, in the fixed order of
     REPLACEMENT_TYPES, on the previous pass's output. Every change-log record
@@ -43,7 +44,7 @@ def normalize(
     Every user lexicon given is loaded, even for a disabled type, so a missing
     or broken file is always an error.
     """
-    enabled = list(types)
+    enabled = [types] if isinstance(types, str) else list(types)
     lexicons = dict(lexicons or {})
     for replacement_type in [*enabled, *lexicons]:
         if replacement_type not in REPLACEMENT_TYPES:
