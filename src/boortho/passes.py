@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from boortho.canonical import CanonicalText
-from boortho.changelog import APPLIED
+from boortho.changelog import APPLIED, SUGGESTED
 from boortho.lexicon import Entry
 from boortho.matching import Matcher
 
@@ -31,7 +31,8 @@ def run_pass(text: str, matcher: Matcher) -> PassResult:
     """Match `text` against one type's lexicon and rewrite the matches.
 
     Everything outside an applied match is copied unchanged. The target is
-    inserted as written in the lexicon.
+    inserted as written in the lexicon. A match of an ambiguous entry is
+    recorded as suggested and its span is left as it is.
     """
     canonical = CanonicalText.of(text)
     matches = []
@@ -39,7 +40,8 @@ def run_pass(text: str, matcher: Matcher) -> PassResult:
     copied_to = 0
     for match in matcher.find(canonical.text):
         start, end = canonical.original_span(match.start, match.end)
-        status = APPLIED  # every match is applied; a suggestion leaves the text as is
+        # An ambiguous entry is only suggested: the text keeps its source form.
+        status = SUGGESTED if match.entry.ambiguous else APPLIED
         matches.append(PassMatch(start, end, text[start:end], match.entry, status))
         if status == APPLIED:
             pieces.append(text[copied_to:start])
