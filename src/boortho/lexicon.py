@@ -79,6 +79,11 @@ def bundled_lexicon_file(replacement_type: str) -> Traversable:
 
 
 def load_bundled_lexicon(replacement_type: str) -> Lexicon:
+    """Load the bundled lexicon for a replacement type from the package.
+
+    Its name is `boortho/lexicons/<file name>`, the same wherever the package
+    is installed.
+    """
     resource = bundled_lexicon_file(replacement_type)
     name = f"boortho/lexicons/{resource.name}"
     return parse_lexicon(read_lexicon_file(resource), name)
