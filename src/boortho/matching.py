@@ -22,8 +22,12 @@ def tokenize(text: str) -> list[tuple[int, int]]:
 
 
 @dataclass(frozen=True)
-class Match:
-    """An entry matched at [start, end) of the canonical text."""
+class CanonicalMatch:
+    """An entry matched in the canonical text.
+
+    [start, end) are offsets into the canonical text the matcher scanned, not
+    into the text being normalized; a pass maps them back (see `PassMatch`).
+    """
 
     start: int
     end: int
@@ -51,7 +55,7 @@ class Matcher:
             first: sorted(counts, reverse=True) for first, counts in lengths.items()
         }
 
-    def find(self, text: str) -> list[Match]:
+    def find(self, text: str) -> list[CanonicalMatch]:
         """Scan canonical `text` left to right; the longest match wins."""
         spans = tokenize(text)
         tokens = [text[s:e] for s, e in spans]
@@ -62,7 +66,9 @@ class Matcher:
                 after = i + count
                 entry = self._entries.get(tuple(tokens[i:after]))
                 if entry is not None:
-                    matches.append(Match(spans[i][0], spans[after - 1][1], entry))
+                    matches.append(
+                        CanonicalMatch(spans[i][0], spans[after - 1][1], entry)
+                    )
                     i = after
                     break
             else:

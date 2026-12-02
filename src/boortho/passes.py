@@ -12,7 +12,13 @@ from boortho.matching import Matcher
 
 @dataclass(frozen=True)
 class PassMatch:
-    """A match in the pass's input text: [start, end) are offsets into it."""
+    """A match as one pass recorded it, in the pass's own input text.
+
+    [start, end) are offsets into the pass's input text (the previous pass's
+    output), `source` is the text found there and `status` says whether the
+    entry was applied or only suggested. `normalize` turns each into an `Edit`
+    for the origin map and a change-log record.
+    """
 
     start: int
     end: int
