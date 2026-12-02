@@ -246,6 +246,23 @@ def test_later_match_inside_a_widened_span_takes_the_whole_span(tmp_path):
     ]
 
 
+def test_suggestion_inside_an_earlier_replacement_links_to_it(tmp_path):
+    text = "ཀ་ཐཾད་ཀྱིས།"
+    lexicon_rows = {
+        "abbreviation": [("ཐཾད", "ཐམས་ཅད")],
+        "variant-spelling": [("ཅད", "ཅེད", "true")],
+    }
+
+    result = normalize_with(tmp_path, text, lexicon_rows)
+
+    assert result.text == "ཀ་ཐམས་ཅད་ཀྱིས།"
+    assert records(result) == [
+        (1, 2, 5, "ཐཾད", "ཐམས་ཅད", None),
+        (2, 2, 5, "ཅད", "ཅེད", 1),
+    ]
+    assert [r.status for r in result.change_log] == ["applied", "suggested"]
+
+
 ABBREVIATIONS = "boortho/lexicons/abbreviation.tsv"
 ARCHAIC = "boortho/lexicons/archaic.tsv"
 VARIANT_SPELLINGS = "boortho/lexicons/variant_spelling.tsv"
