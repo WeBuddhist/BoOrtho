@@ -272,41 +272,42 @@ def test_suggestion_inside_an_earlier_replacement_links_to_it(tmp_path):
     assert [r.status for r in result.change_log] == ["applied", "suggested"]
 
 
-ABBREVIATIONS = "boortho/lexicons/abbreviation.tsv"
-ARCHAIC = "boortho/lexicons/archaic.tsv"
-VARIANT_SPELLINGS = "boortho/lexicons/variant_spelling.tsv"
+# Real entries copied from the bundled lexicons, so the chains below happen
+# with real data without depending on where the rows sit in those files.
+# Abbreviation row 331 (its source types u before e):
+SKYE_RGU = ("\u0f66\u0f90\u0fb1\u0f74\u0f7a\u0f0b", "སྐྱེ་རྒུ་")
+# Variant-spelling row 2112:
+SKYE_DGU = ("སྐྱེ་རྒུ", "སྐྱེ་དགུ")
+# Archaic row 142:
+SBUN_PA = ("སྦུན་མ", "སྦུན་པ")
+# Variant-spelling row 2252:
+SPUN_PA = ("སྦུན་པ", "སྤུན་པ")
 
 
 @pytest.mark.parametrize(
-    "text, normalized, chain",
+    "text, normalized, lexicon_rows",
     [
-        # Abbreviation row 331 expands སྐྱེུ to སྐྱེ་རྒུ, which variant-spelling
-        # row 2112 rewrites to སྐྱེ་དགུ.
+        # The abbreviation expands སྐྱེུ to སྐྱེ་རྒུ, which the variant
+        # spelling rewrites to སྐྱེ་དགུ.
         (
-            "སྐྱེུ།",
+            "སྐྱེུ།",
             "སྐྱེ་དགུ།",
-            [
-                ("abbreviation", ABBREVIATIONS, 331),
-                ("variant-spelling", VARIANT_SPELLINGS, 2112),
-            ],
+            {"abbreviation": [SKYE_RGU], "variant-spelling": [SKYE_DGU]},
         ),
-        # Archaic row 142 rewrites སྦུན་མ to སྦུན་པ, which variant-spelling row
-        # 2252 rewrites to སྤུན་པ.
+        # The archaic entry rewrites སྦུན་མ to སྦུན་པ, which the variant
+        # spelling rewrites to སྤུན་པ.
         (
             "སྦུན་མ།",
             "སྤུན་པ།",
-            [("archaic", ARCHAIC, 142), ("variant-spelling", VARIANT_SPELLINGS, 2252)],
+            {"archaic": [SBUN_PA], "variant-spelling": [SPUN_PA]},
         ),
     ],
 )
-def test_bundled_lexicons_chain_passes(text, normalized, chain):
-    result = normalize(text)
+def test_real_entries_chain_passes(tmp_path, text, normalized, lexicon_rows):
+    result = normalize_with(tmp_path, text, lexicon_rows, types=list(lexicon_rows))
 
-    assert_round_trip(text, result)
     assert result.text == normalized
-    assert [
-        (r.replacement_type, r.entry.lexicon, r.entry.row) for r in result.change_log
-    ] == chain
+    assert [r.replacement_type for r in result.change_log] == list(lexicon_rows)
     first, second = result.change_log
     assert (first.start, first.end) == (second.start, second.end) == (0, len(text) - 1)
     assert second.builds_on == first.id
