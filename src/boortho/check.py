@@ -1,0 +1,123 @@
+"""The lexicon check: find errors and warnings in lexicon files.
+
+Forms are compared in the same canonical form as matching, with any
+trailing tsheg stripped, so two encodings of one form, or one form with and
+without a final tsheg, count as the same form.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Iterable
+from dataclasses import dataclass
+from importlib.abc import Traversable
+from pathlib import Path
+
+from boortho.canonical import canonicalize
+from boortho.lexicon import REQUIRED_COLUMNS, LexiconPath, read_rows, strip_tsheg
+
+ERROR = "error"
+WARNING = "warning"
+
+
+@dataclass(frozen=True)
+class Finding:
+    """One problem in a lexicon file. `row` is the line number (header is 1)."""
+
+    severity: str
+    lexicon: str
+    row: int
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.lexicon}:{self.row}: {self.severity}: {self.message}"
+
+
+def _is_tibetan(form: str) -> bool:
+    """Only characters from the Tibetan Unicode block, U+0F00 to U+0FFF."""
+    return all("ༀ" <= char <= "࿿" for char in form)
+
+
+def _form_key(form: str) -> str:
+    return strip_tsheg(canonicalize(strip_tsheg(form)))
+
+
+def _read(path: LexiconPath | Traversable) -> tuple[str, str]:
+    """The name and text of a lexicon file."""
+    if isinstance(path, (str, os.PathLike)):
+        return os.fspath(path), Path(path).read_text(encoding="utf-8-sig")
+    return str(path), path.read_text(encoding="utf-8-sig")
+
+
+def _check_one(
+    name: str, text: str, earlier: dict[str, tuple[str, int]]
+) -> list[Finding]:
+    """Check one lexicon. `earlier` maps the source keys of the lexicons
+    already checked to where they were first seen; this lexicon's are added.
+    """
+    findings = []
+
+    def error(row: int, message: str) -> None:
+        findings.append(Finding(ERROR, name, row, message))
+
+    header, row_iter = read_rows(text)
+    missing = [c for c in REQUIRED_COLUMNS if c not in header]
+    if missing:
+        error(1, f"missing column(s) {', '.join(missing)}")
+        return findings
+
+    rows = list(row_iter)
+    sources: dict[str, int] = {}
+    for row, fields in rows:
+        key = _form_key(fields.get("source", ""))
+        sources.setdefault(key, row)
+
+    for row, fields in rows:
+        source = fields.get("source", "")
+        target = fields.get("target", "")
+        ambiguous = fields.get("ambiguous", "")
+        if ambiguous not in ("true", "false"):
+            error(row, f"ambiguous must be 'true' or 'false', got {ambiguous!r}")
+        for column, form in (("source", source), ("target", target)):
+            if not strip_tsheg(form):
+                error(row, f"{column} is empty")
+            elif not _is_tibetan(form):
+                error(row, f"{column} {form!r} is not Tibetan only")
+        source_key = _form_key(source)
+        target_key = _form_key(target)
+        if sources[source_key] != row:
+            error(
+                row,
+                f"duplicate source {source!r} (first at row {sources[source_key]})",
+            )
+        if source_key == target_key:
+            error(row, f"source {source!r} equals its target {target!r}")
+        elif target_key in sources:
+            error(
+                row,
+                f"target {target!r} is also a source (row {sources[target_key]})",
+            )
+        if source_key in earlier and sources[source_key] == row:
+            other, other_row = earlier[source_key]
+            findings.append(
+                Finding(
+                    WARNING,
+                    name,
+                    row,
+                    f"source {source!r} is also a source in {other} (row {other_row})",
+                )
+            )
+
+    for key, row in sources.items():
+        earlier.setdefault(key, (name, row))
+    return findings
+
+
+def check_lexicons(paths: Iterable[LexiconPath | Traversable]) -> list[Finding]:
+    """Check lexicon files, returning their findings in file and row order."""
+    findings = []
+    earlier: dict[str, tuple[str, int]] = {}
+    for path in paths:
+        name, text = _read(path)
+        findings.extend(_check_one(name, text, earlier))
+    return findings
