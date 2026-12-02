@@ -2,7 +2,7 @@
 
 from boortho.changelog import ChangeRecord, EntryRef
 from boortho.check import ERROR, WARNING, Finding, check_lexicons
-from boortho.lexicon import REPLACEMENT_TYPES
+from boortho.lexicon import REPLACEMENT_TYPES, LexiconError
 from boortho.normalize import NormalizationResult, normalize
 
 __all__ = [
@@ -12,6 +12,7 @@ __all__ = [
     "ChangeRecord",
     "EntryRef",
     "Finding",
+    "LexiconError",
     "NormalizationResult",
     "check_lexicons",
     "normalize",

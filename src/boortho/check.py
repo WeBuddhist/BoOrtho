@@ -15,7 +15,12 @@ from importlib.abc import Traversable
 from pathlib import Path
 
 from boortho.canonical import canonicalize
-from boortho.lexicon import REQUIRED_COLUMNS, LexiconPath, read_rows, strip_tsheg
+from boortho.lexicon_format import (
+    REQUIRED_COLUMNS,
+    LexiconPath,
+    read_rows,
+    strip_tsheg,
+)
 
 ERROR = "error"
 WARNING = "warning"
@@ -124,6 +129,11 @@ def _check_one(
     for key, row in sources.items():
         earlier.setdefault(key, (name, row))
     return findings
+
+
+def lexicon_errors(name: str, text: str) -> list[Finding]:
+    """The errors in one lexicon's text, checked on its own."""
+    return _check_one(name, text, {})
 
 
 def check_lexicons(paths: Iterable[LexiconPath | Traversable]) -> list[Finding]:

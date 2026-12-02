@@ -1,29 +1,22 @@
-"""Lexicon files: reading, parsing, the bundled lexicons, and user overrides.
+"""Loading lexicons: the bundled lexicons, and user overrides.
 
-A lexicon is an unquoted UTF-8 TSV with a header row. Required columns are
-`source`, `target` and `ambiguous` (`true` / `false`); `reference` and `note`
-are optional. A trailing tsheg (U+0F0B, or the non-breaking U+0F0C) on
-`source` or `target` is stripped on load.
+The file format is described in `boortho.lexicon_format`. A lexicon is only
+loaded if the lexicon check finds no error in it.
 """
 
 from __future__ import annotations
 
 import os
-from collections.abc import Iterator
 from dataclasses import dataclass
 from importlib.abc import Traversable
 from importlib.resources import files
 from pathlib import Path
 
-from boortho.canonical import NON_BREAKING_TSHEG, TSHEG
+from boortho.check import lexicon_errors
+from boortho.lexicon_format import LexiconPath, read_rows, strip_tsheg
 
 # The replacement types, in the fixed pass order.
 REPLACEMENT_TYPES = ("abbreviation", "archaic", "variant-spelling")
-
-REQUIRED_COLUMNS = ("source", "target", "ambiguous")
-OPTIONAL_COLUMNS = ("reference", "note")
-
-LexiconPath = str | os.PathLike[str]
 
 
 class LexiconError(ValueError):
@@ -49,59 +42,25 @@ class Lexicon:
     entries: tuple[Entry, ...]
 
 
-def read_rows(text: str) -> tuple[list[str], Iterator[tuple[int, dict[str, str]]]]:
-    """Split TSV text into its header and (row number, fields) pairs.
-
-    No validation: missing fields are absent from the dict, blank lines are
-    skipped. Row numbers are line numbers in the file, the header being 1.
-    """
-    lines = text.split("\n")
-    header = lines[0].rstrip("\r").split("\t") if lines else []
-
-    def rows() -> Iterator[tuple[int, dict[str, str]]]:
-        for number, line in enumerate(lines[1:], start=2):
-            line = line.rstrip("\r")
-            if not line.strip():
-                continue
-            yield number, dict(zip(header, line.split("\t")))
-
-    return header, rows()
-
-
-def strip_tsheg(form: str) -> str:
-    """Drop any trailing tsheg; it is not significant in a lexicon form."""
-    return form.rstrip(TSHEG + NON_BREAKING_TSHEG)
-
-
 def parse_lexicon(text: str, name: str) -> Lexicon:
-    """Parse lexicon TSV text, raising LexiconError on a malformed file."""
-    header, rows = read_rows(text)
-    missing = [c for c in REQUIRED_COLUMNS if c not in header]
-    if missing:
-        raise LexiconError(f"{name}: missing column(s) {', '.join(missing)}")
-    entries = []
-    for row, fields in rows:
-        ambiguous = fields.get("ambiguous", "")
-        if ambiguous not in ("true", "false"):
-            raise LexiconError(
-                f"{name}:{row}: ambiguous must be 'true' or 'false', got {ambiguous!r}"
-            )
-        source = strip_tsheg(fields.get("source", ""))
-        target = strip_tsheg(fields.get("target", ""))
-        if not source:
-            raise LexiconError(f"{name}:{row}: empty source")
-        entries.append(
-            Entry(
-                source=source,
-                target=target,
-                ambiguous=ambiguous == "true",
-                lexicon=name,
-                row=row,
-                reference=fields.get("reference", ""),
-                note=fields.get("note", ""),
-            )
+    """Parse lexicon TSV text, raising LexiconError if the check finds errors."""
+    errors = lexicon_errors(name, text)
+    if errors:
+        raise LexiconError("\n".join(str(error) for error in errors))
+    _, rows = read_rows(text)
+    entries = tuple(
+        Entry(
+            source=strip_tsheg(fields["source"]),
+            target=strip_tsheg(fields["target"]),
+            ambiguous=fields["ambiguous"] == "true",
+            lexicon=name,
+            row=row,
+            reference=fields.get("reference", ""),
+            note=fields.get("note", ""),
         )
-    return Lexicon(name=name, entries=tuple(entries))
+        for row, fields in rows
+    )
+    return Lexicon(name=name, entries=entries)
 
 
 def load_lexicon(path: LexiconPath) -> Lexicon:
