@@ -8,6 +8,7 @@ without a final tsheg, count as the same form.
 from __future__ import annotations
 
 import os
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from importlib.abc import Traversable
@@ -33,9 +34,21 @@ class Finding:
         return f"{self.lexicon}:{self.row}: {self.severity}: {self.message}"
 
 
-def _is_tibetan(form: str) -> bool:
-    """Only characters from the Tibetan Unicode block, U+0F00 to U+0FFF."""
-    return all("ༀ" <= char <= "࿿" for char in form)
+def _tibetan_problem(form: str) -> str | None:
+    """Why `form` is not valid Tibetan Unicode, or None if it is.
+
+    Valid means: only assigned characters of the Tibetan block (U+0F00 to
+    U+0FFF), and not starting with a combining mark, which has no letter to
+    stack on.
+    """
+    for char in form:
+        if not "\u0f00" <= char <= "\u0fff":
+            return f"U+{ord(char):04X} is outside the Tibetan block"
+        if unicodedata.category(char) == "Cn":
+            return f"U+{ord(char):04X} is unassigned"
+    if form and unicodedata.category(form[0]).startswith("M"):
+        return f"it starts with the combining mark U+{ord(form[0]):04X}"
+    return None
 
 
 def _form_key(form: str) -> str:
@@ -81,8 +94,8 @@ def _check_one(
         for column, form in (("source", source), ("target", target)):
             if not strip_tsheg(form):
                 error(row, f"{column} is empty")
-            elif not _is_tibetan(form):
-                error(row, f"{column} {form!r} is not Tibetan only")
+            elif problem := _tibetan_problem(form):
+                error(row, f"{column} {form!r} is not valid Tibetan: {problem}")
         source_key = _form_key(source)
         target_key = _form_key(target)
         if sources[source_key] != row:

@@ -103,7 +103,26 @@ def test_a_form_that_is_not_only_tibetan_is_an_error(tmp_path, source, target, c
     assert finding.severity == ERROR
     assert finding.row == 2
     assert f"{column} " in finding.message
-    assert "not Tibetan" in finding.message
+    assert "not valid Tibetan" in finding.message
+
+
+@pytest.mark.parametrize(
+    "source, target, column",
+    [
+        ("ཐཾད\u0f48", "ཐམས་ཅད", "source"),  # U+0F48 is unassigned
+        ("ཐཾད", "\u0fb1", "target"),  # a subjoined ya standing alone
+        ("\u0f72ཐཾད", "ཐམས་ཅད", "source"),  # starts with a vowel sign
+    ],
+)
+def test_a_form_that_is_not_valid_tibetan_is_an_error(tmp_path, source, target, column):
+    lexicon = write_lexicon(tmp_path / "invalid.tsv", (source, target))
+
+    [finding] = check_lexicons([lexicon])
+
+    assert finding.severity == ERROR
+    assert finding.row == 2
+    assert f"{column} " in finding.message
+    assert "not valid Tibetan" in finding.message
 
 
 def test_a_missing_required_column_is_an_error(tmp_path):
