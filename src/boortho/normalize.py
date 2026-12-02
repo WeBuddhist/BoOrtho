@@ -1,0 +1,64 @@
+"""The public normalization function."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+
+from boortho.changelog import ChangeRecord, EntryRef
+from boortho.lexicon import REPLACEMENT_TYPES, LexiconPath, lexicons_for
+from boortho.matching import Matcher
+from boortho.passes import run_pass
+
+
+@dataclass(frozen=True)
+class NormalizationResult:
+    text: str
+    change_log: list[ChangeRecord]
+
+
+def normalize(
+    text: str,
+    types: Iterable[str] = ("abbreviation",),
+    lexicons: Mapping[str, LexiconPath] | None = None,
+    replace: bool = False,
+) -> NormalizationResult:
+    """Normalize a Tibetan text.
+
+    `types` are the enabled replacement types. `lexicons` maps a replacement
+    type to a user lexicon file, which extends the bundled lexicon (the user's
+    entry wins on a clash of source), or is used alone when `replace` is set.
+    """
+    enabled = list(types)
+    lexicons = dict(lexicons or {})
+    for replacement_type in [*enabled, *lexicons]:
+        if replacement_type not in REPLACEMENT_TYPES:
+            raise ValueError(f"unknown replacement type: {replacement_type!r}")
+    if len(enabled) > 1:
+        raise NotImplementedError("only one replacement type per call is supported")
+
+    change_log: list[ChangeRecord] = []
+    for replacement_type in (t for t in REPLACEMENT_TYPES if t in enabled):
+        entries = [
+            entry
+            for lexicon in lexicons_for(
+                replacement_type, lexicons.get(replacement_type), replace
+            )
+            for entry in lexicon.entries
+        ]
+        result = run_pass(text, Matcher(entries))
+        for match in result.matches:
+            change_log.append(
+                ChangeRecord(
+                    id=len(change_log) + 1,
+                    start=match.start,
+                    end=match.end,
+                    source=match.source,
+                    target=match.entry.target,
+                    replacement_type=replacement_type,
+                    entry=EntryRef(match.entry.lexicon, match.entry.row),
+                    status=match.status,
+                )
+            )
+        text = result.text
+    return NormalizationResult(text, change_log)

@@ -1,0 +1,49 @@
+"""One normalization pass: one replacement type over one text."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from boortho.canonical import CanonicalText
+from boortho.changelog import APPLIED
+from boortho.lexicon import Entry
+from boortho.matching import Matcher
+
+
+@dataclass(frozen=True)
+class PassMatch:
+    """A match in the pass's input text: [start, end) are offsets into it."""
+
+    start: int
+    end: int
+    source: str
+    entry: Entry
+    status: str
+
+
+@dataclass(frozen=True)
+class PassResult:
+    text: str
+    matches: list[PassMatch]
+
+
+def run_pass(text: str, matcher: Matcher) -> PassResult:
+    """Match `text` against one type's lexicon and rewrite the matches.
+
+    Everything outside an applied match is copied unchanged. The target is
+    inserted as written in the lexicon.
+    """
+    canonical = CanonicalText.of(text)
+    matches = []
+    pieces = []
+    copied_to = 0
+    for match in matcher.find(canonical.text):
+        start, end = canonical.original_span(match.start, match.end)
+        status = APPLIED  # every match is applied; a suggestion leaves the text as is
+        matches.append(PassMatch(start, end, text[start:end], match.entry, status))
+        if status == APPLIED:
+            pieces.append(text[copied_to:start])
+            pieces.append(match.entry.target)
+            copied_to = end
+    pieces.append(text[copied_to:])
+    return PassResult("".join(pieces), matches)
