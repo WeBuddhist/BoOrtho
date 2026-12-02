@@ -37,7 +37,7 @@ The form found in the text and the form it is replaced with.
 _Avoid_: From/to, original/modern
 
 **Ambiguous entry**:
-An entry whose source form is also a valid word in another sense, so it is reported as a suggestion rather than replaced by default.
+An entry that is reported as a suggestion rather than replaced by default, because its source form is also a valid word in another sense, because its source form has more than one possible target, or because the direction of its variant-spelling pair is undecided.
 _Avoid_: Unsafe entry, context-dependent rule
 
 **Change log**:
