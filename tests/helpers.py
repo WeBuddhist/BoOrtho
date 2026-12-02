@@ -1,5 +1,6 @@
 """Shared helpers for normalization tests."""
 
+from collections import Counter
 from pathlib import Path
 
 HEADER = "source\ttarget\tambiguous\treference\tnote"
@@ -19,21 +20,79 @@ def write_lexicon(path: Path, *rows: tuple[str, ...]) -> Path:
 def assert_round_trip(original: str, result) -> None:
     """Undo the applied records, last first, and check the original comes back.
 
-    Positions in a record point into the original text. While record k is
-    undone, the records before it are still applied, so its span in the
-    current text is shifted by the length change of every earlier applied
-    record.
+    Positions in a record point into the original text. The spans of applied
+    records are disjoint or nested: a record that builds on earlier
+    replacements spans all of them. So once records 1..k are applied, the text
+    is the original with each outermost span replaced by what it now reads.
+    Tracking how long each outermost span reads after every record places
+    record k's span in the text when it is undone.
+
+    A record whose span holds no earlier record must read exactly its target
+    there. In a span that holds earlier records (a record that rewrote part
+    of an earlier replacement's text), the target can sit anywhere the
+    earlier spans' edges allow, so each such place is tried, keeping one from
+    which the rest of the undo succeeds.
     """
     applied = [r for r in result.change_log if r.status == "applied"]
-    text = result.text
-    for k in range(len(applied) - 1, -1, -1):
-        record = applied[k]
-        shift = sum(len(r.target) - (r.end - r.start) for r in applied[:k])
-        start = record.start + shift
-        end = start + len(record.target)
-        assert text[start:end] == record.target, (
-            f"record {record.id}: expected target {record.target!r} at {start}, "
-            f"found {text[start:end]!r}"
+    shared = Counter((r.replacement_type, (r.start, r.end)) for r in applied)
+    outermost: dict[tuple[int, int], int] = {}  # span -> length it now reads
+    steps = []
+    for record in applied:
+        span = (record.start, record.end)
+        inside = {}
+        for (start, end), length in outermost.items():
+            if record.start <= start and end <= record.end:
+                inside[start, end] = length
+            else:
+                assert (
+                    end <= record.start or record.end <= start
+                ), f"record {record.id}: span {span} overlaps span {(start, end)}"
+        for inner in inside:
+            del outermost[inner]
+        before = record.end - record.start
+        before += sum(length - (e - s) for (s, e), length in inside.items())
+        after = before + len(record.target) - len(record.source)
+        outermost[span] = after
+        shift = sum(
+            length - (e - s)
+            for (s, e), length in outermost.items()
+            if e <= record.start
         )
-        text = text[:start] + record.source + text[end:]
-    assert text == original
+        # An edge of the span that is not an edge of an earlier span is the
+        # edge of the match itself, so the target must reach it. Unless the
+        # span is shared with another record of the same pass: matches of one
+        # pass whose spans overlap share the union of their spans.
+        joined = shared[record.replacement_type, span] > 1
+        flush_start = not joined and record.start not in {s for s, _ in inside}
+        flush_end = not joined and record.end not in {e for _, e in inside}
+        steps.append((record, record.start + shift, after, flush_start, flush_end))
+
+    failures = []
+
+    def undo(text: str, k: int) -> bool:
+        if k < 0:
+            if text != original:
+                failures.append(f"undoing every record gives {text!r}")
+            return text == original
+        record, at, length, flush_start, flush_end = steps[k]
+        until = at + length
+        before, reads, after = text[:at], text[at:until], text[until:]
+        places = [
+            i
+            for i in range(len(reads) - len(record.target) + 1)
+            if reads.startswith(record.target, i)
+            and (i == 0 or not flush_start)
+            and (i + len(record.target) == len(reads) or not flush_end)
+        ]
+        if not places:
+            failures.append(
+                f"record {record.id}: expected target {record.target!r} "
+                f"in {reads!r} at {at}"
+            )
+        for i in places:
+            rest = reads[i:].removeprefix(record.target)
+            if undo(before + reads[:i] + record.source + rest + after, k - 1):
+                return True
+        return False
+
+    assert undo(result.text, len(steps) - 1), failures[0]
