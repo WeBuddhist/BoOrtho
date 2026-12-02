@@ -14,7 +14,7 @@ Inputs (all under ``data/res/``):
   whose source is a listed archaic form)
 * ``modern_words.yml`` -> used only to flag ``ambiguous`` entries
 
-The three lexicons go to ``data/lexicons/`` (and nothing else is written
+The three lexicons go to ``src/boortho/lexicons/`` as package data (and nothing else is written
 there). Helper files go to ``data/res/``: archaic forms that have no target in
 any input are written to ``archaic_unmapped.txt`` for the maintainer to
 complete, and ``variant_spelling_undecided.tsv`` lists pairs whose direction
@@ -36,7 +36,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RES = DATA / "res"
-OUT = DATA / "lexicons"
+OUT = ROOT / "src" / "boortho" / "lexicons"
 
 ABBREVIATION_CSV = (
     RES / "Transcription Standards - General Punctuation & Pagination Rules - བསྐུངས་ཡིག.csv"
