@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from importlib.abc import Traversable
 from importlib.resources import files
 
+from boortho.changelog import EntryRef
 from boortho.check import lexicon_errors
 from boortho.lexicon_format import (
     LexiconError,
@@ -35,6 +36,11 @@ class Entry:
     row: int
     reference: str = ""
     note: str = ""
+
+    @property
+    def ref(self) -> EntryRef:
+        """What a change-log record uses to point at this entry."""
+        return EntryRef(self.lexicon, self.row)
 
 
 @dataclass(frozen=True)

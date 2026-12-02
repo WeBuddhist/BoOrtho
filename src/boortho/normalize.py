@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
-from boortho.changelog import APPLIED, ChangeRecord, EntryRef
+from boortho.changelog import ChangeRecord
 from boortho.lexicon import REPLACEMENT_TYPES, LexiconPath, lexicons_for, load_lexicon
 from boortho.matching import Matcher
-from boortho.origins import Edit, OriginMap
+from boortho.origins import OriginMap
 from boortho.passes import run_pass
 
 
@@ -62,28 +62,10 @@ def normalize(
     for replacement_type, matcher in matchers.items():
         result = run_pass(text, matcher)
         first_id = len(change_log) + 1
-        edits = [
-            Edit(
-                match.start,
-                match.end,
-                len(match.entry.target) if match.status == APPLIED else None,
-                first_id + i,
-            )
-            for i, match in enumerate(result.matches)
-        ]
+        edits = [match.edit(first_id + i) for i, match in enumerate(result.matches)]
         for edit, match, origin in zip(edits, result.matches, origins.apply(edits)):
             change_log.append(
-                ChangeRecord(
-                    id=edit.record_id,
-                    start=origin.start,
-                    end=origin.end,
-                    source=match.source,
-                    target=match.entry.target,
-                    replacement_type=replacement_type,
-                    entry=EntryRef(match.entry.lexicon, match.entry.row),
-                    status=match.status,
-                    builds_on=origin.builds_on,
-                )
+                match.change_record(edit.record_id, origin, replacement_type)
             )
         text = result.text
     return NormalizationResult(text, change_log)

@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from boortho.canonical import CanonicalText
-from boortho.changelog import APPLIED, SUGGESTED
+from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord
 from boortho.lexicon import Entry
 from boortho.matching import Matcher
+from boortho.origins import Edit, Origin
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,27 @@ class PassMatch:
     source: str
     entry: Entry
     status: str
+
+    def edit(self, record_id: int) -> Edit:
+        """This match as an edit of the pass's input text."""
+        written_length = len(self.entry.target) if self.status == APPLIED else None
+        return Edit(self.start, self.end, written_length, record_id)
+
+    def change_record(
+        self, record_id: int, origin: Origin, replacement_type: str
+    ) -> ChangeRecord:
+        """This match's change-log record, at its `origin` in the original text."""
+        return ChangeRecord(
+            id=record_id,
+            start=origin.start,
+            end=origin.end,
+            source=self.source,
+            target=self.entry.target,
+            replacement_type=replacement_type,
+            entry=self.entry.ref,
+            status=self.status,
+            builds_on=origin.builds_on,
+        )
 
 
 @dataclass(frozen=True)
