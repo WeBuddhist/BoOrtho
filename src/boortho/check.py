@@ -12,12 +12,12 @@ import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from importlib.abc import Traversable
-from pathlib import Path
 
 from boortho.canonical import canonicalize
 from boortho.lexicon_format import (
     REQUIRED_COLUMNS,
     LexiconPath,
+    read_lexicon_file,
     read_rows,
     strip_tsheg,
 )
@@ -58,13 +58,6 @@ def _tibetan_problem(form: str) -> str | None:
 
 def _form_key(form: str) -> str:
     return strip_tsheg(canonicalize(strip_tsheg(form)))
-
-
-def _read(path: LexiconPath | Traversable) -> tuple[str, str]:
-    """The name and text of a lexicon file."""
-    if isinstance(path, (str, os.PathLike)):
-        return os.fspath(path), Path(path).read_text(encoding="utf-8-sig")
-    return str(path), path.read_text(encoding="utf-8-sig")
 
 
 def _check_one(
@@ -141,6 +134,6 @@ def check_lexicons(paths: Iterable[LexiconPath | Traversable]) -> list[Finding]:
     findings = []
     earlier: dict[str, tuple[str, int]] = {}
     for path in paths:
-        name, text = _read(path)
-        findings.extend(_check_one(name, text, earlier))
+        name = os.fspath(path) if isinstance(path, (str, os.PathLike)) else str(path)
+        findings.extend(_check_one(name, read_lexicon_file(path), earlier))
     return findings

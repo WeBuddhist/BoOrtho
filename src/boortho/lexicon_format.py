@@ -9,12 +9,27 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from importlib.abc import Traversable
+from pathlib import Path
 
 from boortho.canonical import NON_BREAKING_TSHEG, TSHEG
 
 REQUIRED_COLUMNS = ("source", "target", "ambiguous")
 
 LexiconPath = str | os.PathLike[str]
+
+
+class LexiconError(ValueError):
+    """A lexicon file that cannot be loaded."""
+
+
+def read_lexicon_file(path: LexiconPath | Traversable) -> str:
+    """The text of a lexicon file: UTF-8, with or without a byte-order mark."""
+    file = Path(path) if isinstance(path, (str, os.PathLike)) else path
+    try:
+        return file.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise LexiconError(f"{path}: not valid UTF-8 ({error})") from error
 
 
 def read_rows(text: str) -> tuple[list[str], Iterator[tuple[int, dict[str, str]]]]:

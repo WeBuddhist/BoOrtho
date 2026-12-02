@@ -20,7 +20,12 @@ from boortho.normalize import normalize
 
 def _run_check(args: argparse.Namespace) -> int:
     paths = args.lexicons or [bundled_lexicon_file(t) for t in REPLACEMENT_TYPES]
-    findings = check_lexicons(paths)
+    try:
+        findings = check_lexicons(paths)
+    except (OSError, ValueError) as error:
+        # A file that can't be read or decoded.
+        print(f"boortho check: error: {error}", file=sys.stderr)
+        return 2
     for finding in findings:
         print(finding)
     errors = sum(1 for f in findings if f.severity == ERROR)

@@ -41,6 +41,27 @@ def test_check_prints_warnings_but_exits_zero(tmp_path, capsys):
     assert out.endswith("0 error(s), 1 warning(s)\n")
 
 
+def test_check_on_a_missing_file_is_an_error(tmp_path, capsys):
+    status = main(["check", str(tmp_path / "missing.tsv")])
+
+    captured = capsys.readouterr()
+    assert status != 0
+    assert captured.err.startswith("boortho check: error: ")
+    assert "missing.tsv" in captured.err
+
+
+def test_check_on_a_file_that_is_not_utf8_is_an_error(tmp_path, capsys):
+    lexicon = tmp_path / "latin1.tsv"
+    lexicon.write_bytes("source\ttarget\tambiguous\n\xe9\tx\tfalse\n".encode("latin-1"))
+
+    status = main(["check", str(lexicon)])
+
+    err = capsys.readouterr().err
+    assert status != 0
+    assert err.startswith(f"boortho check: error: {lexicon}: ")
+    assert "UTF-8" in err
+
+
 def test_check_with_no_files_checks_the_bundled_lexicons(capsys):
     status = main(["check"])
 

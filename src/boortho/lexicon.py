@@ -10,17 +10,18 @@ import os
 from dataclasses import dataclass
 from importlib.abc import Traversable
 from importlib.resources import files
-from pathlib import Path
 
 from boortho.check import lexicon_errors
-from boortho.lexicon_format import LexiconPath, read_rows, strip_tsheg
+from boortho.lexicon_format import (
+    LexiconError,
+    LexiconPath,
+    read_lexicon_file,
+    read_rows,
+    strip_tsheg,
+)
 
 # The replacement types, in the fixed pass order.
 REPLACEMENT_TYPES = ("abbreviation", "archaic", "variant-spelling")
-
-
-class LexiconError(ValueError):
-    """A lexicon file that cannot be loaded."""
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,7 @@ def parse_lexicon(text: str, name: str) -> Lexicon:
 def load_lexicon(path: LexiconPath) -> Lexicon:
     """Load a user lexicon file. Its name is the path as given."""
     name = os.fspath(path)
-    return parse_lexicon(Path(path).read_text(encoding="utf-8-sig"), name)
+    return parse_lexicon(read_lexicon_file(path), name)
 
 
 def bundled_lexicon_file(replacement_type: str) -> Traversable:
@@ -80,7 +81,7 @@ def bundled_lexicon_file(replacement_type: str) -> Traversable:
 def load_bundled_lexicon(replacement_type: str) -> Lexicon:
     resource = bundled_lexicon_file(replacement_type)
     name = f"boortho/lexicons/{resource.name}"
-    return parse_lexicon(resource.read_text(encoding="utf-8-sig"), name)
+    return parse_lexicon(read_lexicon_file(resource), name)
 
 
 def lexicons_for(
