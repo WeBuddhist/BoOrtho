@@ -127,3 +127,22 @@ def test_precomposed_vowel_matches_its_decomposed_form(tmp_path):
 
     assert result.text == "ཨི་ཀི་"
     assert [(r.start, r.end) for r in result.change_log] == [(0, 2), (3, 6)]
+
+
+def test_a_non_breaking_tsheg_separates_syllables_like_a_tsheg(tmp_path):
+    # U+0F0C between the syllables of the text, U+0F0B in the entry.
+    text = "ཀ༌ཁ།"
+
+    result = normalize_with(tmp_path, text, ("ཀ་ཁ", "ག"))
+
+    assert result.text == "ག།"
+    assert [(r.start, r.end, r.source) for r in result.change_log] == [(0, 3, text[:3])]
+
+
+def test_a_trailing_non_breaking_tsheg_on_a_lexicon_form_is_stripped(tmp_path):
+    text = "ཐཾད་ཀྱིས།"
+
+    result = normalize_with(tmp_path, text, ("ཐཾད༌", "ཐམས་ཅད༌"))
+
+    assert result.text == "ཐམས་ཅད་ཀྱིས།"
+    assert result.change_log[0].target == "ཐམས་ཅད"

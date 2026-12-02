@@ -2,7 +2,8 @@
 
 A lexicon is an unquoted UTF-8 TSV with a header row. Required columns are
 `source`, `target` and `ambiguous` (`true` / `false`); `reference` and `note`
-are optional. A trailing tsheg on `source` or `target` is stripped on load.
+are optional. A trailing tsheg (U+0F0B, or the non-breaking U+0F0C) on
+`source` or `target` is stripped on load.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from importlib.abc import Traversable
 from importlib.resources import files
 from pathlib import Path
 
-TSHEG = "་"
+from boortho.canonical import NON_BREAKING_TSHEG, TSHEG
 
 # The replacement types, in the fixed pass order.
 REPLACEMENT_TYPES = ("abbreviation", "archaic", "variant-spelling")
@@ -69,7 +70,7 @@ def read_rows(text: str) -> tuple[list[str], Iterator[tuple[int, dict[str, str]]
 
 def strip_tsheg(form: str) -> str:
     """Drop any trailing tsheg; it is not significant in a lexicon form."""
-    return form.rstrip(TSHEG)
+    return form.rstrip(TSHEG + NON_BREAKING_TSHEG)
 
 
 def parse_lexicon(text: str, name: str) -> Lexicon:

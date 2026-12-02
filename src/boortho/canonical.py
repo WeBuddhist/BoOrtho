@@ -15,13 +15,17 @@ marks). Each cluster is canonicalized on its own:
    letter, or a vowel typed after the anusvara, where it is.
 
 Characters outside clusters (tsheg, shad, spaces, non-Tibetan text) are
-left as NFD gives them.
+left as NFD gives them, except the non-breaking tsheg U+0F0C, which separates
+syllables just like the tsheg U+0F0B and is folded into it.
 """
 
 from __future__ import annotations
 
 import unicodedata
 from dataclasses import dataclass
+
+TSHEG = "\u0f0b"
+NON_BREAKING_TSHEG = "\u0f0c"
 
 _COMPATIBILITY_VOWELS = {
     "ཷ": "ྲཱྀ",
@@ -65,6 +69,8 @@ def _stack_order(char: str) -> int:
 
 
 def _canonical_cluster(cluster: str) -> str:
+    if cluster == NON_BREAKING_TSHEG:
+        return TSHEG
     for old, new in _COMPATIBILITY_VOWELS.items():
         cluster = cluster.replace(old, new)
     decomposed = unicodedata.normalize("NFD", cluster)
