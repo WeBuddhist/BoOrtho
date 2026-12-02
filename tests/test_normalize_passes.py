@@ -1,18 +1,7 @@
 import pytest
 
-from boortho import REPLACEMENT_TYPES, normalize
-from tests.helpers import assert_round_trip, write_lexicon
-
-
-def normalize_with(tmp_path, text, lexicon_rows, **kwargs):
-    """Normalize with one small user lexicon per type, used alone."""
-    lexicons = {
-        replacement_type: write_lexicon(tmp_path / f"{replacement_type}.tsv", *rows)
-        for replacement_type, rows in lexicon_rows.items()
-    }
-    result = normalize(text, lexicons=lexicons, replace=True, **kwargs)
-    assert_round_trip(text, result)
-    return result
+from boortho import APPLIED, REPLACEMENT_TYPES, SUGGESTED
+from tests.helpers import normalize_with
 
 
 @pytest.mark.parametrize("replacement_type", REPLACEMENT_TYPES)
@@ -269,7 +258,7 @@ def test_suggestion_inside_an_earlier_replacement_links_to_it(tmp_path):
         (1, 2, 5, "ཐཾད", "ཐམས་ཅད", None),
         (2, 2, 5, "ཅད", "ཅེད", 1),
     ]
-    assert [r.status for r in result.change_log] == ["applied", "suggested"]
+    assert [r.status for r in result.change_log] == [APPLIED, SUGGESTED]
 
 
 # Real entries copied from the bundled lexicons, so the chains below happen

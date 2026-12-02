@@ -22,6 +22,7 @@ syllables just like the tsheg U+0F0B and is folded into it.
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 
 TSHEG = "\u0f0b"
@@ -79,19 +80,28 @@ def _canonical_cluster(cluster: str) -> str:
     return decomposed[0] + "".join(sorted(decomposed[1:], key=_stack_order))
 
 
-def _clusters(text: str) -> list[tuple[int, int]]:
-    """(start, end) of each cluster in `text`."""
+def syllable_spans(text: str, extends: Callable[[str], bool]) -> list[tuple[int, int]]:
+    """Cut `text` into spans and return the (start, end) of each.
+
+    A span that starts with a syllable character runs on over every next
+    character `extends` accepts. Any other character is a span of its own.
+    """
     spans = []
     start = 0
     length = len(text)
     while start < length:
         end = start + 1
         if is_syllable_char(text[start]):
-            while end < length and _is_stacking(text[end]):
+            while end < length and extends(text[end]):
                 end += 1
         spans.append((start, end))
         start = end
     return spans
+
+
+def _clusters(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each cluster in `text`."""
+    return syllable_spans(text, _is_stacking)
 
 
 def canonicalize(text: str) -> str:

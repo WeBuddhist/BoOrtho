@@ -1,6 +1,6 @@
 """BoOrtho: normalize the orthography of Tibetan texts."""
 
-from boortho.changelog import ChangeRecord, EntryRef
+from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef
 from boortho.check import ERROR, WARNING, Finding, check_lexicons
 from boortho.lexicon import (
     REPLACEMENT_TYPES,
@@ -11,8 +11,10 @@ from boortho.lexicon import (
 from boortho.normalize import NormalizationResult, normalize
 
 __all__ = [
+    "APPLIED",
     "ERROR",
     "REPLACEMENT_TYPES",
+    "SUGGESTED",
     "WARNING",
     "ChangeRecord",
     "EntryRef",

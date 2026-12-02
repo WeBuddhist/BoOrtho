@@ -6,12 +6,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 from boortho.changelog import APPLIED, ChangeRecord, EntryRef
-from boortho.lexicon import (
-    REPLACEMENT_TYPES,
-    LexiconPath,
-    lexicons_for,
-    load_lexicon,
-)
+from boortho.lexicon import REPLACEMENT_TYPES, LexiconPath, lexicons_for, load_lexicon
 from boortho.matching import Matcher
 from boortho.origins import Edit, OriginMap
 from boortho.passes import run_pass

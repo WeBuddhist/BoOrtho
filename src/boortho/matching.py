@@ -12,23 +12,13 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from boortho.canonical import canonicalize, is_syllable_char
+from boortho.canonical import canonicalize, is_syllable_char, syllable_spans
 from boortho.lexicon import Entry
 
 
 def tokenize(text: str) -> list[tuple[int, int]]:
     """(start, end) of each token in `text`."""
-    spans = []
-    start = 0
-    length = len(text)
-    while start < length:
-        end = start + 1
-        if is_syllable_char(text[start]):
-            while end < length and is_syllable_char(text[end]):
-                end += 1
-        spans.append((start, end))
-        start = end
-    return spans
+    return syllable_spans(text, is_syllable_char)
 
 
 @dataclass(frozen=True)

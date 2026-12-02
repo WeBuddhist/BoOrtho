@@ -2,6 +2,7 @@
 
 import json
 
+from boortho import APPLIED, SUGGESTED
 from boortho.cli import main
 from tests.helpers import write_lexicon
 
@@ -62,7 +63,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "target": "ཁ",
             "replacement_type": "abbreviation",
             "entry": {"lexicon": abbreviation, "row": 2},
-            "status": "applied",
+            "status": APPLIED,
             "builds_on": None,
         },
         {
@@ -73,7 +74,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "target": "ང",
             "replacement_type": "archaic",
             "entry": {"lexicon": archaic, "row": 2},
-            "status": "applied",
+            "status": APPLIED,
             "builds_on": None,
         },
         {
@@ -84,7 +85,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "target": "ཆ",
             "replacement_type": "variant-spelling",
             "entry": {"lexicon": variant, "row": 2},
-            "status": "applied",
+            "status": APPLIED,
             "builds_on": None,
         },
     ]
@@ -145,8 +146,8 @@ def test_user_lexicon_extends_the_bundled_one_and_suggestions_are_logged(tmp_pat
         (r["source"], r["target"], r["entry"], r["status"])
         for r in read_changes(changes)
     ] == [
-        ("ཐཾད", "ཐམས་ཅད", bundled, "applied"),
-        ("ཀཀ", "ཀ་ཀ", {"lexicon": str(user), "row": 2}, "suggested"),
+        ("ཐཾད", "ཐམས་ཅད", bundled, APPLIED),
+        ("ཀཀ", "ཀ་ཀ", {"lexicon": str(user), "row": 2}, SUGGESTED),
     ]
 
 

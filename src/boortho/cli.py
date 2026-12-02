@@ -14,7 +14,7 @@ import sys
 from collections.abc import Sequence
 
 from boortho.check import ERROR, check_lexicons
-from boortho.lexicon import REPLACEMENT_TYPES, bundled_lexicon_file
+from boortho.lexicon import REPLACEMENT_TYPES, bundled_lexicon_file, type_identifier
 from boortho.normalize import normalize
 
 
@@ -53,7 +53,7 @@ def _add_check(subparsers: argparse._SubParsersAction) -> None:
 
 
 def _lexicon_dest(replacement_type: str) -> str:
-    return f"{replacement_type.replace('-', '_')}_lexicon"
+    return f"{type_identifier(replacement_type)}_lexicon"
 
 
 def _run_normalize(args: argparse.Namespace) -> int:

@@ -1,27 +1,20 @@
-from boortho import normalize
-from tests.helpers import assert_round_trip, write_lexicon
-
-
-def normalize_with(tmp_path, text, *rows):
-    lexicon = write_lexicon(tmp_path / "abbreviation.tsv", *rows)
-    result = normalize(
-        text,
-        types=["abbreviation"],
-        lexicons={"abbreviation": lexicon},
-        replace=True,
-    )
-    assert_round_trip(text, result)
-    return result
+from boortho import APPLIED, SUGGESTED
+from tests.helpers import normalize_with
 
 
 def test_ambiguous_entry_is_suggested_and_text_is_left_unchanged(tmp_path):
     text = "ཐཾད་ཀྱིས།"
 
-    result = normalize_with(tmp_path, text, ("ཐཾད་", "ཐམས་ཅད་", "true"))
+    result = normalize_with(
+        tmp_path,
+        text,
+        {"abbreviation": [("ཐཾད་", "ཐམས་ཅད་", "true")]},
+        types="abbreviation",
+    )
 
     assert result.text == text
     [record] = result.change_log
-    assert record.status == "suggested"
+    assert record.status == SUGGESTED
     assert (record.start, record.end) == (0, 3)
     assert record.source == "ཐཾད"
     assert record.target == "ཐམས་ཅད"
@@ -38,14 +31,19 @@ def test_no_shorter_entry_is_tried_inside_an_ambiguous_match(tmp_path):
     result = normalize_with(
         tmp_path,
         text,
-        ("དཀོན་", "ཀ་"),
-        ("དཀོན་མཆོག་", "ཁ་", "true"),
-        ("མཆོག་", "ག་"),
+        {
+            "abbreviation": [
+                ("དཀོན་", "ཀ་"),
+                ("དཀོན་མཆོག་", "ཁ་", "true"),
+                ("མཆོག་", "ག་"),
+            ]
+        },
+        types="abbreviation",
     )
 
     assert result.text == text
     assert [(r.start, r.end, r.source, r.status) for r in result.change_log] == [
-        (0, 9, "དཀོན་མཆོག", "suggested"),
+        (0, 9, "དཀོན་མཆོག", SUGGESTED),
     ]
 
 
@@ -57,14 +55,14 @@ def test_applied_and_suggested_records_mix_and_positions_point_into_the_original
     result = normalize_with(
         tmp_path,
         text,
-        ("ཐཾད་", "ཐམས་ཅད་"),
-        ("དཀོན་", "ཀ་", "true"),
+        {"abbreviation": [("ཐཾད་", "ཐམས་ཅད་"), ("དཀོན་", "ཀ་", "true")]},
+        types="abbreviation",
     )
 
     assert result.text == "ཐམས་ཅད་དཀོན་ཐམས་ཅད་དཀོན།"
     assert [(r.id, r.start, r.end, r.source, r.status) for r in result.change_log] == [
-        (1, 0, 3, "ཐཾད", "applied"),
-        (2, 4, 8, "དཀོན", "suggested"),
-        (3, 9, 12, "ཐཾད", "applied"),
-        (4, 13, 17, "དཀོན", "suggested"),
+        (1, 0, 3, "ཐཾད", APPLIED),
+        (2, 4, 8, "དཀོན", SUGGESTED),
+        (3, 9, 12, "ཐཾད", APPLIED),
+        (4, 13, 17, "དཀོན", SUGGESTED),
     ]

@@ -3,6 +3,8 @@
 from collections import Counter
 from pathlib import Path
 
+from boortho import APPLIED, normalize
+
 HEADER = "source\ttarget\tambiguous\treference\tnote"
 
 
@@ -15,6 +17,22 @@ def write_lexicon(path: Path, *rows: tuple[str, ...]) -> Path:
         lines.append(f"{source}\t{target}\t{ambiguous}\t\t")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
+
+
+def normalize_with(tmp_path: Path, text: str, lexicon_rows: dict, **kwargs):
+    """Normalize with one small user lexicon per type, used alone.
+
+    `lexicon_rows` maps a replacement type to its rows (see `write_lexicon`).
+    Other keyword arguments go to `normalize`. Every result is checked to
+    round-trip.
+    """
+    lexicons = {
+        replacement_type: write_lexicon(tmp_path / f"{replacement_type}.tsv", *rows)
+        for replacement_type, rows in lexicon_rows.items()
+    }
+    result = normalize(text, lexicons=lexicons, replace=True, **kwargs)
+    assert_round_trip(text, result)
+    return result
 
 
 def assert_round_trip(original: str, result) -> None:
@@ -33,7 +51,7 @@ def assert_round_trip(original: str, result) -> None:
     earlier spans' edges allow, so each such place is tried, keeping one from
     which the rest of the undo succeeds.
     """
-    applied = [r for r in result.change_log if r.status == "applied"]
+    applied = [r for r in result.change_log if r.status == APPLIED]
     shared = Counter((r.replacement_type, (r.start, r.end)) for r in applied)
     outermost: dict[tuple[int, int], int] = {}  # span -> length it now reads
     steps = []

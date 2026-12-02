@@ -70,12 +70,19 @@ def load_lexicon(path: LexiconPath) -> Lexicon:
     return parse_lexicon(read_lexicon_file(path), name)
 
 
+def type_identifier(replacement_type: str) -> str:
+    """The type's name as an identifier: `variant-spelling` -> `variant_spelling`.
+
+    It names the bundled lexicon file and the CLI option's destination.
+    """
+    return replacement_type.replace("-", "_")
+
+
 def bundled_lexicon_file(replacement_type: str) -> Traversable:
     """The bundled lexicon file for a replacement type, inside the package."""
     if replacement_type not in REPLACEMENT_TYPES:
         raise ValueError(f"unknown replacement type: {replacement_type!r}")
-    file_name = replacement_type.replace("-", "_") + ".tsv"
-    return files("boortho") / "lexicons" / file_name
+    return files("boortho") / "lexicons" / f"{type_identifier(replacement_type)}.tsv"
 
 
 def load_bundled_lexicon(replacement_type: str) -> Lexicon:
