@@ -93,7 +93,8 @@ The same behaviour is available from Python and from a `boortho normalize` comma
 - The package registers a `boortho` console command.
 
 **Public interface: normalization**
-- One public function takes the text, the set of enabled replacement types (all three by default), optional per-type lexicon paths, and the replace flag. The replace flag is off by default, meaning a user lexicon extends the bundled one.
+- One public function takes the text, the set of enabled replacement types (all three by default; a single type name is also accepted), optional per-type lexicon paths, and the replace flag. The replace flag is off by default, meaning a user lexicon extends the bundled one.
+- The loader for the bundled lexicons is public too, so other tools (such as Pydurma) can load the same lists from the installed package.
 - It returns a result object with two fields: the normalized text and the change log.
 - This function is the main seam. Everything else is internal and is reached through it.
 
@@ -123,7 +124,7 @@ The same behaviour is available from Python and from a `boortho normalize` comma
 **Matching**
 - Both the text and the lexicon source forms go through the same canonical Unicode form before comparison. That form covers decomposition (e.g. U+0F73 → U+0F71 U+0F72) and a canonical order of the characters inside a stack.
 - Matching runs on the canonical form, but a position map keeps every offset tied back to the original text.
-- The text is split into syllables at the tsheg. An entry matches only a run of whole syllables.
+- The text is split into syllables at the tsheg. The non-breaking tsheg (U+0F0C) counts as a tsheg and matches U+0F0B. An entry matches only a run of whole syllables.
 - The text is scanned left to right. At each position the longest entry that matches wins, including multi-syllable entries.
 - The target form is inserted exactly as written in the lexicon.
 
@@ -143,6 +144,8 @@ The same behaviour is available from Python and from a `boortho normalize` comma
   - the status, `applied` or `suggested`
   - the id of the earlier record it builds on, if any
 - A record from a later pass that falls inside text produced by an earlier replacement is linked to that earlier record. Its positions are those of the earlier replacement's span in the original text.
+- A later-pass match that only partly overlaps produced text, or covers several earlier replacements, is widened: its span becomes the union of its own original span and every earlier replacement it touches, and it links to the leftmost one. Two matches in one pass whose widened spans overlap both take the union of the two. So the spans of applied records are always nested or disjoint.
+- A record's `source` is the form the pass matched, which for a linked record is text an earlier pass produced, not the original text at its span.
 - Suggested records (from ambiguous entries) leave the text unchanged.
 - **Round-trip guarantee:** undoing the applied records, last first, reproduces the original text exactly.
 
@@ -152,17 +155,18 @@ The same behaviour is available from Python and from a `boortho normalize` comma
   - a duplicate `source`
   - a `target` that is also a `source` in the same lexicon
   - an entry whose `source` equals its `target`
-  - a `source` or `target` that is not valid Tibetan Unicode
+  - a `source` or `target` that is empty, or is not valid Tibetan Unicode: it has a character outside the Tibetan block or an unassigned code point, or it starts with a combining mark
   - a missing required column, or an `ambiguous` value that isn't `true` or `false`
 - **Warnings:** the same `source` appearing in more than one lexicon.
 - Comparisons in the check use the same canonical form as matching, with any trailing tsheg stripped. That way, two encodings of the same form, or the same form with and without a final tsheg, count as a duplicate.
+- Lexicons are validated on load as well: a lexicon used for normalization (bundled or user) that has any of these errors is rejected, so normalization never runs on a broken lexicon. A user lexicon is loaded and validated even when its type is disabled.
 - **The prepared lexicons pass every error check today.** There is one expected warning: `གསུབ` is a source in both the abbreviation lexicon (→ གསུང་རབ) and the variant-spelling lexicon (→ སུབ). Because abbreviation runs first, the variant-spelling entry never sees it.
 - The check is also exposed as a CLI subcommand. CI runs it on the bundled lexicons and fails on any error.
 
 **CLI**
 - `boortho normalize` takes:
   - an input file
-  - an output file (`-o`)
+  - an output file (`-o`); without it, the normalized text goes to stdout, byte for byte
   - `--types`, a comma-separated list of replacement types
   - `--changes`, a path for a JSONL change log with one record per line
   - per-type lexicon override paths
@@ -223,7 +227,8 @@ The same behaviour is available from Python and from a `boortho normalize` comma
 - **Decisions made in this spec, not in the RFC.** Change them here if they're wrong:
   - When the longest match is an ambiguous entry, it is suggested and no shorter entry is tried inside it.
   - Positions are code-point offsets into the original Python string.
-  - Lexicon `source` and `target` must contain only characters from the Tibetan Unicode block.
+  - "Valid Tibetan Unicode" for a lexicon form means: only assigned characters from the Tibetan block, not starting with a combining mark.
+  - The non-breaking tsheg U+0F0C is a syllable separator, equivalent to U+0F0B.
   - The lexicon check is also a CLI subcommand, so CI and contributors run the same check.
 - **Entries in the prepared lexicons that need a Tibetan reader's review.** None of these block the build, but they affect the evaluation:
   - **2 abbreviation entries look reversed**, because their target has fewer syllables than their source: `ཀི་ཀང་ → ཀྐིང་` and `རྒྱོ༹་རྒྱམོ་རྪོ་ → རྒྱ་མཚོ་`. The second may be three alternative abbreviations joined into one source. This comes from the བསྐུངས་ཡིག sheet, whose `USE` / `DO NOT USE` columns are not consistent.
@@ -231,5 +236,8 @@ The same behaviour is available from Python and from a `boortho normalize` comma
   - **73 archaic entries have a target that is itself on the archaic word list**, so the result may still be archaic.
 - **Glossary update needed:** `GLOSSARY.md` defines an ambiguous entry only as one whose source is also a valid word. The prepared data also marks an entry ambiguous when its source has more than one possible target, or when the direction of a variant-spelling pair is undecided. The definition should cover all three.
 - **The build script matches the data layout.** It reads its source lists from the data folder's `res` subfolder and writes the undecided and unmapped lists there. Only its lexicon output location still has to move, to wherever the package's bundled lexicons end up.
+- **Open design questions, found in code review** (the implementation leaves both as they are until decided):
+  - *Where a linked record sits.* For a record that builds on an earlier one, the change log gives the earlier replacement's span in the original text, but not where inside the earlier replacement's output the later match sits. Undoing linked records therefore needs a search, and can be ambiguous without the original text. Adding a field with that offset would make undo exact, at the cost of a new field in the record and in the JSONL.
+  - *Suggestions overtaken by a later pass.* An early-pass suggestion can sit on text a later pass then rewrites, so the suggestion points at text that no longer exists in the output. The spec doesn't yet say whether to drop it, keep it, or block the later pass there.
 - Related Pydurma issues: [WeBuddhist/BEC#470](https://github.com/WeBuddhist/BEC/issues/470) (archaic → modern) and [WeBuddhist/BEC#472](https://github.com/WeBuddhist/BEC/issues/472) (familiar alternative spelling).
 - The issue tracker is local (`.scratch/`) for now, because the GitHub token can't write Issues. This spec and its tickets can move to GitHub Issues once that is fixed.
