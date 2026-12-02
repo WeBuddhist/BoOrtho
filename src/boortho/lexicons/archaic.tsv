@@ -1,0 +1,164 @@
+source	target	ambiguous	reference	note
+ཀོར་ཙེ	ཀོར་ཚེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཀྱོ་ཏང	ཀྱོ་བ་ཏང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཀྱོ་རང	ཀྱོ	false	alternatives.sqlite	
+ཀླལ	གླལ	false	alternatives.sqlite	
+ཁ་མྱེད	ཁ་མེད	false	alternatives.sqlite	
+ཁ་འཛིནད	ཁ་འཛིན་པ	false	alternatives.sqlite	
+ཁུམས	འཁུམས	false	monlam_alt_spellings.csv	
+ཁྲལད་སྩང	ཁྲལ་སྩལ	false	alternatives.sqlite	
+ཁྲི་མོན	ཁྲི་མུན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ག་དག	ག་ཐག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ག་ཕུར	ག་པུར	false	alternatives.sqlite	
+གཉའ་བོ	གཉའ་པོ	false	monlam_alt_spellings.csv	
+གཉི	གཉིས	false	alternatives.sqlite	
+གཏི་ལུམ	གཏུ་ལུམ	false	monlam_alt_spellings.csv	
+གཏུ་ལུམ་པ	གཏུ་ལུམ	false	alternatives.sqlite	
+གཐང་བ	གཐང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+གཐོགས་པ	གཐོགས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+གཞབས་པ	བཞགས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+གཡུང་པོ	གཡུང་བ	false	alternatives.sqlite	
+གསག	གསེག	false	monlam_alt_spellings.csv	
+ཅི་ཀ	ཅི་ག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཅི་ཆིབ	ཅི་ཆབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཅུང	གཅུང	false	monlam_alt_spellings.csv	
+ཅོང་ཞུ	ཅོང་ཞི	false	monlam_alt_spellings.csv	
+ཆག་ཙེ	ཆག་ཚེ	false	alternatives.sqlite	
+ཐེན་ཅེར	ཐེན་ཆེར	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཐོ་འཚམ་པ	མཐོ་འཚམ་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+ཐོན་བུ	ཐོམ་བུ	false	alternatives.sqlite	
+དཀོན་པ	དཀོན་པོ	false	alternatives.sqlite	
+དགུན་གདུང	དགུན་དུང	false	alternatives.sqlite	
+དངོའ	དངོ	false	alternatives.sqlite	
+དཔུང་དམྱྀག་བྱུང	དཔུང་དམྱིག་བྱུང	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+དབའ་སྒལ	དབའ་རྒལ	false	monlam_alt_spellings.csv	
+དབུ་རྨོག་བརྩན་བ	དབུ་རྨོག་བཙན་པ	false	monlam_alt_spellings.csv	
+དབྱིག་པ	དབྱུག་པ	false	alternatives.sqlite	
+དམིག་གུ	དམིག་བུ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+དམེའ	དམེ	false	alternatives.sqlite	
+ནེའུ་ལྡངས	ནེའུ་ལྡང	false	monlam_alt_spellings.csv	
+པ་ཆར	པ་ཅར	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+པན་ཆད	པན་ཅད	false	alternatives.sqlite	
+ཕམ་འབབས	ཕམ་ཕབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཕེབ་རྡོབ	ཕེག་རྡོབ	false	alternatives.sqlite	
+ཕྱམ་ཆད	ཕྱམ་ཕྱད	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ཕྱི་མ་འཕྲེད	ཕྱི་མ་བྲེད	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ཕྱུགས་ཕྱུང	ཕྱུགས་ཆུང	false	monlam_alt_spellings.csv	
+བཀའ་འཆིད	བཀའ་མཆིད	false	monlam_alt_spellings.csv	
+བཀའ་འཕྲིང	བཀའ་ཕྲིན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+བཀྱིས་པ	བཀྱིལ་བ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+བཀྲེས་སྔབ	བཀྲེས་རྔབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+བཞམས	གཞམས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+བསྐྱོས་པ	སྐྱོས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+བསྩགས	བསགས	false	alternatives.sqlite	
+བླ་སྐྱེལ་བ	བླ་བསྐྱལ་བ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+མཁར་ལེན	མཁར་ལན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+མཚམས་བསྐུམས་པ	མཚམས་བསྐུམ་པ	false	monlam_alt_spellings.csv	
+མོ་ཤམ	མོ་གཤམ	false	monlam_alt_spellings.csv	
+མོང་རྟུལ	མོང་བརྟུལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+མྱེས་ཕོ	མྱེས་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཙི་ཚུག	ཅི་ཙུག	false	alternatives.sqlite	
+ཙུམ་པན	ཙུན་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཚད་མྱེད་པ	ཚད་མྱེད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཚུན་ཚད	ཚུན་ཅད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཚེ་གུ	ཙི་གུ	false	alternatives.sqlite	
+ཚེ་འདའས	ཚེ་འདའ	false	alternatives.sqlite	
+ཝང་ལོང	ཝ་ལོང	false	alternatives.sqlite	
+ཞང་ལོན་ཆེད་ཕོ	ཞང་བློན་ཆེད་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཞང་སློ	ཞང་ལོན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཞལ་འཚུས	ཞལ་ཚུས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཟད་མྱི་ཤེས་ཕའ	ཟད་མྱི་ཤེས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཟའ་བོག	ཟ་འོག	false	alternatives.sqlite	
+ཟས་བརྣོགས་པ	ཟས་རྣོག་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཁོར་ཟུག	ཁོར་ཟུག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འགོག་ནན	མགོ་ནན	false	alternatives.sqlite	
+འགྲོངས་གརྡངས་པ	འགྲོངས་གདངས་པ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+འཆུར་བ	འཇུར	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+འཇིག་རྟེནད	འཇིག་རྟེན	false	alternatives.sqlite	
+འཇིང	མཇིང	true	monlam_alt_spellings.csv	also read as འཇིངས (alternatives.sqlite)
+འཇུར་བ	འཇུར་མ	false	alternatives.sqlite	
+འཐམས་མྱེད་པའ	འཐམས་མེད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཐེམས	ཐེམས	false	alternatives.sqlite	
+འདའས་པ	འདའས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འདུ་འཛིའ	འདུ་འཛི	false	alternatives.sqlite	
+འདུན་ཙ	འདུན་ཁང	false	alternatives.sqlite	
+འདྲའ་བ	འདྲ་བ	false	alternatives.sqlite	
+འདྲོན་ཕོ	འདྲོན་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཔེལ་བ	འཔེལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཕྱད་པ	ཕྱད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཕྱེན་བཏང་བ	ཕྱེན་བཏང་བ	false	alternatives.sqlite	
+འབྲུ་འབྲེལ	འབྲུ་འགྲེལ	false	alternatives.sqlite	
+འབྲེང་པ	འབྲེང་བུ	false	alternatives.sqlite	
+འཙལད	བཙལད	false	alternatives.sqlite	
+འཚལད་མའ་འཚལ	འཚལ་མ་འཚལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འཛུར་ཕ	འཛུར	false	alternatives.sqlite	
+འཛེན་པོ	མཛན་པོ	false	alternatives.sqlite	
+འཛེར	མཛེར	false	monlam_alt_spellings.csv	
+འུང་ཏེང	འུང་ཏེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འུང་སྟེ	འུང་ཏེ	true	alternatives.sqlite	source is also a modern word or Monlam headword; target is itself listed in archaic_words.yml
+འུང་སྟེང	འུང་ཏེ	false	monlam_alt_spellings.csv	via འུང་སྟེ; target is itself listed in archaic_words.yml
+འོ་བཟེ་པ	འོ་བཟེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+འོ་བརྒྱལ་པ	འོ་རྒྱལ་པ	false	alternatives.sqlite	
+འོག་པགས	འོག་པག	false	monlam_alt_spellings.csv	
+ཡ་བོ	ཡ་པོ	false	alternatives.sqlite	
+ཡ་ཟ་མ་ལུགས	ཡ་ཟ་མ་ལུག	false	alternatives.sqlite	
+ཡི་ག་འཆུས་པ	ཡི་ག་འཆུ་བ	false	alternatives.sqlite	
+ཡུལ་བཟུང	ཡུལ་གཟུང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཡོན་དབུལ་བ	ཡོན་ཏུ་དབུལ་བ	false	alternatives.sqlite	
+ཡོལ་སྒོ	ཡོལ་གོ	false	alternatives.sqlite	
+རལ་ག	རལ་གུ	false	alternatives.sqlite	
+རལ་ཚོགས	རལ་ཅོག	false	alternatives.sqlite	
+རེག་གཟིགས	རེག་ཟིག	false	alternatives.sqlite	
+རྔན་ཅན	རྔན་ཆེན	true	monlam_alt_spellings.csv	also read as རྔན་ཆན (alternatives.sqlite)
+རྔན་ཆན	རྔན་ཆེན	false	monlam_alt_spellings.csv	
+རྔེ་ཆེན	རྔེ་ཅན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྣ་རུ	ན་རོ	false	monlam_alt_spellings.csv	
+རྣིལ	རྙིལ	false	alternatives.sqlite	
+རྨག་ཆད	རྨ་ག་ཆད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྨད་ཆད	རྨ་ག་ཆད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྨེ	སྨེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྨེག་གཏའ	རྨེག་བཏའ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྨེའུ	སྨེའུ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+རྨེའུ་ཟན	སྨེའུ་ཟན	false	alternatives.sqlite	
+རྩེལ	སྩེལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ལོ་ཐོ	ལི་ཐོ	false	alternatives.sqlite	
+ལོན	ལན	false	alternatives.sqlite	
+ལྐུག	ལྐུགས	false	alternatives.sqlite	
+ལྡང་ཀ་སྐ	ལྡང་སྐོ་སྐ	false	alternatives.sqlite	
+སྐད་ཅ	སྐད་ཆ	false	alternatives.sqlite	
+སྐུན་ཁར	སྐུན་མཁར	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྐུན་བུ	སྐུན་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྐྱ་བ	སྐྱ་བོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+སྐྱི་བུངས	སྐྱི་བུང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྐྱོར་འབྱིན	དཀྱོར་འབྱིན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྔོ་རྔད	སྔོ་ངད	false	alternatives.sqlite	
+སྙེས་འབོལ	སྙེ་འབོལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྟོངས་གཅོད	སྟོང་གཅོད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྡུག་གུ	སྡུ་གུ	false	alternatives.sqlite	
+སྣམ་ཕྱིས	སྣམ་ཕྱིང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྣུམ་པ	སྣུམ་པོ	false	alternatives.sqlite	
+སྤྱིལ་པོ	སྤྱིལ་བུ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྤྲལ་རིས	དཔྲལ་རིས	false	alternatives.sqlite	
+སྦུན་མ	སྦུན་པ	false	alternatives.sqlite	
+སྦེ་ཁ	སྦེ་ཀ	true	monlam_alt_spellings.csv	also read as སྦེ་ག (alternatives.sqlite); target is itself listed in archaic_words.yml
+སྦེ་ག	སྦེ་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+སྨང་ཚེར	སྨང་ཙེར	false	alternatives.sqlite	
+སྨིག་མ	སྨྱུག་མ	false	alternatives.sqlite	
+སྨེག་པ	སྨྲེག་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྨེད་པ	རྨེད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྨོད་འདྲིན	སྨོན་འདྲིན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+སྨོན་འགྲིན	སྨོན་འདྲིན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+སྨྱག་ཀ	སྨྱན་ཀ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སྨྱན་ཁ	སྨྱན་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+སྨྱན་ག	སྨྱན་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+སྨྱི་གུ	སྨྱུ་གུ	true	monlam_alt_spellings.csv	also read as སྨྱུག་གུ (alternatives.sqlite)
+སྨྱིག	སྨྱུག	true	monlam_alt_spellings.csv	also read as སྨྱུག་མ (monlam_alt_spellings.csv)
+སྨྱིག་མ	སྨྱུག་མ	false	monlam_alt_spellings.csv	
+སྨྱིན་མ	སྨིན་མ	false	alternatives.sqlite	
+སྲེ་བོ	བསྲེ་བོ	false	alternatives.sqlite	
+སྲེ་མོ	སྲེ་མོང	false	monlam_alt_spellings.csv	
+སླ་ཙ	སླད་ཚ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+སླགས་པ	སླག་པ	false	alternatives.sqlite	
+སློས	སླེས	false	monlam_alt_spellings.csv	
+ཧྲུལ་བ	ཧྲུལ་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ཨང་རས	ཨང་རག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
