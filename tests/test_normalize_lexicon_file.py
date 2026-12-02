@@ -53,3 +53,17 @@ def test_a_user_lexicon_missing_a_column_is_not_loaded(tmp_path):
 
     with pytest.raises(LexiconError, match="missing column.*ambiguous"):
         normalize("ཀ།", types=["archaic"], lexicons={"archaic": lexicon})
+
+
+def test_a_broken_user_lexicon_is_an_error_even_if_its_type_is_disabled(tmp_path):
+    lexicon = write_lexicon(tmp_path / "broken.tsv", ("ཀ", "ཀ"))
+
+    with pytest.raises(LexiconError, match="equals its target"):
+        normalize("ཀ།", types=["abbreviation"], lexicons={"archaic": lexicon})
+
+
+def test_a_missing_user_lexicon_is_an_error_even_if_its_type_is_disabled(tmp_path):
+    with pytest.raises(OSError):
+        normalize(
+            "ཀ།", types=[], lexicons={"variant-spelling": tmp_path / "missing.tsv"}
+        )
