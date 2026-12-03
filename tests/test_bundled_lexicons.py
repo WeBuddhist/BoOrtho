@@ -3,8 +3,6 @@ from importlib.resources import files
 import pytest
 
 from boortho import (
-    ERROR,
-    WARNING,
     bundled_lexicon_file,
     check_lexicons,
     load_bundled_lexicon,
@@ -16,9 +14,9 @@ HEADER = ["source", "target", "ambiguous", "reference", "note"]
 @pytest.mark.parametrize(
     "name, entries",
     [
-        ("abbreviation.tsv", 350),
-        ("archaic.tsv", 163),
-        ("variant_spelling.tsv", 2393),
+        ("abbreviation.tsv", 337),
+        ("archaic.tsv", 156),
+        ("variant_spelling.tsv", 1882),
     ],
 )
 def test_bundled_lexicon_can_be_read_from_the_package(name, entries):
@@ -35,13 +33,13 @@ def test_bundled_lexicons_can_be_loaded_by_replacement_type():
     lexicon = load_bundled_lexicon("abbreviation")
 
     assert lexicon.name == "boortho/lexicons/abbreviation.tsv"
-    assert len(lexicon.entries) == 350
-    entry = lexicon.entries[93 - 2]
-    assert (entry.source, entry.target, entry.row) == ("ཐཾད", "ཐམས་ཅད", 93)
+    assert len(lexicon.entries) == 337
+    entry = lexicon.entries[91 - 2]
+    assert (entry.source, entry.target, entry.row) == ("ཐཾད", "ཐམས་ཅད", 91)
     assert bundled_lexicon_file("variant-spelling").name == "variant_spelling.tsv"
 
 
-def test_bundled_lexicons_pass_the_check_with_one_known_warning():
+def test_bundled_lexicons_pass_the_check_without_findings():
     lexicons = files("boortho") / "lexicons"
 
     findings = check_lexicons(
@@ -52,8 +50,4 @@ def test_bundled_lexicons_pass_the_check_with_one_known_warning():
         ]
     )
 
-    assert [f for f in findings if f.severity == ERROR] == []
-    [warning] = [f for f in findings if f.severity == WARNING]
-    assert warning.lexicon.endswith("variant_spelling.tsv")
-    assert "'གསུབ'" in warning.message
-    assert "abbreviation.tsv" in warning.message
+    assert findings == []

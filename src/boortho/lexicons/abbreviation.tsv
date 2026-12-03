@@ -44,7 +44,6 @@ source	target	ambiguous	reference	note
 གཟེུད་	གཟུགས་མེད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	formless, immaterial
 གཟེུར་	གཟུག་ཟེར་	true	Transcription Standards, བསྐུངས་ཡིག sheet	headache; alternative expansions: གཟུག་གཟེར་
 གཟོུ་	གཟུ་བོ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	straightforward, upright, honest
-གསུབ་	གསུང་རབ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	discourse, sermon
 གོུག་	གུར་ཐོག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	upper covering of a tent
 གྱིུག་	གྱུར་ཅིག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	may it be!
 གྲུབྙི་	གྲུབ་ཉི་	false	Transcription Standards, བསྐུངས་ཡིག sheet	two accomplishments
@@ -65,7 +64,6 @@ source	target	ambiguous	reference	note
 ཆིུལ་	ཆུ་དཀྱིལ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	middle of a river
 ཆོུད་	ཆུ་སྟོད་	true	Transcription Standards, བསྐུངས་ཡིག sheet	one of the 28 constellations; also read as ཆུ་སྣོད་ (Transcription Standards, བསྐུངས་ཡིག sheet)
 ཆུཾད་	ཆུ་སྨད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	one of the 28 constellations
-ཆེས་	ཆ་ཤེས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 ཆོསྤྱོད་	ཆོས་སྤྱོད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	dharma activities
 ཆྡ་	ཆད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	shortage, deficit, omission, absence
 ཆྲིུན་	ཆུ་སྲིན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	water dragon, crocodile
@@ -122,12 +120,10 @@ source	target	ambiguous	reference	note
 དབྱེརེད་	དབྱེར་མེད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	indivisibility, inseparability
 དམིར་	མིག་དམར་	false	Transcription Standards, བསྐུངས་ཡིག sheet	mars; wood mouse year
 དམུང་	དམག་དཔུང་	false	Transcription Standards, བསྐུངས་ཡིག sheet	army
-དམོན་	དམག་དཔོན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	army commander
 དུརྲོད་	དུར་ཁྲོད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	place where the dead are buried, cremated or disposed of
 དུསུ་	དུས་སུ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	when, at the time of
 དུསྱིགས་	དུས་དབྱིགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 དེནིཊེ་པ་	དེ་བཞིན་གཤེགས་པ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	tathagata
-དཾ་	དམ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 དྲགོ་	དྲག་པོ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	strong; violent, fierce; iron monkey year
 དྲགོས་	དྲག་ཤོས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	best, superior; title for Bhutanese aristocracy
 དྲུངྡུ་	དྲུང་དུ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	in the presence of, near to
@@ -142,17 +138,13 @@ source	target	ambiguous	reference	note
 པླིང་	པི་ལིང་	false	Transcription Standards, བསྐུངས་ཡིག sheet	demigod
 ཕནོད་	ཕན་གནོད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	benefit and harm
 ཕརོལ་	ཕོ་རོལ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
-ཕུགས་	ཕུན་ཚོགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	distinguishment, excellence, abundance, perfection
 ཕོུག༹ས་	ཕུན་ཚོགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	distinguishment, excellence, abundance, perfection
 ཕྙོ་	ཕོ་ཉ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	messenger
 ཕྱ༹ལོ་	ཕྱག་འཚལ་ལོ་།	true	Transcription Standards, བསྐུངས་ཡིག sheet	also read as ཕྱག་འཚལ་ལོ་ (Transcription Standards, བསྐུངས་ཡིག sheet)
-ཕྲིས་	ཕྲིན་ལས་	true	Transcription Standards, བསྐུངས་ཡིག sheet	deed, action; also read as འཕྲིན་ལས་ (Transcription Standards, བསྐུངས་ཡིག sheet)
-ཕྲོག་	ཕྲག་དོག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	jealousy, envy
 བཀའུང	བཀའ་ལུང	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 བཀྲིན་	བཀའ་དྲིན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	kindness
 བཀྲིས་	བཀྲ་ཤིས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	auspicious
 བཀྲིསྙི་	བཀྲ་ཤིས་ཉི་མ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	suns of fortune
-བཅུག་	བཅུ་དྲུག་	true	Transcription Standards, བསྐུངས་ཡིག sheet	sixteen; source is also a modern word or Monlam headword
 བཅུན་	བཅུ་བདུན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	seventeen
 བཅུམ་བཅུཾ་	བཅུ་གསུམ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	thirteen
 བཅིུ་	བཅུ་བཞི་	false	Transcription Standards, བསྐུངས་ཡིག sheet	fourteen
@@ -200,7 +192,6 @@ source	target	ambiguous	reference	note
 བྱཾས་	བྱམས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 བྲེམ་	བྲམ་ཟེ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	brahman, brahmin
 བློུན་	བླུན་པོ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	stupid, foolish
-བློས་	བློ་གྲོས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	intelligence
 བློོན་	བློན་པོ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	minister, official
 བློོས་	བློ་གྲོས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	intelligence
 མཁའགྲོ་	མཁའ་འགྲོ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	dakini
@@ -223,7 +214,6 @@ source	target	ambiguous	reference	note
 མཚྮུཾས་	མཚམས་ཞུས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 མི་འཕྲོདྙི་	མི་འཕྲོད་ཉི་	false	Transcription Standards, བསྐུངས་ཡིག sheet	unsuitable
 མིངུགས་	མིང་གཟུགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	name and form
-མིར་	མིག་དམར་	false	Transcription Standards, བསྐུངས་ཡིག sheet	mars; wood mouse year
 མིུག་	མུ་ཏིག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	pearl
 མེུ་	མུ་གེ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	famine
 མེུགས་	མུ་སྙེགས་	true	Transcription Standards, བསྐུངས་ཡིག sheet	also read as མུ་སྟེགས་ (Transcription Standards, བསྐུངས་ཡིག sheet)
@@ -296,7 +286,6 @@ source	target	ambiguous	reference	note
 ལེགསྦྱར་	ལེགས་སྦྱར་	false	Transcription Standards, བསྐུངས་ཡིག sheet	speech
 ལོངསྐུ་	ལོངས་སྐུ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	sambhogakaya
 ལོངསྤྱོད་	ལོངས་སྤྱོད་	false	Transcription Standards, བསྐུངས་ཡིག sheet	wealth, possessions, enjoyment
-ལཾ་	ལམ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 ལྕགསྒྲོག་	ལྕགས་སྒྲོག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	iron fetters , shackles
 ལྕཊ་	ལྕགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	iron
 ལྟུ་	ལྟ་བུ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	for example
@@ -316,13 +305,11 @@ source	target	ambiguous	reference	note
 སངྱས་	སངས་རྒྱས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	enlightenment; buddha
 སདྱས་	སངས་རྒྱས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	enlightenment; buddha
 སེངྒེ་	སེང་གེ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	lion
-སེན་	སེམས་ཅན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	sentient being
 སེསཾ་	སེམས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	cognition, awareness
 སེཾ་སེཾ་	སེམས་སེམས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	ཌ
 སེཾདའ་	སེམས་དཔའ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	brave mind, sattva
 སེཾན་	སེམས་ཅན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	sentient being
 སོཊ་	སོགས་	false	Transcription Standards, བསྐུངས་ཡིག sheet	and so forth, etc.
-སོན་	ས་བོན་	false	Transcription Standards, བསྐུངས་ཡིག sheet	seed; seed syllable
 སོསཾ་ཤིག་	སོམས་ཤིག་	false	Transcription Standards, བསྐུངས་ཡིག sheet	
 སོོབ་	སོ་སོ་བ་	false	Transcription Standards, བསྐུངས་ཡིག sheet	individual, distinct
 སོོར་	སོ་སོར་	false	Transcription Standards, བསྐུངས་ཡིག sheet	separately, individually, variously
