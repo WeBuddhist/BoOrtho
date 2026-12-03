@@ -12,7 +12,7 @@ def test_bundled_abbreviation_lexicon_is_used_by_default():
     assert_round_trip(text, result)
     assert result.text == "ཐམས་ཅད་ལ།"
     [record] = result.change_log
-    assert (record.entry.lexicon, record.entry.row) == (BUNDLED, 93)
+    assert (record.entry.lexicon, record.entry.row) == (BUNDLED, 91)
 
 
 def test_user_lexicon_extends_the_bundled_one_and_wins_on_a_clash(tmp_path):
@@ -25,7 +25,7 @@ def test_user_lexicon_extends_the_bundled_one_and_wins_on_a_clash(tmp_path):
     assert_round_trip(text, result)
     assert result.text == "ཐམས་ཅད་ཀུན་དགའ་བོ་ཀ་ཀ་"
     assert [(r.entry.lexicon, r.entry.row) for r in result.change_log] == [
-        (BUNDLED, 93),
+        (BUNDLED, 91),
         (str(user), 3),
         (str(user), 2),
     ]

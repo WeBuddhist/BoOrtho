@@ -263,32 +263,32 @@ def test_suggestion_inside_an_earlier_replacement_links_to_it(tmp_path):
 
 # Real entries copied from the bundled lexicons, so the chains below happen
 # with real data without depending on where the rows sit in those files.
-# Abbreviation row 331 (its source types u before e):
-SKYE_RGU = ("\u0f66\u0f90\u0fb1\u0f74\u0f7a\u0f0b", "སྐྱེ་རྒུ་")
-# Variant-spelling row 2112:
-SKYE_DGU = ("སྐྱེ་རྒུ", "སྐྱེ་དགུ")
-# Archaic row 142:
-SBUN_PA = ("སྦུན་མ", "སྦུན་པ")
-# Variant-spelling row 2252:
-SPUN_PA = ("སྦུན་པ", "སྤུན་པ")
+# Abbreviation row 17 (its source types u before o):
+KHUR_TSHOS = ("\u0f41\u0f74\u0f7c\u0f66\u0f39\u0f0b", "ཁུར་ཚོས་")
+# Variant-spelling row 115:
+MKHUR_TSHOS = ("ཁུར་ཚོས", "མཁུར་ཚོས")
+# Archaic row 154:
+SLAG_PA = ("སླགས་པ", "སླག་པ")
+# Variant-spelling row 1816:
+SLOG_PA = ("སླག་པ", "སློག་པ")
 
 
 @pytest.mark.parametrize(
     "text, normalized, lexicon_rows",
     [
-        # The abbreviation expands སྐྱེུ to སྐྱེ་རྒུ, which the variant
-        # spelling rewrites to སྐྱེ་དགུ.
+        # The abbreviation expands ཁོུས༹ (typed o before u) to ཁུར་ཚོས, which
+        # the variant spelling rewrites to མཁུར་ཚོས.
         (
-            "སྐྱེུ།",
-            "སྐྱེ་དགུ།",
-            {"abbreviation": [SKYE_RGU], "variant-spelling": [SKYE_DGU]},
+            "ཁོུས༹།",
+            "མཁུར་ཚོས།",
+            {"abbreviation": [KHUR_TSHOS], "variant-spelling": [MKHUR_TSHOS]},
         ),
-        # The archaic entry rewrites སྦུན་མ to སྦུན་པ, which the variant
-        # spelling rewrites to སྤུན་པ.
+        # The archaic entry rewrites སླགས་པ to སླག་པ, which the variant
+        # spelling rewrites to སློག་པ.
         (
-            "སྦུན་མ།",
-            "སྤུན་པ།",
-            {"archaic": [SBUN_PA], "variant-spelling": [SPUN_PA]},
+            "སླགས་པ།",
+            "སློག་པ།",
+            {"archaic": [SLAG_PA], "variant-spelling": [SLOG_PA]},
         ),
     ],
 )

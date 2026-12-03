@@ -67,5 +67,4 @@ def test_check_with_no_files_checks_the_bundled_lexicons(capsys):
 
     out = capsys.readouterr().out
     assert status == 0
-    assert "variant_spelling.tsv:" in out
-    assert out.endswith("0 error(s), 1 warning(s)\n")
+    assert out == "0 error(s), 0 warning(s)\n"

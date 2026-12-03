@@ -141,7 +141,7 @@ def test_user_lexicon_extends_the_bundled_one_and_suggestions_are_logged(tmp_pat
     assert status == 0
     # The bundled entry is applied; the user's ambiguous entry is only suggested.
     assert out.read_text(encoding="utf-8") == "ཐམས་ཅད་ཀཀ་"
-    bundled = {"lexicon": "boortho/lexicons/abbreviation.tsv", "row": 93}
+    bundled = {"lexicon": "boortho/lexicons/abbreviation.tsv", "row": 91}
     assert [
         (r["source"], r["target"], r["entry"], r["status"])
         for r in read_changes(changes)

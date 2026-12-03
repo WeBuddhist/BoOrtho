@@ -3,7 +3,7 @@
 from collections import Counter
 from pathlib import Path
 
-from boortho import APPLIED, normalize
+from boortho import APPLIED, load_bundled_lexicon, normalize
 
 HEADER = "source\ttarget\tambiguous\treference\tnote"
 
@@ -114,3 +114,18 @@ def assert_round_trip(original: str, result) -> None:
         return False
 
     assert undo(result.text, len(steps) - 1), failures[0]
+
+
+def bundled_row(replacement_type: str, source: str) -> int:
+    """The row of the bundled entry for `source`, so tests do not hard-code it."""
+    [entry] = [
+        e for e in load_bundled_lexicon(replacement_type).entries if e.source == source
+    ]
+    return entry.row
+
+
+def normalize_bundled(text: str, types):
+    """Normalize with the bundled lexicons, checking the result round-trips."""
+    result = normalize(text, types=types)
+    assert_round_trip(text, result)
+    return result
