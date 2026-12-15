@@ -3,9 +3,32 @@
 from collections import Counter
 from pathlib import Path
 
-from boortho import APPLIED, load_bundled_lexicon, normalize
+from boortho import APPLIED, Span, load_bundled_lexicon, normalize
 
 HEADER = "source\ttarget\tambiguous\treference\tnote"
+
+
+class FakeSegmenter:
+    """An in-memory `Segmenter` that returns spans chosen by the caller.
+
+    It proves the `Segmenter` interface is usable by injection, without any
+    backend. Pass the word and sentence spans it should return; `text` is
+    ignored.
+    """
+
+    def __init__(
+        self,
+        word_spans: list[Span] | None = None,
+        sentence_spans: list[Span] | None = None,
+    ) -> None:
+        self._word_spans = list(word_spans or [])
+        self._sentence_spans = list(sentence_spans or [])
+
+    def word_spans(self, text: str) -> list[Span]:
+        return list(self._word_spans)
+
+    def sentence_spans(self, text: str) -> list[Span]:
+        return list(self._sentence_spans)
 
 
 def write_lexicon(path: Path, *rows: tuple[str, ...]) -> Path:

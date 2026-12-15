@@ -9,6 +9,12 @@ from boortho.lexicon import (
     load_bundled_lexicon,
 )
 from boortho.normalize import NormalizationResult, normalize
+from boortho.segment import (
+    Segmenter,
+    SegmenterUnavailableError,
+    Span,
+    default_segmenter,
+)
 
 __all__ = [
     "APPLIED",
@@ -21,8 +27,12 @@ __all__ = [
     "Finding",
     "LexiconError",
     "NormalizationResult",
+    "Segmenter",
+    "SegmenterUnavailableError",
+    "Span",
     "bundled_lexicon_file",
     "check_lexicons",
+    "default_segmenter",
     "load_bundled_lexicon",
     "normalize",
 ]
