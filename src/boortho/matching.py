@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 from boortho.canonical import canonicalize, is_syllable_char, syllable_spans
 from boortho.lexicon import Entry
+from boortho.lexicon_format import strip_tsheg
 
 
 def tokenize(text: str) -> list[tuple[int, int]]:
@@ -54,6 +55,18 @@ class Matcher:
         self._lengths = {
             first: sorted(counts, reverse=True) for first, counts in lengths.items()
         }
+
+    def entry_for(self, form: str) -> Entry | None:
+        """The entry whose canonical source tokens are exactly `form`'s, or None.
+
+        Unlike `find`, this recognizes `form` as a whole rather than a span
+        within a text, so a form is in the set only when it matches an entry
+        end to end. A trailing tsheg on `form` is not significant, just as it
+        is not on a lexicon source.
+        """
+        canonical = canonicalize(strip_tsheg(form))
+        key = tuple(canonical[s:e] for s, e in tokenize(canonical))
+        return self._entries.get(key)
 
     def find(self, text: str) -> list[CanonicalMatch]:
         """Scan canonical `text` left to right; the longest match wins."""

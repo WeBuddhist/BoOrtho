@@ -8,6 +8,7 @@ from boortho.lexicon import (
     bundled_lexicon_file,
     load_bundled_lexicon,
 )
+from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
 
 __all__ = [
@@ -20,9 +21,12 @@ __all__ = [
     "EntryRef",
     "Finding",
     "LexiconError",
+    "LookupMatch",
+    "LookupResult",
     "NormalizationResult",
     "bundled_lexicon_file",
     "check_lexicons",
     "load_bundled_lexicon",
+    "lookup",
     "normalize",
 ]
