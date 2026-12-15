@@ -24,6 +24,13 @@ classifiers = [
 boortho = "boortho.cli:main"
 
 [project.optional-dependencies]
+# The faster Rust tokenizer. Optional: it has no PyPI wheel and building it from
+# git needs a Rust toolchain, so it is not a hard dependency. python-botok stays
+# the default backend, so the package installs and runs without Rust. When
+# botok-rs is installed, the segmenter prefers it automatically.
+botok-rs = [
+    "botok-rs @ git+https://github.com/OpenPecha/botok-rs.git",
+]
 dev = [
     "pytest",
     "pytest-cov",
