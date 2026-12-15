@@ -8,6 +8,7 @@ from boortho.lexicon import (
     bundled_lexicon_file,
     load_bundled_lexicon,
 )
+from boortho.find_matches import TextMatch, find_matches
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import (
@@ -33,9 +34,11 @@ __all__ = [
     "Segmenter",
     "SegmenterUnavailableError",
     "Span",
+    "TextMatch",
     "bundled_lexicon_file",
     "check_lexicons",
     "default_segmenter",
+    "find_matches",
     "load_bundled_lexicon",
     "lookup",
     "normalize",
