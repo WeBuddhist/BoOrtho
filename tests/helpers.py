@@ -4,6 +4,8 @@ from collections import Counter
 from pathlib import Path
 
 from boortho import APPLIED, Span, load_bundled_lexicon, normalize
+from boortho.canonical import is_syllable_char
+from boortho.matching import tokenize
 
 HEADER = "source\ttarget\tambiguous\treference\tnote"
 
@@ -29,6 +31,24 @@ class FakeSegmenter:
 
     def sentence_spans(self, text: str) -> list[Span]:
         return list(self._sentence_spans)
+
+
+class PerSyllableSegmenter:
+    """A `Segmenter` that calls every syllable its own word.
+
+    Under it every single-syllable match sits on a word boundary, so the
+    single-syllable gate applies every match -- exactly the behavior before the
+    gate existed. Tests that are not about the gate inject it to keep the gate a
+    transparent, deterministic no-op without pulling in a real backend. Unlike
+    `FakeSegmenter`, it reads `text`, so it stays correct across the successive
+    texts of a multi-pass `normalize`.
+    """
+
+    def word_spans(self, text: str) -> list[Span]:
+        return [(s, e) for s, e in tokenize(text) if is_syllable_char(text[s])]
+
+    def sentence_spans(self, text: str) -> list[Span]:
+        return [(0, len(text))] if text else []
 
 
 def write_lexicon(path: Path, *rows: tuple[str, ...]) -> Path:

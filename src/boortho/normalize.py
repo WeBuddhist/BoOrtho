@@ -7,9 +7,10 @@ from dataclasses import dataclass
 
 from boortho.changelog import ChangeRecord
 from boortho.lexicon import REPLACEMENT_TYPES, LexiconPath, lexicons_for, load_lexicon
-from boortho.matching import Matcher
+from boortho.matching import Matcher, segmenter_provider
 from boortho.origins import OriginMap
 from boortho.passes import run_pass
+from boortho.segment import Segmenter
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ def normalize(
     types: str | Iterable[str] = REPLACEMENT_TYPES,
     lexicons: Mapping[str, LexiconPath] | None = None,
     replace: bool = False,
+    segmenter: Segmenter | None = None,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
@@ -35,6 +37,15 @@ def normalize(
     REPLACEMENT_TYPES, on the previous pass's output. Every change-log record
     points into the original text; a record that rewrites text an earlier
     replacement produced builds on it (see `boortho.origins`).
+
+    A single-syllable source form is only applied where it stands as a whole
+    segmented word; where it falls inside a longer word it is skipped silently,
+    leaving no change-log record (see `boortho.matching.gate`). `segmenter` is
+    the word segmenter this gate uses; when it is omitted and the gate is
+    actually needed -- an enabled lexicon holds a single-syllable entry -- the
+    default backend is built once via `default_segmenter`, which raises
+    `SegmenterUnavailableError` if none is installed. When no enabled entry is
+    single-syllable, no segmenter is built.
 
     Every user lexicon given is loaded, even for a disabled type, so a missing
     or broken file is always an error.
@@ -57,10 +68,12 @@ def normalize(
         elif user_path is not None:
             load_lexicon(user_path)
 
+    provider = segmenter_provider(segmenter)
+
     change_log: list[ChangeRecord] = []
     origins = OriginMap(len(text))
     for replacement_type, matcher in matchers.items():
-        result = run_pass(text, matcher)
+        result = run_pass(text, matcher, provider)
         first_id = len(change_log) + 1
         edits = [match.edit(first_id + i) for i, match in enumerate(result.matches)]
         for edit, match, origin in zip(edits, result.matches, origins.apply(edits)):
