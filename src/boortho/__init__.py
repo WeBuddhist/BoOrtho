@@ -10,6 +10,12 @@ from boortho.lexicon import (
 )
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
+from boortho.segment import (
+    Segmenter,
+    SegmenterUnavailableError,
+    Span,
+    default_segmenter,
+)
 
 __all__ = [
     "APPLIED",
@@ -24,8 +30,12 @@ __all__ = [
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
+    "Segmenter",
+    "SegmenterUnavailableError",
+    "Span",
     "bundled_lexicon_file",
     "check_lexicons",
+    "default_segmenter",
     "load_bundled_lexicon",
     "lookup",
     "normalize",
