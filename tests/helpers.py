@@ -1,9 +1,11 @@
 """Shared helpers for normalization tests."""
 
+import json
+import os
 from collections import Counter
 from pathlib import Path
 
-from boortho import APPLIED, Span, load_bundled_lexicon, normalize
+from boortho import APPLIED, Span, Token, load_bundled_lexicon, normalize
 from boortho.canonical import is_syllable_char
 from boortho.matching import tokenize
 
@@ -172,3 +174,64 @@ def normalize_bundled(text: str, types):
     result = normalize(text, types=types)
     assert_round_trip(text, result)
     return result
+
+
+class RecordedTokenSegmenter:
+    """A `TaggedSegmenter` that replays tagged tokens recorded from a real botok.
+
+    The particle engine needs part-of-speech tags, which a span-only fake cannot
+    give faithfully. `tests/data/particle_tokens.json` holds, for each text the
+    particle tests use, the tokens botok produced (text offsets, pos, chunk
+    type). Replaying them keeps those tests offline and deterministic while
+    still exercising the engine on real botok tagging.
+
+    To (re)record after adding or changing test texts, run the suite with
+    `BOORTHO_RECORD_TOKENS=1` in an environment where botok is installed; any
+    text missing from the fixture is tokenized with the real default segmenter
+    and the fixture is rewritten.
+    """
+
+    PATH = Path(__file__).parent / "data" / "particle_tokens.json"
+
+    def __init__(self) -> None:
+        self._data: dict = json.loads(self.PATH.read_text(encoding="utf-8"))
+
+    def tokens(self, text: str) -> list[Token]:
+        if text not in self._data:
+            if not os.environ.get("BOORTHO_RECORD_TOKENS"):
+                raise KeyError(
+                    f"no recorded tokens for {text!r}; "
+                    "run with BOORTHO_RECORD_TOKENS=1 and botok installed"
+                )
+            from boortho.segment import resolve_segmenter
+
+            toks = resolve_segmenter().tokens(text)
+            self._data[text] = [[t.text, t.start, t.end, t.pos, t.chunk] for t in toks]
+            self.PATH.write_text(
+                json.dumps(self._data, ensure_ascii=False, indent=0, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+        return [Token(*row) for row in self._data[text]]
+
+    def word_spans(self, text: str) -> list[Span]:
+        return [(t.start, t.end) for t in self.tokens(text)]
+
+    def sentence_spans(self, text: str) -> list[Span]:
+        return [(0, len(text))] if text else []
+
+
+def fix(text: str, groups=None, protect: bool = False):
+    """Run the particle engine on `text` with the recorded-token segmenter."""
+    from boortho.particles import apply_particles
+
+    return apply_particles(text, RecordedTokenSegmenter(), groups, protect)
+
+
+def fixed(text: str, groups=None) -> str:
+    return fix(text, groups).text
+
+
+def edits(text: str, groups=None):
+    from boortho.particles import particle_edits
+
+    return particle_edits(text, RecordedTokenSegmenter(), groups)

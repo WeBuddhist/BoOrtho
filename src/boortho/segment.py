@@ -20,6 +20,7 @@ it was passed in, in text order.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
@@ -44,6 +45,37 @@ class Segmenter(Protocol):
 
     def sentence_spans(self, text: str) -> list[Span]:
         """The span of every sentence found in `text`, in text order."""
+        ...
+
+
+@dataclass(frozen=True)
+class Token:
+    """One tagged token: `text[start:end]` with its part of speech and chunk type.
+
+    `pos` is the segmenter's part-of-speech tag (`"PART"` for a particle, empty
+    for punctuation); `chunk` is its chunk type (`"TEXT"` for running Tibetan
+    text, `"PUNCT"` for punctuation, and so on). `text` is exactly
+    `text[start:end]` of the input and includes a trailing tsheg.
+    """
+
+    text: str
+    start: int
+    end: int
+    pos: str
+    chunk: str
+
+
+@runtime_checkable
+class TaggedSegmenter(Segmenter, Protocol):
+    """A `Segmenter` that can also return tagged tokens.
+
+    Particle fixing needs the part-of-speech tag and chunk type of each token,
+    which the span-only `Segmenter` interface does not carry. A backend that
+    offers `tokens` serves both.
+    """
+
+    def tokens(self, text: str) -> list[Token]:
+        """Every token of `text` in text order, tiling its words and punctuation."""
         ...
 
 
@@ -87,6 +119,19 @@ class BotokSegmenter:
         return [
             (token.start, token.start + token.len) for token in self._tokenize(text)
         ]
+
+    def tokens(self, text: str) -> list[Token]:
+        # split_affixes=False keeps a particle-bearing syllable such as པའི as
+        # one token, which is how the particle rules were written.
+        if not text:
+            return []
+        out: list[Token] = []
+        for t in self._get_tokenizer().tokenize(text, split_affixes=False):
+            end = t.start + t.len
+            if text[t.start : end] != t.text:
+                raise ValueError("botok offsets do not line up with the text")
+            out.append(Token(t.text, t.start, end, t.pos or "", t.chunk_type or ""))
+        return out
 
     def sentence_spans(self, text: str) -> list[Span]:
         from botok import sentence_tokenizer
@@ -164,6 +209,18 @@ class BotokRsSegmenter:
         return [
             (to_char[token.start], to_char[token.start + token.len]) for token in tokens
         ]
+
+    def tokens(self, text: str) -> list[Token]:
+        if not text:
+            return []
+        to_char = _byte_to_char_index(text)
+        out: list[Token] = []
+        for t in self._get_tokenizer().tokenize(text, split_affixes=False):
+            start, end = to_char[t.start], to_char[t.start + t.len]
+            if text[start:end] != t.text:
+                raise ValueError("botok-rs offsets do not line up with the text")
+            out.append(Token(t.text, start, end, t.pos or "", t.chunk_type or ""))
+        return out
 
     def sentence_spans(self, text: str) -> list[Span]:
         from botok_rs import sentence_tokenize

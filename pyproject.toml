@@ -39,7 +39,7 @@ dev = [
 ]
 
 [tool.setuptools.package-data]
-boortho = ["lexicons/*.tsv"]
+boortho = ["lexicons/*.tsv", "data/*.json"]
 
 [project.urls]
 "Homepage" = "https://github.com/WeBuddhist/BoOrtho"
