@@ -13,7 +13,13 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-from boortho.canonical import canonicalize, is_syllable_char, syllable_spans
+from boortho.canonical import (
+    NON_BREAKING_TSHEG,
+    TSHEG,
+    canonicalize,
+    is_syllable_char,
+    syllable_spans,
+)
 from boortho.lexicon import Entry
 from boortho.lexicon_format import strip_tsheg
 from boortho.segment import Segmenter, default_segmenter
@@ -185,8 +191,20 @@ def gate(
     single = [is_single_syllable(match.source) for match in matches]
     if not any(single):
         return [True] * len(matches)
-    words = {tuple(span) for span in backend.word_spans(text)}
+    # Real segmenters return a word with its trailing tsheg (དགུང་) while a
+    # match is the bare syllable (དགུང), so compare spans without that tsheg.
+    words = {_without_trailing_tsheg(text, span) for span in backend.word_spans(text)}
     return [
-        ((match.start, match.end) in words) if is_single else True
+        (_without_trailing_tsheg(text, (match.start, match.end)) in words)
+        if is_single
+        else True
         for match, is_single in zip(matches, single)
     ]
+
+
+def _without_trailing_tsheg(text: str, span: Sequence[int]) -> tuple[int, int]:
+    """`span` with one trailing tsheg dropped, if the span is more than it."""
+    start, end = span
+    if end - start > 1 and text[end - 1] in (TSHEG, NON_BREAKING_TSHEG):
+        end -= 1
+    return start, end

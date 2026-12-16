@@ -66,3 +66,19 @@ def test_botok_rs_and_python_botok_give_the_same_particle_fixes(protect):
         assert outcome(apply_particles(text, botok_rs, protect=protect)) == outcome(
             apply_particles(text, python_botok, protect=protect)
         ), text
+
+
+@pytest.mark.skipif(not botok_installed, reason="botok is not installed")
+def test_a_real_segmenter_lets_a_standalone_single_syllable_entry_apply(tmp_path):
+    """Real segmenters return དགུང་ with its tsheg; the gate must still accept it."""
+    from boortho import find_matches, normalize
+    from tests.helpers import write_lexicon
+
+    lexicons = {"archaic": write_lexicon(tmp_path / "a.tsv", ("དགུང", "དགོང"))}
+    segmenter = BotokSegmenter()
+
+    standalone = normalize("དགུང་འདས་སོ།", types="archaic", lexicons=lexicons, segmenter=segmenter)
+    inside = find_matches("ཞེས་དགུང་ལོ།", types="archaic", lexicons=lexicons, segmenter=segmenter)
+
+    assert standalone.text == "དགོང་འདས་སོ།"
+    assert [m.applicable for m in inside] == [False]

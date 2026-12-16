@@ -241,3 +241,48 @@ def test_a_gated_out_syllable_does_not_block_a_multi_syllable_match_in_the_text(
     )
     assert result.text == TSHEG.join(["ཀ", "ང", "ག"])
     assert [r.source for r in result.change_log] == ["ཁ་ཀ"]
+
+
+# (e) real segmenters return a word with its trailing tsheg; the match is the bare syllable.
+
+TSHEG_TEXT = "དགུང་འདས་སོ།"  # the word དགུང་ (0, 5) stands alone
+LONGER_TEXT = "དགུང་ལོ།"  # དགུང་ལོ (0, 8) is one longer word
+
+
+def dgung_lexicon(tmp_path):
+    return {"archaic": write_lexicon(tmp_path / "a.tsv", ("དགུང", "དགོང"))}
+
+
+def test_a_standalone_word_with_its_trailing_tsheg_is_applied(tmp_path):
+    result = normalize(
+        TSHEG_TEXT,
+        types="archaic",
+        lexicons=dgung_lexicon(tmp_path),
+        segmenter=FakeSegmenter(word_spans=[(0, 5), (5, 9)]),
+    )
+
+    assert result.text == "དགོང་འདས་སོ།"
+    assert [r.target for r in result.change_log] == ["དགོང"]
+
+
+def test_find_matches_marks_it_applicable_when_the_word_has_a_trailing_tsheg(tmp_path):
+    (match,) = find_matches(
+        TSHEG_TEXT,
+        types="archaic",
+        lexicons=dgung_lexicon(tmp_path),
+        segmenter=FakeSegmenter(word_spans=[(0, 5), (5, 9)]),
+    )
+
+    assert match.applicable is True
+
+
+def test_a_syllable_inside_a_longer_word_is_still_gated_out(tmp_path):
+    result = normalize(
+        LONGER_TEXT,
+        types="archaic",
+        lexicons=dgung_lexicon(tmp_path),
+        segmenter=FakeSegmenter(word_spans=[(0, 8), (8, 9)]),
+    )
+
+    assert result.text == LONGER_TEXT
+    assert result.change_log == []
