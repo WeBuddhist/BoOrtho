@@ -1,6 +1,6 @@
 """BoOrtho: normalize the orthography of Tibetan texts."""
 
-from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef
+from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef, RuleRef
 from boortho.check import ERROR, WARNING, Finding, check_lexicons
 from boortho.lexicon import (
     REPLACEMENT_TYPES,
@@ -9,6 +9,7 @@ from boortho.lexicon import (
     load_bundled_lexicon,
 )
 from boortho.find_matches import TextMatch, find_matches
+from boortho.fix_particles import fix_particles
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import (
@@ -33,6 +34,7 @@ __all__ = [
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
+    "RuleRef",
     "Segmenter",
     "TaggedSegmenter",
     "Token",
@@ -43,6 +45,7 @@ __all__ = [
     "check_lexicons",
     "default_segmenter",
     "find_matches",
+    "fix_particles",
     "load_bundled_lexicon",
     "lookup",
     "normalize",
