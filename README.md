@@ -40,6 +40,26 @@ With _Project Name_ you can _verb_ _noun_...
 _Project Name_ helps you _verb_ _noun_...
 
 
+## Normalizing one type at a time
+`normalize(text, types=[...])` runs several lexicon passes in a fixed order. To run
+a single type on its own, call one of the per-type functions. Each returns the same
+`NormalizationResult` (text and change log) as the equivalent `normalize` call, and
+takes the same optional user `lexicon`, `replace` flag and `segmenter`:
+
+```python
+from boortho import fix_abbreviations, fix_variants, fix_archaic, fix_particles
+
+fix_abbreviations(text)                     # == normalize(text, types=["abbreviation"])
+fix_variants(text, lexicon="mine.tsv")      # == normalize(text, types=["variant-spelling"], lexicons={...})
+fix_archaic(text, replace=True, lexicon="mine.tsv")
+fix_particles(text)                         # grammatical particles (see its docstring)
+```
+
+**Ordering is the caller's decision.** Nothing enforces an order. As guidance only,
+the suggested order is the lexicon passes first, then the model, and the particle
+fix last.
+
+
 ## Who this project is for
 This project is intended for _target user_ who wants to _user objective_.
 
