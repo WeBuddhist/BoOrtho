@@ -13,8 +13,10 @@ from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import (
     Segmenter,
+    TaggedSegmenter,
     SegmenterUnavailableError,
     Span,
+    Token,
     default_segmenter,
 )
 
@@ -32,6 +34,8 @@ __all__ = [
     "LookupResult",
     "NormalizationResult",
     "Segmenter",
+    "TaggedSegmenter",
+    "Token",
     "SegmenterUnavailableError",
     "Span",
     "TextMatch",
