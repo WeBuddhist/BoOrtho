@@ -25,3 +25,44 @@ def test_python_botok_fixes_a_wrong_genitive():
     report = apply_particles("བོད་གྱི་སྐད་ཡིག།", segmenter)
 
     assert report.text == "བོད་ཀྱི་སྐད་ཡིག།"
+
+
+botok_rs_installed = importlib.util.find_spec("botok_rs") is not None
+
+
+@pytest.mark.skipif(not botok_rs_installed, reason="botok-rs is not installed")
+def test_botok_rs_fixes_a_wrong_genitive():
+    from boortho.segment import BotokRsSegmenter
+
+    segmenter = BotokRsSegmenter()
+    assert isinstance(segmenter, TaggedSegmenter)
+
+    report = apply_particles("བོད་གྱི་སྐད་ཡིག།", segmenter)
+
+    assert report.text == "བོད་ཀྱི་སྐད་ཡིག།"
+
+
+@pytest.mark.skipif(
+    not (botok_installed and botok_rs_installed),
+    reason="needs both botok and botok-rs to compare them",
+)
+@pytest.mark.parametrize("protect", [False, True])
+def test_botok_rs_and_python_botok_give_the_same_particle_fixes(protect):
+    """Tags differ cosmetically between backends; the engine's output must not."""
+    import json
+    from pathlib import Path
+
+    from boortho.segment import BotokRsSegmenter
+
+    def outcome(report):
+        edits = lambda es: [(e.start, e.end, e.found, e.expected) for e in es]
+        return report.text, edits(report.applied), edits(report.skipped)
+
+    recorded = Path(__file__).parent / "data" / "particle_tokens.json"
+    texts = list(json.loads(recorded.read_text(encoding="utf-8")))
+    python_botok, botok_rs = BotokSegmenter(), BotokRsSegmenter()
+
+    for text in texts:
+        assert outcome(apply_particles(text, botok_rs, protect=protect)) == outcome(
+            apply_particles(text, python_botok, protect=protect)
+        ), text
