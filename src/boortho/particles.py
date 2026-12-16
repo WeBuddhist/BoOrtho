@@ -141,17 +141,20 @@ def _token_edits(text, toks, group):
     return out
 
 
+def _grouped_edits(text, segmenter, groups):
+    """Like `particle_edits`, but each edit comes with the name of the group whose rule made it."""
+    names = _resolve_groups(groups)
+    toks = _tokens(text, segmenter)
+    out = [(name, e) for name in names for e in _token_edits(text, toks, GROUP_SPECS[name])]
+    return sorted(out, key=lambda ge: ge[1].start)
+
+
 def particle_edits(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None) -> list[Edit]:
     """The swaps the engine would make, as Edit(start, end, found, expected), in text order.
 
     segmenter: a TaggedSegmenter; None = BoOrtho's default backend (raises SegmenterUnavailableError
     when none is importable). groups: names from GROUPS to run; default is every rule."""
-    names = _resolve_groups(groups)
-    toks = _tokens(text, segmenter)
-    out = []
-    for name in names:
-        out += _token_edits(text, toks, GROUP_SPECS[name])
-    return sorted(out, key=lambda e: e.start)
+    return [e for _, e in _grouped_edits(text, segmenter, groups)]
 
 
 def apply_particles(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None,
