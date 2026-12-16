@@ -107,6 +107,8 @@ class Matcher:
         while i < len(tokens):
             for count in self._lengths.get(tokens[i], ()):
                 after = i + count
+                if after > len(tokens):
+                    continue  # a truncated slice must not match a shorter entry
                 entry = self._entries.get(tuple(tokens[i:after]))
                 if entry is not None:
                     matches.append(
