@@ -10,6 +10,7 @@ from boortho.lexicon import (
 )
 from boortho.find_matches import TextMatch, find_matches
 from boortho.fix_particles import fix_particles
+from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import (
@@ -34,6 +35,7 @@ __all__ = [
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
+    "ParticleEdit",
     "RuleRef",
     "Segmenter",
     "TaggedSegmenter",
@@ -49,4 +51,5 @@ __all__ = [
     "load_bundled_lexicon",
     "lookup",
     "normalize",
+    "particle_preview",
 ]
