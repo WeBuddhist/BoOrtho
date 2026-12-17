@@ -16,7 +16,7 @@ HEADER = ["source", "target", "ambiguous", "reference", "note"]
     [
         ("abbreviation.tsv", 337),
         ("archaic.tsv", 156),
-        ("variant_spelling.tsv", 1882),
+        ("variant_spelling.tsv", 1879),
     ],
 )
 def test_bundled_lexicon_can_be_read_from_the_package(name, entries):

@@ -125,7 +125,6 @@ source	target	ambiguous	reference	note
 ཁོག་ལྡིར	ཁོག་ལྟིར	false	monlam_alt_spellings.csv	
 ཁོགས	ཁོག	false	monlam_alt_spellings.csv	
 ཁོང་རལ	ཁོང་རུལ	false	alternatives.sqlite	
-ཁོན	འཁོན	false	monlam_alt_spellings.csv	
 ཁོབས	ཁོབ	false	monlam_alt_spellings.csv	
 ཁྱགས	འཁྱགས	false	monlam_alt_spellings.csv	
 ཁྱད་པར་ལ་ཀུན་བརྟགས་པའི་ཀུན་བརྟགས	ཁྱད་པར་ལ་ཀུན་བཏགས་པའི་ཀུན་བཏགས	false	monlam_alt_spellings.csv	
@@ -275,7 +274,6 @@ source	target	ambiguous	reference	note
 གཤགས	ཤགས	false	monlam_alt_spellings.csv	
 གཤན་པ	ཤན་པ	false	monlam_alt_spellings.csv	
 གཤམ་ཐབས	ཤམ་ཐབས	false	monlam_alt_spellings.csv	
-གཤམ་བུ	ཤམ་བུ	false	alternatives.sqlite	
 གཤལ	བཤལ	false	monlam_alt_spellings.csv	
 གཤིན་ཟན	གཤིན་ཟས	false	alternatives.sqlite	
 གཤིན་རྫས	གཤིན་ཟས	false	alternatives.sqlite	
@@ -1309,7 +1307,6 @@ source	target	ambiguous	reference	note
 ཡོལ་མོ	ཡོལ་གོ	false	alternatives.sqlite	
 ཡོས་ཧྲལ	ཡོས་དྲལ	false	monlam_alt_spellings.csv	
 ར་གདང	ར་རྡང	false	monlam_alt_spellings.csv	
-རག	རགས	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
 རག་ལུས་པ	རག་ལས་པ	false	alternatives.sqlite	
 རག་ཤ་སེང་གདོང	རཀྵ་སེང་གདོང	false	monlam_alt_spellings.csv	
 རང་ག་མ	རང་ག་བ	false	alternatives.sqlite	
