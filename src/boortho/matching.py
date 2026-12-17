@@ -9,16 +9,39 @@ the tsheg between the syllables of a multi-syllable entry must be there.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
-from boortho.canonical import canonicalize, is_syllable_char, syllable_spans
+from boortho.canonical import (
+    NON_BREAKING_TSHEG,
+    TSHEG,
+    canonicalize,
+    is_syllable_char,
+    syllable_spans,
+)
 from boortho.lexicon import Entry
+from boortho.lexicon_format import strip_tsheg
+from boortho.segment import Segmenter, default_segmenter
 
 
 def tokenize(text: str) -> list[tuple[int, int]]:
     """(start, end) of each token in `text`."""
     return syllable_spans(text, is_syllable_char)
+
+
+def is_single_syllable(source: str) -> bool:
+    """Whether `source` tokenizes to exactly one syllable.
+
+    It uses the same tokenization as matching -- a syllable token is a maximal
+    run of syllable characters, every other character a token of its own -- so
+    a form is a single syllable when, canonicalized, it holds exactly one
+    syllable token (whatever non-syllable characters sit around it). A match's
+    `source` and the entry that recognized it share this count, since the match
+    is a run of whole tokens equal to the entry's canonical tokens.
+    """
+    form = canonicalize(source)
+    return sum(1 for s, _ in tokenize(form) if is_syllable_char(form[s])) == 1
 
 
 @dataclass(frozen=True)
@@ -43,10 +66,14 @@ class Matcher:
 
     def __init__(self, entries: Iterable[Entry]) -> None:
         self._entries: dict[tuple[str, ...], Entry] = {}
+        self._has_single_syllable = False
         for entry in entries:
             form = canonicalize(entry.source)
-            key = tuple(form[s:e] for s, e in tokenize(form))
+            spans = tokenize(form)
+            key = tuple(form[s:e] for s, e in spans)
             self._entries[key] = entry
+            if sum(1 for s, _ in spans if is_syllable_char(form[s])) == 1:
+                self._has_single_syllable = True
         lengths: dict[str, set[int]] = {}
         for key in self._entries:
             lengths.setdefault(key[0], set()).add(len(key))
@@ -54,6 +81,28 @@ class Matcher:
         self._lengths = {
             first: sorted(counts, reverse=True) for first, counts in lengths.items()
         }
+
+    @property
+    def has_single_syllable(self) -> bool:
+        """Whether any entry's source is a single syllable.
+
+        This is what makes the single-syllable gate necessary: a matcher with no
+        single-syllable entry can never gate anything out, so its callers need
+        no segmenter at all.
+        """
+        return self._has_single_syllable
+
+    def entry_for(self, form: str) -> Entry | None:
+        """The entry whose canonical source tokens are exactly `form`'s, or None.
+
+        Unlike `find`, this recognizes `form` as a whole rather than a span
+        within a text, so a form is in the set only when it matches an entry
+        end to end. A trailing tsheg on `form` is not significant, just as it
+        is not on a lexicon source.
+        """
+        canonical = canonicalize(strip_tsheg(form))
+        key = tuple(canonical[s:e] for s, e in tokenize(canonical))
+        return self._entries.get(key)
 
     def find(self, text: str) -> list[CanonicalMatch]:
         """Scan canonical `text` left to right; the longest match wins."""
@@ -64,6 +113,8 @@ class Matcher:
         while i < len(tokens):
             for count in self._lengths.get(tokens[i], ()):
                 after = i + count
+                if after > len(tokens):
+                    continue  # a truncated slice must not match a shorter entry
                 entry = self._entries.get(tuple(tokens[i:after]))
                 if entry is not None:
                     matches.append(
@@ -74,3 +125,86 @@ class Matcher:
             else:
                 i += 1
         return matches
+
+
+def segmenter_provider(
+    segmenter: Segmenter | None,
+) -> Callable[[], Segmenter]:
+    """A zero-arg source of the segmenter the gate should use.
+
+    An injected `segmenter` is returned as given. With none injected, the
+    default backend is resolved on first call via `default_segmenter` (itself
+    cached, so it is built at most once), which raises
+    `SegmenterUnavailableError` if no backend is installed. The gate calls this
+    only when a segmenter is actually needed, so passing nothing is free until
+    a single-syllable entry forces the issue.
+    """
+    if segmenter is None:
+        return default_segmenter
+    return lambda: segmenter
+
+
+class GatedMatch(Protocol):
+    """What the gate needs of a match: where it sits and what was found there.
+
+    The members are read-only, so a frozen dataclass (`PassMatch`, `TextMatch`)
+    satisfies the protocol.
+    """
+
+    @property
+    def start(self) -> int: ...
+
+    @property
+    def end(self) -> int: ...
+
+    @property
+    def source(self) -> str: ...
+
+
+def gate(
+    matches: Sequence[GatedMatch],
+    text: str,
+    needed: bool,
+    segmenter: Callable[[], Segmenter],
+) -> list[bool]:
+    """Whether each match may be applied, under the single-syllable gate.
+
+    The rule: a single-syllable match is applicable only when its span is
+    exactly one whole segmented word -- both edges coincide with a word
+    boundary. A multi-syllable match is always applicable.
+
+    `matches` each carry their `[start, end)` span into `text` and the `source`
+    found there, in the same order as the returned flags. `needed` says whether
+    a gate is required at all: it is true only when an enabled lexicon holds a
+    single-syllable entry. When it is false, every match is applicable and no
+    segmenter is touched.
+
+    `segmenter` is called -- at most once -- only when the gate is needed, to
+    obtain the backend; it may raise `SegmenterUnavailableError`, which is left
+    to propagate so a needed-but-missing segmenter fails loudly rather than
+    letting a lone syllable be rewritten unchecked. Segmentation itself runs
+    only when there is a single-syllable match to decide.
+    """
+    if not needed:
+        return [True] * len(matches)
+    backend = segmenter()
+    single = [is_single_syllable(match.source) for match in matches]
+    if not any(single):
+        return [True] * len(matches)
+    # Real segmenters return a word with its trailing tsheg (དགུང་) while a
+    # match is the bare syllable (དགུང), so compare spans without that tsheg.
+    words = {_without_trailing_tsheg(text, span) for span in backend.word_spans(text)}
+    return [
+        (_without_trailing_tsheg(text, (match.start, match.end)) in words)
+        if is_single
+        else True
+        for match, is_single in zip(matches, single)
+    ]
+
+
+def _without_trailing_tsheg(text: str, span: Sequence[int]) -> tuple[int, int]:
+    """`span` with one trailing tsheg dropped, if the span is more than it."""
+    start, end = span
+    if end - start > 1 and text[end - 1] in (TSHEG, NON_BREAKING_TSHEG):
+        end -= 1
+    return start, end

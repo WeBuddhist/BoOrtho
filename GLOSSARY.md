@@ -43,3 +43,19 @@ _Avoid_: Unsafe entry, context-dependent rule
 **Change log**:
 The record of every replacement (and suggestion) made during a normalization: position, source form, target form, replacement type and entry.
 _Avoid_: Diff, report, audit trail
+
+**Segmentation**:
+Finding where the words and sentences of a Tibetan text begin and end. Tibetan is written without spaces between words, so a segmenter is needed to locate the boundaries that later gating steps rely on.
+_Avoid_: Tokenization, splitting, parsing
+
+**Segmenter**:
+A pluggable component that returns the word spans and sentence spans of a text. Any object with the two operations can be used, so a backend can be swapped in or faked in tests.
+_Avoid_: Tokenizer, splitter, parser
+
+**Span**:
+A half-open `(start, end)` pair of character offsets into the original text, naming the stretch `text[start:end]`. The segmenter returns spans in text order.
+_Avoid_: Range, slice, offset pair, token
+
+**Backend**:
+A concrete segmenter implementation, such as the python-botok backend. Backends are tried in priority order and the first that is importable is used.
+_Avoid_: Engine, driver, provider, plugin
