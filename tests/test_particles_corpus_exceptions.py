@@ -25,3 +25,20 @@ class CorpusExceptions(unittest.TestCase):
         # fixed it: botok tags ཅན་ itself as PART, so the engine sees a particle after a particle.
         self.assertEqual(fix_text("ཅན་ཀྱི་དོན།"), "ཅན་ཀྱི་དོན།")
         self.assertEqual(fix_text("བོད་གྱི་སྐད།"), "བོད་ཀྱི་སྐད།")
+
+
+class ImperativeAfterAVerb(unittest.TestCase):
+    """གྱིས after a verb, or a word the tagger does not know, is the imperative of བྱེད, not the agentive.
+
+    Both lines come from a real Bodhicaryavatara text, where the rule used to turn གྱིས into གིས."""
+
+    def test_unchanged(self):
+        for text in (
+            "གུས་པས་སྤྱི་བོས་བླང་གྱིས་ཏེ། །རྟག་ཏུ་ཀུན་གྱི་སློབ་མར་གྱུར།",
+            "དོན་ལ་རབ་ཏུ་འཇུག་གྱིས་དང་། །ཐུབ་པའི་བཀའ་ནི་མི་སླུ་བས།",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(fix_text(text), text)
+
+    def test_agentive_after_a_noun_is_still_fixed(self):
+        self.assertEqual(fix_text("བོད་གྱིས་བྱས།"), "བོད་ཀྱིས་བྱས།")

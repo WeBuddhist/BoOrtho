@@ -64,6 +64,9 @@ def _load_ambiguous():
 
 AMBIGUOUS = _load_ambiguous()
 IMPERATIVE_NEXT = frozenset({"ཤིག", "ཞིག", "ཅིག"})      # X་གྱིས་ཤིག: གྱིས is the imperative of བྱེད, not the agentive
+# An agentive follows a noun (the agent). Right after a verb, or a word the tagger does not know,
+# གྱིས is the imperative of བྱེད (བླང་གྱིས་ཏེ, འཇུག་གྱིས་དང་), so it is left alone.
+NOT_AN_AGENT = frozenset({"VERB", "NO_POS"})
 
 
 def _family(group, found):
@@ -134,6 +137,8 @@ def _token_edits(text, toks, group):
         # ཤིང is also the noun "tree, wood" (བྱང་ཆུབ་ཤིང་, ཕྱག་ཤིང་), and the tagger marks both as PART.
         # Rewriting an existing ཤིང is only safe right after a verb; otherwise leave it.
         if base == "ཤིང" and expected != base and prev.pos != "VERB":
+            continue
+        if base in AGENTIVE and prev.pos in NOT_AN_AGENT:
             continue
         if base not in variant.accepted(last, last[-1]) \
                 and not _unsafe(text, group.name, base, last, tok.start + len(base)):
