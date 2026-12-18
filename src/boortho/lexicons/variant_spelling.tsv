@@ -49,13 +49,11 @@ source	target	ambiguous	reference	note
 ཁ་བྲ	ཁ་དབྲག	true	monlam_alt_spellings.csv	also read as ཁ་བྲག (alternatives.sqlite)
 ཁ་བྲག	ཁ་དབྲག	false	monlam_alt_spellings.csv	
 ཁ་མདོག	ཁ་དོག	false	alternatives.sqlite	
-ཁ་ཟིན	ཁ་འཛིན	false	alternatives.sqlite	
 ཁ་འཁྱེར	ཁ་ཁྱེར	false	monlam_alt_spellings.csv	
 ཁ་འདོན	ཁ་ཏོན	false	alternatives.sqlite	
 ཁ་ལོ་པ	ཁ་ལོ་བ	false	monlam_alt_spellings.csv	
 ཁ་ཤྭ	ཁ་ཤ	false	monlam_alt_spellings.csv	
 ཁ་སྟན	ཁ་གདན	false	alternatives.sqlite	
-ཁ་སྟབས	ཁ་ཐབས	false	alternatives.sqlite	
 ཁབ་བཙུན་མོ	ཁབ་བཙུན་མ	false	alternatives.sqlite	
 ཁམ་ཚོད	ཁམ་ཚད	false	alternatives.sqlite	
 ཁམས་ལོག་པ	ཁམས་ལྡོག་པ	false	alternatives.sqlite	
@@ -64,7 +62,6 @@ source	target	ambiguous	reference	note
 ཁར་རྩང	ཁ་རྩང	false	monlam_alt_spellings.csv	
 ཁུ་དབྱུག	ཁུ་བྱུག	false	monlam_alt_spellings.csv	
 ཁུ་འཁྲིག	ཁུ་འཕྲིག	false	monlam_alt_spellings.csv	
-ཁུ་ཡུག	ཁུ་བྱུག	false	alternatives.sqlite	
 ཁུག་འཁྱོག	ཁུག་ཀྱོག	false	alternatives.sqlite	
 ཁུག་སྣ	ཁུག་རྣ	false	alternatives.sqlite	
 ཁུང་པོ	ཁུང་བུ	false	monlam_alt_spellings.csv	
@@ -104,7 +101,6 @@ source	target	ambiguous	reference	note
 ཁྲུས་འཆལ	ཁྲུས་ཆལ	false	alternatives.sqlite	
 ཁྲོག་ཆུང་པ	ཁྲོག་ཆུང་བ	false	monlam_alt_spellings.csv	
 ག་གཞའ	ག་ཞ	false	alternatives.sqlite	
-ག་ན་བ	ག་ལ་བ	false	alternatives.sqlite	
 གཅགས	གཅག	false	monlam_alt_spellings.csv	
 གཅལ	བཅལ	false	monlam_alt_spellings.csv	
 གཅིའུ	གཅེའུ	false	monlam_alt_spellings.csv	
@@ -150,7 +146,6 @@ source	target	ambiguous	reference	note
 གཙོག	བཙོག	false	monlam_alt_spellings.csv	
 གཞི་དགོན	གཞིས་དགོན	false	alternatives.sqlite	
 གཞི་བྱེས	གཞིས་བྱེས	false	alternatives.sqlite	
-གཞུག་མ	གཞུག་གི	false	alternatives.sqlite	
 གཞེས་ནིང	གཞེ་ནིང	false	monlam_alt_spellings.csv	
 གཞོམས	གཞོམ	false	monlam_alt_spellings.csv	
 གཟན་དྲོན	ཟན་དྲོན	false	alternatives.sqlite	
@@ -187,7 +182,6 @@ source	target	ambiguous	reference	note
 གི་ཧང	གི་ཝཾ	false	alternatives.sqlite	via གི་ཝང
 གུ་གུ	གི་གུ	false	alternatives.sqlite	
 གུ་ཤྲི་ཧན	གུ་ཤྲཱི་ཧན	false	monlam_alt_spellings.csv	
-གུང་གསེང	གུང་སེང	false	monlam_alt_spellings.csv	
 གུང་སང	གུང་སེང	false	alternatives.sqlite	
 གུར་ཀུམ	གུར་གུམ	false	alternatives.sqlite	
 གོ་ཡོག	གོ་གཡོག	false	alternatives.sqlite	
@@ -200,7 +194,6 @@ source	target	ambiguous	reference	note
 གྲོ་ཞིན	གྲོ་བཞིན	false	alternatives.sqlite	
 གྲོ་ཞུན	གྲོ་བཞིན	false	monlam_alt_spellings.csv	
 གྲོང་བའི་ཆོས	གྲོང་པའི་ཆོས	false	monlam_alt_spellings.csv	
-གྲོས་བསྡུར	གྲོས་སྡུར	false	alternatives.sqlite	
 གྲྭ་བ	གྲྭ་པ	false	monlam_alt_spellings.csv	
 གླང་ཆེན་ཐལ་ཀར	གླང་ཆེན་ཐལ་དཀར	false	monlam_alt_spellings.csv	
 གླང་བོ་ཆེ	གླང་པོ་ཆེ	false	monlam_alt_spellings.csv	
@@ -231,7 +224,6 @@ source	target	ambiguous	reference	note
 ཆ་བེ་ཆོ་བེ	ཆབ་བེ་ཆོབ་བེ	false	alternatives.sqlite	
 ཆ་སྤྱད	ཆ་དཔྱད	false	alternatives.sqlite	
 ཆག་ཅེ	ཆག་ཚེ	false	alternatives.sqlite	
-ཆག་སྒོ	ཆགས་སྒོ	false	alternatives.sqlite	
 ཆང་ཟུང	འཆང་བཟུང	false	alternatives.sqlite	
 ཆང་སིངས	ཆང་སིང	false	alternatives.sqlite	
 ཆན་ལུང	ཆཱན་ལུང	false	monlam_alt_spellings.csv	
@@ -248,7 +240,6 @@ source	target	ambiguous	reference	note
 ཆོས་དཀོན་ཅོག	ཆོས་དཀོན་མཆོག	false	alternatives.sqlite	
 ཆོས་བཟང་ལྷའི་འདུན་ས	ཆོས་བཟང་ལྷའི་མདུན་ས	false	alternatives.sqlite	
 ཇི་རིགས་པ	ཅི་རིགས་པ	false	alternatives.sqlite	
-ཇི་ལྟ་ཇི་ལྟ་བུ	ཇི་ལྟ་ཇི་ལྟར	false	alternatives.sqlite	
 ཇུ་ཏིག	ཇུ་ཐིག	false	alternatives.sqlite	
 ཇོ་ཤག་རྣམ་གསུམ	ཇོ་ཤཱཀ་རྣམ་གསུམ	false	monlam_alt_spellings.csv	
 ཉགས་ཁྲི་བཟང་ཡང་སྟོན	སྙགས་ཁྲི་བཟང་ཡང་སྟོན	false	monlam_alt_spellings.csv	
@@ -257,7 +248,6 @@ source	target	ambiguous	reference	note
 ཉམས་གུད	ཉམས་རྒུད	false	alternatives.sqlite	
 ཉམས་ཉེས	ཉམ་ཉེས	false	monlam_alt_spellings.csv	
 ཉི་མ་ཧྲིལ་འཛིན	ཉི་མ་རིལ་འཛིན	false	alternatives.sqlite	
-ཉིང་ཁྲི	ཉང་ཁྲི	false	monlam_alt_spellings.csv	
 ཉུག་ཉུག	མྱུག་མྱུག	false	alternatives.sqlite	
 ཉུངས་མ	ཉུང་མ	false	monlam_alt_spellings.csv	
 ཉེ་བ་འཁོར	ཉེ་བར་འཁོར	false	monlam_alt_spellings.csv	
@@ -317,7 +307,6 @@ source	target	ambiguous	reference	note
 དཀུ་འཕེལ	དཀུ་འབེལ	false	alternatives.sqlite	
 དཀོན་མོ	དཀོན་པོ	false	alternatives.sqlite	
 དཀྱིག	བཀྱིག	false	monlam_alt_spellings.csv	
-དཀྱིལ་ཀྲུང	སྐྱིལ་ཀྲུང	false	alternatives.sqlite	
 དཀྱིལ་དཀྲུང	སྐྱིལ་ཀྲུང	false	monlam_alt_spellings.csv	
 དགུར་བ	སྒུར་བ	false	alternatives.sqlite	
 དགུར་མོ	སྒུར་མོ	true	monlam_alt_spellings.csv	also read as དགུར་བ (alternatives.sqlite)
@@ -361,7 +350,6 @@ source	target	ambiguous	reference	note
 ནང་གི་གཟུགས་ཅན་དང་བ	ནང་གི་གཟུགས་ཅན་དྭངས་པ	true	monlam_alt_spellings.csv	also read as ནང་གི་གཟུགས་ཅན་དཱངས་པ (alternatives.sqlite)
 ནང་བཟན	ནང་ཟན	false	alternatives.sqlite	
 ནང་བྱན་ཚུད་པ	ནང་བྱན་ཆུད་པ	false	alternatives.sqlite	
-ནན་པོ	ནན་པ	false	alternatives.sqlite	
 ནམ་དམུས་པ	ནམ་རྨུས་པ	false	alternatives.sqlite	
 ནམ་མཁའ་མཐའ་ཡས་སྐྱེད་མཆེད	ནམ་མཁའ་མཐའ་ཡས་སྐྱེ་མཆེད	false	monlam_alt_spellings.csv	
 ནར་ནར་མོ	ནར་ནར་པོ	false	alternatives.sqlite	
@@ -463,8 +451,6 @@ source	target	ambiguous	reference	note
 བྲེལ་ཚུབ	བྲེལ་འཚུབ	false	alternatives.sqlite	
 བླ་བཅོལ	བླ་ཅོལ	false	alternatives.sqlite	
 བླ་འཆོལ	བླ་ཅོལ	false	monlam_alt_spellings.csv	
-བླུད་པ	གླུད	false	alternatives.sqlite	
-བློ་རིག	བློ་རིགས	false	monlam_alt_spellings.csv	
 བློང་བློང	བློ་བློང	false	monlam_alt_spellings.csv	
 བྷུ་ལི་སྤྲུལ་སྐུ	བུ་ལི་སྤྲུལ་སྐུ	false	monlam_alt_spellings.csv	
 མ་གའི་ཡུལ	མ་ཁའི་ཡུལ	false	monlam_alt_spellings.csv	
@@ -548,7 +534,6 @@ source	target	ambiguous	reference	note
 ཚིག་གུ	ཚི་གུ	false	alternatives.sqlite	
 ཚུན་ཆོད	ཚུན་ཆད	false	alternatives.sqlite	
 ཚུབ་མ	འཚུབ་མ	false	alternatives.sqlite	
-ཚུལ་ཁྲིམས་ལས་བྱུང་བའི་བསོད་ནམས་བྱ་བའི་དངོས་པོ	གཞན་ནི་བསོད་ནམས་བྱ་བའི་དངོས་པོ་གོང་མ་གཉིས	false	alternatives.sqlite	
 ཚེམ་སྲུབ	ཚེམ་སྲུབས	false	alternatives.sqlite	
 ཚེས་མགོ	ཚེས་འགོ	false	alternatives.sqlite	
 ཚོ་པ	ཚོ་པོ	false	monlam_alt_spellings.csv	via ཚོ་བ
@@ -593,15 +578,12 @@ source	target	ambiguous	reference	note
 འགིའུ་ཝང	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝང (alternatives.sqlite); via འགི་ཝང; via གི་ཝང
 འགུག	འགུགས	true	monlam_alt_spellings.csv	direction undecided: conflicts with བསིལ་འགུགས
 འགུར་ཞོ	མགུར་ཞོ	false	alternatives.sqlite	
-འགེངས་པ	འགེང	false	alternatives.sqlite	
 འགོ་པ	མགོ་པ	false	monlam_alt_spellings.csv	
-འགོ་བརྗོད	མགོ་བརྗོད	false	monlam_alt_spellings.csv	
 འགོ་མ	མགོ་མ	false	monlam_alt_spellings.csv	
 འགོ་མཇུག	མགོ་མཇུག	false	monlam_alt_spellings.csv	
 འགོ་འདོམས	མགོ་འདོམས	false	monlam_alt_spellings.csv	
 འགོ་འདྲེན	མགོ་འདྲེན	false	monlam_alt_spellings.csv	
 འགོ་འཛིན	མགོ་འཛིན	false	monlam_alt_spellings.csv	
-འགྱིག	གྱིག	false	alternatives.sqlite	
 འགྱེས	གྱེས	false	monlam_alt_spellings.csv	
 འགྲང་ལྟོགས	འགྲངས་ལྟོགས	false	monlam_alt_spellings.csv	
 འགྲིགས་པོ	འགྲིག་པོ	false	monlam_alt_spellings.csv	
@@ -631,8 +613,6 @@ source	target	ambiguous	reference	note
 འདག་བྱིལ	འདག་བྱེའུ	false	alternatives.sqlite	
 འདམ་ཀ	འདམ་ག	false	alternatives.sqlite	
 འདའ་ག	འདའ་ཀ	false	alternatives.sqlite	
-འདུག་གནས་སུ་ཟ་བའི་ལྟུང་བྱེད	ཡན་ལག་ཡང་ཡང་ཟ་བའི་ལྟུང་བྱེད	false	alternatives.sqlite	
-འདུམ་འགྲིག	འདུམ་འགྲིགས	false	monlam_alt_spellings.csv	
 འདུར་བོན	དུར་བོན	false	alternatives.sqlite	
 འདེལ་པ	འདེལ་བ	false	monlam_alt_spellings.csv	
 འདོ་ལི	མདོ་ལི	false	alternatives.sqlite	
@@ -663,7 +643,6 @@ source	target	ambiguous	reference	note
 འཕྱུར་པོ	འཕྱུར་བུ	false	alternatives.sqlite	
 འཕྱེན	ཕྱེན	false	monlam_alt_spellings.csv	
 འཕྲས	ཕྲས	false	alternatives.sqlite	
-འཕྲིན་ཞིག	འཕྲིན་ཡིག	false	alternatives.sqlite	via ཕྲིན་ཡིག
 འཕྲེང་ཐག	ཕྲེང་ཐག	false	alternatives.sqlite	
 འཕྲེང་རྒྱུད	ཕྲེང་རྒྱུད	false	alternatives.sqlite	
 འཕྲེང་རྡོག	ཕྲེང་རྡོག	false	alternatives.sqlite	
@@ -684,7 +663,6 @@ source	target	ambiguous	reference	note
 འཚང་ག	འཚང་ཁ	false	monlam_alt_spellings.csv	
 འཚང་ར	མཚང་ར	false	alternatives.sqlite	
 འཚམས་པོ	འཚམ་པོ	false	alternatives.sqlite	
-འཚམས་འདྲི	འཚམ་འདྲི	false	alternatives.sqlite	
 འཚུལ་བ	མཚུལ་བ	false	alternatives.sqlite	
 འཚེར་སྣང	མཚེར་སྣང	false	alternatives.sqlite	
 འཛེར་དུམ	མཛེར་དུམ	false	alternatives.sqlite	
@@ -696,7 +674,6 @@ source	target	ambiguous	reference	note
 འུར་རུ་རུ	འུ་རུ་རུ	false	alternatives.sqlite	
 འོག་གཟུར	འོག་གཟུ	false	alternatives.sqlite	
 འོང་ག	འོང་ཁ	false	alternatives.sqlite	
-འོད་ཀོར	འོད་སྐོར	false	alternatives.sqlite	
 འོན་གསེང	འོན་སེང	false	alternatives.sqlite	
 འོལ་མདུད	ཨོལ་མདུད	false	alternatives.sqlite	
 ཡ་དཀན	ཡ་རྐན	false	alternatives.sqlite	
@@ -714,19 +691,16 @@ source	target	ambiguous	reference	note
 ཡེ་འབྲོག	ཡེ་འདྲོག	false	monlam_alt_spellings.csv	
 ཡེལ	གཡེལ	false	monlam_alt_spellings.csv	
 ཡོ་སྤྱད	ཡོ་བྱད	false	alternatives.sqlite	
-ཡོད་རྒུ	ཡོད་དགུ	false	alternatives.sqlite	
 ཡོས་ཧྲལ	ཡོས་དྲལ	false	monlam_alt_spellings.csv	
 ར་གདང	ར་རྡང	false	monlam_alt_spellings.csv	
 རག་ལུས་པ	རག་ལས་པ	false	alternatives.sqlite	
 རག་ཤ་སེང་གདོང	རཀྵ་སེང་གདོང	false	monlam_alt_spellings.csv	
 རང་བྱན་ཚུད་པ	རང་བྱན་ཆུད་པ	false	alternatives.sqlite	
-རང་སྐྱ	རང་རྐྱ	false	alternatives.sqlite	
 རད་རུད	རད་རོད	false	alternatives.sqlite	
 རལ་ལྕོག	རལ་ཅོག	false	alternatives.sqlite	
 རི་ཡི་རྐང་པ	རི་བོའི་རྐང་པ	false	alternatives.sqlite	
 རི་ལུ	རིལ་བུ	false	alternatives.sqlite	
 རི་སྐེགས	རི་སྐྱེགས	false	alternatives.sqlite	
-རིགས་བསྒྲེ	རིགས་འགྲེ	false	alternatives.sqlite	
 རིགས་འཛིན་བཞི	རིག་འཛིན་བཞི	false	monlam_alt_spellings.csv	
 རིངས་པོ	རིངས་པ	false	alternatives.sqlite	
 རིས་ཁྲ	རིས་བཀྲ	false	alternatives.sqlite	
@@ -817,7 +791,6 @@ source	target	ambiguous	reference	note
 ལག་སྡོག	ལག་དོག	false	alternatives.sqlite	
 ལཉཚ	ལཉཛ	false	alternatives.sqlite	
 ལམ་ཀ	ལམ་ཁ	false	alternatives.sqlite	
-ལས་ཕྱོད	ལས་ཆོད	false	alternatives.sqlite	
 ལི་ཀ་ར	ལི་ཁ་ར	false	alternatives.sqlite	
 ལིའུ་ཐོ	ལི་ཐོ	false	alternatives.sqlite	via ལེའུ་ཐོ
 ལུག་གདང	ལུག་རྡང	false	alternatives.sqlite	
@@ -829,7 +802,6 @@ source	target	ambiguous	reference	note
 ལོ་ཙཚ་བ	ལོ་ཙཱ་བ	false	alternatives.sqlite	
 ལོ་སར	ལོ་གསར	false	alternatives.sqlite	
 ལོ་སྐྱེག	ལོ་ཀེག	false	monlam_alt_spellings.csv	
-ལོག་པར་གཡེམ	ལོག་གཡེམ	false	alternatives.sqlite	
 ལོང་ཀ	ལོང་ག	false	monlam_alt_spellings.csv	
 ལོང་ཁ	ལོང་ག	false	monlam_alt_spellings.csv	
 ལོང་ཁྲིད	ལོང་འཁྲིད	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
@@ -860,7 +832,6 @@ source	target	ambiguous	reference	note
 ལྷུགས་ཚིག	ལྷུག་ཚིག	false	alternatives.sqlite	
 ལྷུགས་ལྷུགས	ལྷུག་ལྷུག	false	alternatives.sqlite	
 ལྷེབས	ལྷབས	false	monlam_alt_spellings.csv	
-ལྷོད་གཡེང	ལྷོད་ཡེངས	false	alternatives.sqlite	
 ཤ་མོང	ཤ་མོ	false	monlam_alt_spellings.csv	
 ཤ་ཚེ	གཤའ་ཚེ	false	alternatives.sqlite	
 ཤ་འཛེར	ཤ་མཛེར	false	monlam_alt_spellings.csv	
@@ -932,7 +903,6 @@ source	target	ambiguous	reference	note
 སྐྱེད་ཁ	སྐྱེད་ཀ	false	monlam_alt_spellings.csv	
 སྐྱེན་པོ	སྐྱེན་པ	true	alternatives.sqlite	direction undecided: conflicts with དྲན་སྐྱེན་པ
 སྐྱེར་པ	སྐྱེར་བ	false	monlam_alt_spellings.csv	
-སྐྱེས་བུ་ཆུང་ངུ	སྐྱེས་བུ་ཆུང་བ	false	alternatives.sqlite	
 སྐྱོ་ངོགས	སྐྱོ་སྔོགས	false	monlam_alt_spellings.csv	
 སྐྱོ་བསངས	སྐྱོ་སང	false	alternatives.sqlite	
 སྐྱོ་འདུར	སྐྱོ་ལྡུར	false	alternatives.sqlite	
@@ -965,7 +935,6 @@ source	target	ambiguous	reference	note
 སྟོན་ཀ	སྟོན་ཁ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
 སྟོན་ཏོག	སྟོན་ཐོག	false	monlam_alt_spellings.csv	
 སྡོང་རོས	ལྡོང་རོས	false	alternatives.sqlite	
-སྣ་ཁ	སྣ་ག	false	monlam_alt_spellings.csv	
 སྣ་ཐུག	སྣ་རྟུག	false	alternatives.sqlite	
 སྣ་འཇུ	སྣ་གཅུ	false	monlam_alt_spellings.csv	
 སྣ་འཛར	སྣེ་འཛར	false	alternatives.sqlite	
@@ -993,7 +962,6 @@ source	target	ambiguous	reference	note
 སྤྱི་བཏང	སྤྱིར་བཏང	false	monlam_alt_spellings.csv	
 སྤྱི་ཚུགས	སྤྱིའུ་ཚུགས	false	monlam_alt_spellings.csv	
 སྤྱིའུ་བླུགས	སྤྱི་བླུགས	false	monlam_alt_spellings.csv	
-སྤྲ་ཚིལ	པྲ་ཚིལ	false	alternatives.sqlite	
 སྤྲེ	སྤྲེའུ	false	monlam_alt_spellings.csv	
 སྤྲེའུ་ལད	སྤྲེལ་ལད	false	alternatives.sqlite	
 སྦ་བྱི	རྦ་བྱི	false	monlam_alt_spellings.csv	
