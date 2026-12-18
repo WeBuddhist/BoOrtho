@@ -12,17 +12,17 @@ BUNDLED = "boortho/lexicons/variant_spelling.tsv"
 
 
 def test_variant_spelling_is_normalized_and_recorded():
-    text = "ཀ་ཆ་ཡིན།"
+    text = "ཀི་ཀུ་ཡིན།"
 
     result = normalize_bundled(text, "variant-spelling")
 
-    assert result.text == "ཀ་ཅ་ཡིན།"
+    assert result.text == "གི་གུ་ཡིན།"
     [record] = result.change_log
-    assert (record.start, record.end) == (0, 3)
-    assert (record.source, record.target) == ("ཀ་ཆ", "ཀ་ཅ")
+    assert (record.start, record.end) == (0, 5)
+    assert (record.source, record.target) == ("ཀི་ཀུ", "གི་གུ")
     assert record.replacement_type == "variant-spelling"
     assert record.entry.lexicon == BUNDLED
-    assert record.entry.row == bundled_row("variant-spelling", "ཀ་ཆ")
+    assert record.entry.row == bundled_row("variant-spelling", "ཀི་ཀུ")
     assert record.status == APPLIED
     assert record.builds_on is None
 
@@ -70,15 +70,15 @@ def test_every_variant_spelling_source_is_matched_by_its_own_entry():
 
 
 def test_variant_spelling_runs_after_archaic_and_positions_point_into_the_original():
-    text = "ཀ་ཆ་ཁ་མྱེད།"
+    text = "ཀི་ཀུ་ཁ་མྱེད།"
 
     result = normalize_bundled(text, ["variant-spelling", "archaic"])
 
-    assert result.text == "ཀ་ཅ་ཁ་མེད།"
+    assert result.text == "གི་གུ་ཁ་མེད།"
     # The archaic pass runs first, whatever the order of the text or of types.
     assert [
         (r.id, r.start, r.end, r.replacement_type) for r in result.change_log
     ] == [
-        (1, 4, 10, "archaic"),
-        (2, 0, 3, "variant-spelling"),
+        (1, 6, 12, "archaic"),
+        (2, 0, 5, "variant-spelling"),
     ]
