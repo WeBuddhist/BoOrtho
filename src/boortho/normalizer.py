@@ -9,20 +9,30 @@ they all read their arguments the same way.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from functools import partial
 
-from boortho.changelog import ChangeRecord
+from boortho.canonical import canonicalize
+from boortho.changelog import SUGGESTED, ChangeRecord
 from boortho.lexicon import LexiconPath, lexicons_for, load_lexicon
-from boortho.lexicon_format import as_paths
+from boortho.lexicon_format import as_paths, strip_tsheg
 from boortho.matching import Matcher, segmenter_provider
-from boortho.order import DEFAULT_TYPES, PARTICLE, REPLACEMENT_TYPES, in_pass_order
+from boortho.old_tibetan import OLD_TIBETAN_RULES, OldTibetanRule, rewritten
+from boortho.order import (
+    DEFAULT_TYPES,
+    OLD_TIBETAN,
+    PARTICLE,
+    REPLACEMENT_TYPES,
+    in_pass_order,
+)
 from boortho.origins import OriginMap
 from boortho.particles import ParticleLists, Swap, find_swaps, resolve_groups
 from boortho.passes import (
-    Pass,
     Proposal,
+    Round,
     find_entries,
     lexicon_proposals,
     rewrite,
+    syllable_proposals,
 )
 from boortho.results import (
     LookupMatch,
@@ -32,7 +42,13 @@ from boortho.results import (
     TextMatch,
 )
 from boortho.segment import Segmenter
-from boortho.word_lists import DA_DRAG, FIXED_EXPRESSIONS, check_names, word_list
+from boortho.word_lists import (
+    DA_DRAG,
+    FINAL_SA,
+    FIXED_EXPRESSIONS,
+    check_names,
+    word_list,
+)
 
 Paths = LexiconPath | Iterable[LexiconPath]
 
@@ -101,6 +117,8 @@ class Normalizer:
             ),
         )
 
+        self._final_sa = word_list(FINAL_SA, word_lists.get(FINAL_SA), replace)
+
     def _check_disabled(self, known: set[str]) -> None:
         unknown = self._disabled - known
         if unknown:
@@ -114,8 +132,9 @@ class Normalizer:
         """Run the passes on `text`, each on what the pass before it wrote."""
         change_log: list[ChangeRecord] = []
         origins = OriginMap(len(text))
-        for name in self.types:
-            proposals = self._pass(name)(text)
+        rounds = [(name, run) for name in self.types for run in self._rounds(name)]
+        for name, run in rounds:
+            proposals = run(text)
             first_id = len(change_log) + 1
             edits = [p.edit(first_id + i) for i, p in enumerate(proposals)]
             for edit, proposal, origin in zip(edits, proposals, origins.apply(edits)):
@@ -123,12 +142,26 @@ class Normalizer:
             text = rewrite(text, proposals)
         return NormalizationResult(text, change_log)
 
-    def _pass(self, name: str) -> Pass:
+    def _rounds(self, name: str) -> list[Round]:
+        """What one pass runs, in order: the coded rules, then the lexicon."""
         if name == PARTICLE:
-            return self._particle_proposals
-        matcher = self._matchers[name]
-        provider = segmenter_provider(self._segmenter)
-        return lambda text: lexicon_proposals(text, matcher, provider)
+            return [self._particle_proposals]
+        rounds: list[Round] = [
+            partial(syllable_proposals, rule=rule, final_sa=self._final_sa)
+            for rule in self._coded_rules(name)
+        ]
+        lexicon = partial(
+            lexicon_proposals,
+            matcher=self._matchers[name],
+            segmenter=segmenter_provider(self._segmenter),
+            gated=name != OLD_TIBETAN,
+        )
+        return [*rounds, lexicon]
+
+    def _coded_rules(self, name: str) -> list[OldTibetanRule]:
+        if name != OLD_TIBETAN:
+            return []
+        return [rule for rule in OLD_TIBETAN_RULES if rule.id not in self._disabled]
 
     def _particle_proposals(self, text: str) -> list[Proposal]:
         return [
@@ -153,6 +186,23 @@ class Normalizer:
         matches = [
             TextMatch(
                 replacement_type=name,
+                target=proposal.target,
+                ambiguous=proposal.status == SUGGESTED,
+                entry=proposal.rule,
+                reference=rule.reference,
+                note=rule.note,
+                start=proposal.start,
+                end=proposal.end,
+                source=proposal.source,
+                applicable=True,
+            )
+            for name in self._matchers
+            for rule in self._coded_rules(name)
+            for proposal in syllable_proposals(text, rule, self._final_sa)
+        ]
+        matches += [
+            TextMatch(
+                replacement_type=name,
                 target=match.entry.target,
                 ambiguous=match.entry.ambiguous,
                 entry=match.entry.ref,
@@ -164,13 +214,28 @@ class Normalizer:
                 applicable=match.applicable,
             )
             for name, matcher in self._matchers.items()
-            for match in find_entries(text, matcher, provider)
+            for match in find_entries(text, matcher, provider, name != OLD_TIBETAN)
         ]
-        return sorted(matches, key=lambda match: match.start)
+        order = {name: i for i, name in enumerate(self._matchers)}
+        return sorted(matches, key=lambda m: (m.start, order[m.replacement_type]))
 
     def lookup(self, form: str) -> LookupResult:
         """What each pass but the particle one makes of `form` as a whole."""
+        syllable = canonicalize(strip_tsheg(form))
         matches = [
+            LookupMatch(
+                replacement_type=name,
+                target=target,
+                ambiguous=rule.status == SUGGESTED,
+                entry=rule.ref,
+                reference=rule.reference,
+                note=rule.note,
+            )
+            for name in self._matchers
+            for rule in self._coded_rules(name)
+            if (target := rewritten(rule, syllable, self._final_sa)) is not None
+        ]
+        matches += [
             LookupMatch(
                 replacement_type=name,
                 target=entry.target,
@@ -182,6 +247,8 @@ class Normalizer:
             for name, matcher in self._matchers.items()
             if (entry := matcher.entry_for(form)) is not None
         ]
+        order = {name: i for i, name in enumerate(self._matchers)}
+        matches.sort(key=lambda m: order[m.replacement_type])
         return LookupResult(in_set=bool(matches), matches=matches)
 
     def particle_edits(self, text: str) -> list[ParticleEdit]:

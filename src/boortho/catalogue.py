@@ -20,10 +20,12 @@ from dataclasses import dataclass
 from functools import lru_cache
 from importlib.resources import files
 
+from boortho.changelog import APPLIED
 from boortho.lexicon import load_bundled_lexicon
 from boortho.lexicon_format import read_lexicon_file, read_rows
-from boortho.order import PARTICLE, PASS_ORDER, PASSES, in_pass_order
-from boortho.rules import PARTICLE_RULES
+from boortho.old_tibetan import OLD_TIBETAN_RULES
+from boortho.order import OLD_TIBETAN, PARTICLE, PASS_ORDER, PASSES, in_pass_order
+from boortho.rules import PARTICLE_RULES, VOWEL_SIGNS, ParticleRule
 
 ACTIVE = "active"
 SUGGESTION = "suggestion"
@@ -67,16 +69,44 @@ def _lexicon_rules(replacement_type: str) -> list[Rule]:
     ]
 
 
+def _old_tibetan_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=OLD_TIBETAN,
+            status=ACTIVE if rule.status == APPLIED else SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            reference=rule.reference,
+            note=rule.note,
+        )
+        for rule in OLD_TIBETAN_RULES
+    ]
+
+
+def _example(rule: ParticleRule) -> str:
+    letter = rule.letters[0]
+    return f"པ{letter}" if letter in VOWEL_SIGNS else letter
+
+
+def _letters(rule: ParticleRule) -> str:
+    """The letters a particle rule applies after, in words."""
+    letters = [letter for letter in rule.letters if letter not in VOWEL_SIGNS]
+    vowels = ["a vowel sign"] if set(VOWEL_SIGNS) & set(rule.letters) else []
+    return " or ".join([" ".join(letters)] * bool(letters) + vowels)
+
+
 def _particle_rules() -> list[Rule]:
     return [
         Rule(
             id=rule.id,
             replacement_type=PARTICLE,
-            status=ACTIVE,
-            source=f"-{rule.letters[0]}་{rule.found[0]}",
-            target=f"-{rule.letters[0]}་{rule.form}",
+            status=SUGGESTION if rule.suggested else ACTIVE,
+            source=f"-{_example(rule)}་{rule.found[0]}",
+            target=f"-{_example(rule)}་{rule.form}",
             description=(
-                f"{rule.name}: after {' '.join(rule.letters)}, "
+                f"{rule.name}: after {_letters(rule)}, "
                 f"{' '.join(rule.found)} → {rule.form}"
             ),
             reference="buda-base/BoSpell, tibetan-particles",
@@ -106,6 +136,8 @@ def _retired_rules() -> list[Rule]:
 def _catalogue() -> dict[str, Rule]:
     found = []
     for spec in PASSES:
+        if spec.name == OLD_TIBETAN:
+            found += _old_tibetan_rules()
         if spec.has_lexicon:
             found += _lexicon_rules(spec.name)
         if spec.name == PARTICLE:

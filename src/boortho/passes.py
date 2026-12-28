@@ -8,12 +8,13 @@ and logs them (see `boortho.normalizer`).
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from boortho.canonical import CanonicalText
 from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef, RuleRef
 from boortho.lexicon import Entry
-from boortho.matching import Matcher, gate
+from boortho.matching import Matcher, gate, tokenize
+from boortho.old_tibetan import OldTibetanRule, rewritten
 from boortho.origins import Edit, Origin
 from boortho.segment import Segmenter
 
@@ -56,8 +57,9 @@ class Proposal:
         )
 
 
-# A pass, ready to run: the text in, its proposals out, in text order.
-Pass = Callable[[str], list[Proposal]]
+# One round of a pass, ready to run: the text in, its proposals out, in text
+# order. Most passes are a single round; old-tibetan has one for each rule.
+Round = Callable[[str], list[Proposal]]
 
 
 @dataclass(frozen=True)
@@ -72,28 +74,37 @@ class EntryMatch:
 
 
 def find_entries(
-    text: str, matcher: Matcher, segmenter: Callable[[], Segmenter]
+    text: str,
+    matcher: Matcher,
+    segmenter: Callable[[], Segmenter],
+    gated: bool = True,
 ) -> list[EntryMatch]:
     """Every entry of one lexicon found in `text`, in text order.
 
     Matching is done in the canonical form and mapped back, so the spans index
     `text` itself. `applicable` is decided by the single-syllable gate, which
     consults `segmenter` only when this matcher holds a single-syllable entry.
+
+    `gated=False` leaves the gate out, for the Old Tibetan lexicon: its forms are
+    not classical words, so they are wrong inside a longer word too (སྩོགས་པ), and
+    a segmenter made for classical Tibetan cannot be trusted around them.
     """
     canonical = CanonicalText.of(text)
     matches = []
     for match in matcher.find(canonical.text):
         start, end = canonical.original_span(match.start, match.end)
         matches.append(EntryMatch(start, end, text[start:end], match.entry))
+    if not gated:
+        return matches
     flags = gate(matches, text, matcher.has_single_syllable, segmenter)
-    return [
-        m if ok else EntryMatch(m.start, m.end, m.source, m.entry, applicable=False)
-        for m, ok in zip(matches, flags)
-    ]
+    return [replace(m, applicable=ok) for m, ok in zip(matches, flags)]
 
 
 def lexicon_proposals(
-    text: str, matcher: Matcher, segmenter: Callable[[], Segmenter]
+    text: str,
+    matcher: Matcher,
+    segmenter: Callable[[], Segmenter],
+    gated: bool = True,
 ) -> list[Proposal]:
     """A lexicon pass: what one type's lexicon proposes on `text`.
 
@@ -110,9 +121,26 @@ def lexicon_proposals(
             SUGGESTED if m.entry.ambiguous else APPLIED,
             m.entry.ref,
         )
-        for m in find_entries(text, matcher, segmenter)
+        for m in find_entries(text, matcher, segmenter, gated)
         if m.applicable
     ]
+
+
+def syllable_proposals(
+    text: str, rule: OldTibetanRule, final_sa: frozenset[str]
+) -> list[Proposal]:
+    """What one Old Tibetan rule proposes on `text`."""
+    canonical = CanonicalText.of(text)
+    proposals = []
+    for start, end in tokenize(canonical.text):
+        target = rewritten(rule, canonical.text[start:end], final_sa)
+        if target is not None:
+            start, end = canonical.original_span(start, end)
+            source = text[start:end]
+            proposals.append(
+                Proposal(start, end, source, target, rule.status, rule.ref)
+            )
+    return proposals
 
 
 def rewrite(text: str, proposals: Iterable[Proposal]) -> str:

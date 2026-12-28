@@ -1,1 +1,38 @@
 id	source	target	ambiguous	reference	note
+OLD-0001	སྩོགས	སོགས	false	botok, normalize_old_tib	
+OLD-0002	ལསྩོགས	ལ་སོགས	false	botok, normalize_old_tib	merged
+OLD-0003	བསྩོགས	བསོགས	true		by analogy with སྩོགས
+OLD-0004	གསྩན	གསན	false	botok, normalize_old_tib	
+OLD-0005	གསྩང	གསང	false	botok, normalize_old_tib	
+OLD-0006	སྩངས་རྒྱས	སངས་རྒྱས	false	botok, normalize_old_tib	
+OLD-0007	སྩུབ	སུབ	true	botok, normalize_old_tib	not checked in a text
+OLD-0008	གསྩུག	གསུག	true	botok, normalize_old_tib	not checked in a text
+OLD-0009	བསྩག	བསག	false	botok, normalize_old_tib	
+OLD-0010	དེནི	དེ་ནི	false		merged; listed because in other words the ན may belong to the word (སྟོནི)
+OLD-0011	འདིནི	འདི་ནི	false		merged
+OLD-0012	མཆིསྣ	མཆིས་ན	false	botok, normalize_old_tib	merged
+OLD-0013	བགྱིསྣ	བགྱིས་ན	false	botok, normalize_old_tib	merged
+OLD-0014	རབལ	རབ་ལ	false	botok, normalize_old_tib	merged
+OLD-0015	ཐོགསླ	ཐོག་སླ	true	botok, normalize_old_tib	not checked in a text
+OLD-0016	ལྕེབསའོ	ལྕེབས་སོ	false	botok, normalize_old_tib	merged
+OLD-0017	གཤེགསའོ	གཤེགས་སོ	false	botok, normalize_old_tib	merged
+OLD-0018	བཏགསའོ	བཏགས་སོ	false	botok, normalize_old_tib	merged
+OLD-0019	བཙནཕོ	བཙན་པོ	false		merged
+OLD-0020	བཙནཔོ	བཙན་པོ	false		merged
+OLD-0021	བཙན་ཕོ	བཙན་པོ	false		
+OLD-0022	བལ་ཕོ	བལ་པོ	false	botok, normalize_old_tib	
+OLD-0023	ཕལ་ཕོ	ཕལ་པོ	false	botok, normalize_old_tib	
+OLD-0024	པོག་པ	ཕོག་པ	false	botok, normalize_old_tib	
+OLD-0025	པོ་ཉ	ཕོ་ཉ	true	botok, normalize_old_tib	also the end of a word, then ཉ 'fish'
+OLD-0026	དམག་ཕོན	དམག་དཔོན	false	botok, normalize_old_tib	
+OLD-0027	ཆེད་པོ	ཆེན་པོ	false	botok, normalize_old_tib	
+OLD-0028	ཅེད་པོ	ཆེན་པོ	false	botok, normalize_old_tib	
+OLD-0029	ཅེན་པོ	ཆེན་པོ	false	botok, normalize_old_tib	
+OLD-0030	ཆེན་ཕོ	ཆེན་པོ	false		
+OLD-0031	ཆེད་ཕོ	ཆེན་པོ	false		
+OLD-0032	བློན་ཅེ	བློན་ཆེ	false	botok, normalize_old_tib	
+OLD-0033	ལོ་ཆིག	ལོ་གཅིག	false	botok, normalize_old_tib	
+OLD-0034	ཞལ་ཅེ	ཞལ་ཆེ	true	botok, normalize_old_tib	a legal term that editors keep; also written ཞལ་ལྕེ
+OLD-0035	ལོ་ཕར	ལོ་པར	true	botok, normalize_old_tib	meaning not checked
+OLD-0036	མེར་ཁེ	མེར་ཀེ	true	botok, normalize_old_tib	a name
+OLD-0037	རྩང་ཅེན	རྩང་ཆེན	true	botok, normalize_old_tib	a name

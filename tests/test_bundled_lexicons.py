@@ -15,7 +15,8 @@ HEADER = ["id", "source", "target", "ambiguous", "reference", "note"]
     "name, entries",
     [
         ("abbreviation.tsv", 337),
-        ("archaic.tsv", 156),
+        ("old_tibetan.tsv", 37),
+        ("archaic.tsv", 155),
         ("variant_spelling.tsv", 1055),
     ],
 )

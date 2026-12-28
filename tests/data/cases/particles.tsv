@@ -3,11 +3,16 @@ particle	འོག་དུ་	འོག་ཏུ་	works	ladon after ག
 particle	བྱས་ཅིང་	བྱས་ཤིང་	works	converb after ས
 particle	བདག་གྱི་	བདག་གི་	works	genitive after ག
 particle	སངས་རྒྱས་གྱི་	སངས་རྒྱས་ཀྱི་	works	genitive after ས
-particle	རྒྱལ་པོ་ཀྱི་	རྒྱལ་པོ་ཡི་	todo	genitive after a vowel
-particle	དེ་གི་	དེ་ཡི་	todo	genitive after a vowel
-particle	རྒྱལ་པོ་ཀྱིས་བྱས་	རྒྱལ་པོ་ཡིས་བྱས་	todo	agentive after a vowel
-particle	བྱས་གྱང་	བྱས་ཀྱང་	todo	གྱང after ས
-particle	ཡིན་གྱང་	ཡིན་ཡང་	todo	གྱང after ན
+particle	རྒྱལ་པོ་ཀྱི་	རྒྱལ་པོ་ཡི་	works	genitive after a vowel
+particle	དེ་གི་	དེ་ཡི་	works	genitive after a vowel
+particle	རྒྱལ་པོ་ཀྱིས་བྱས་	རྒྱལ་པོ་ཡིས་བྱས་	works	agentive after a vowel
+particle	བྱས་གྱང་	བྱས་ཀྱང་	works	གྱང after ས
+particle	ཡིན་གྱང་	ཡིན་ཡང་	works	གྱང after ན
 particle	གྱང་ལ་	གྱང་ལ་	works	གྱང 'wall' is a noun
 particle	བྱེད་ཏེ་	བྱེད་ཏེ་	works	དེ is only suggested: below 95% agreement in the corpus
 particle	ཐུབ་ཞེས་	ཐུབ་ཞེས་	works	ཅེས is only suggested: below 95% agreement in the corpus
+particle	ཁྱི་གི་ཁང་པ།	ཁྱི་ཡི་ཁང་པ།	works	genitive after a vowel sign
+particle	བླ་མ་གི་	བླ་མ་གི་	works	no rule after an open syllable with no vowel sign
+particle	དེ་གྱང་	དེ་ཡང་	works	གྱང after a demonstrative
+particle	རྡོ་གྱང་	རྡོ་གྱང་	works	གྱང 'wall' after a noun
+particle	དཔེ་དེབ་དེ་ལེགས་	དཔེ་དེབ་དེ་ལེགས་	works	དེ 'that' after a noun, tagged as a particle

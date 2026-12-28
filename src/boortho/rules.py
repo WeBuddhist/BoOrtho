@@ -7,11 +7,18 @@ calls for. A `Variant` lists the forms to look for and, for each final letter, t
 have. A `Group` is one family of particles made of one or more variants.
 
 Only final letters where at least 95% of the 77,521 corrected lines of the spell-check corpus use
-the form are in a table. Other letters, syllables after a vowel and one-letter syllables never
-decide a form.
+the form are in a table, with three additions that the grammars agree on:
+
+  * the genitive and agentive after a vowel sign are ཡི and ཡིས. (Prose more often attaches འི and ས; ཡི
+    keeps the number of syllables, so it is also right in verse.)
+  * གྱང, an old form of ཀྱང and ཡང, is rewritten after every letter.
+  * where a grammar has a rule but the corpus agrees less than 95% of the time, the rule is only
+    suggested (`Variant.suggested`).
+
+One-letter syllables, and open syllables with no vowel sign, never decide a form.
 """
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Optional, Tuple
 
 from boortho.word_lists import DA_DRAG as DA_DRAG_LIST
@@ -26,7 +33,7 @@ FORM_NAMES = {
     "གི": "GI", "ཀྱི": "KYI", "གྱི": "GYI", "གིས": "GIS", "ཀྱིས": "KYIS", "གྱིས": "GYIS",
     "ཅེས": "CES", "ཞེས": "ZHES", "ཀྱང": "KYANG", "ཡང": "YANG",
     "གོ": "GO", "ངོ": "NGO", "དོ": "DO", "ནོ": "NO", "བོ": "BO", "མོ": "MO", "རོ": "RO", "ལོ": "LO", "སོ": "SO",
-    "ནམ": "NAM", "དམ": "DAM", "སམ": "SAM", "དུ": "DU", "ཏུ": "TU", "སུ": "SU",
+    "ཡི": "YI", "ཡིས": "YIS", "དེ": "DE", "ནམ": "NAM", "དམ": "DAM", "སམ": "SAM", "དུ": "DU", "ཏུ": "TU", "སུ": "SU",
     "ཏེ": "TE", "སྟེ": "STE", "ཅིང": "CING", "ཤིང": "SHING", "ཅིག": "CIG", "ཞིག": "ZHIG",
 }
 
@@ -43,6 +50,7 @@ class ParticleRule:
     letters: str
     form: str
     found: Tuple[str, ...]   # the forms it replaces
+    suggested: bool = False  # only suggested, never applied
 
 
 @dataclass(frozen=True)
@@ -51,24 +59,36 @@ class Variant:
     forms: FrozenSet[str]          # forms of the particle this variant looks for
     table: Dict[str, str]          # final letter of the syllable before -> the form it calls for
     da_drag: Optional[str] = None  # the form after a ད་དྲག syllable, when it is not the form for ད
+    suggested: Dict[str, str] = field(default_factory=dict)  # the same as `table`, but only suggested
 
-    def rule_id(self, form):
+    def rule_id(self, form, suggested=False):
         """The persistent id of the rule that writes `form`."""
-        return f"PAR-{self.code}-{FORM_NAMES[form]}"
+        return f"PAR-{self.code}-{FORM_NAMES[form]}" + ("-MAYBE" if suggested else "")
+
+    def expected(self, letter):
+        """The form called for after `letter`, and whether it is only suggested; None if there is no rule."""
+        if letter in self.table:
+            return self.table[letter], False
+        if letter in self.suggested:
+            return self.suggested[letter], True
+        return None
 
     def rules(self, group):
         """This variant as rules, one for each form it can write."""
         name = "agentive" if self.forms == AGENTIVE else group
-        for form in dict.fromkeys(self.table.values()):
-            letters = "".join(l for l, f in self.table.items() if f == form)
-            yield ParticleRule(self.rule_id(form), name, letters, form, tuple(sorted(self.forms - {form})))
+        for table, suggested in ((self.table, False), (self.suggested, True)):
+            for form in dict.fromkeys(table.values()):
+                letters = "".join(letter for letter, f in table.items() if f == form)
+                found = tuple(sorted(self.forms - {form}))
+                yield ParticleRule(self.rule_id(form, suggested), name, letters, form, found, suggested)
 
     def accepted(self, syllable, letter, da_drag=DA_DRAG):
         """The forms that are right after `syllable` (final letter `letter`). A ད་དྲག syllable also
         accepts the form for ད, so neither is rewritten into the other."""
-        forms = {self.table[letter]}
+        form, _ = self.expected(letter)
+        forms = {form}
         if syllable in da_drag:
-            forms.add(self.da_drag or self.table.get("ད") or self.table[letter])
+            forms.add(self.da_drag or self.table.get("ད") or form)
         return forms
 
     @property
@@ -93,8 +113,10 @@ def _by_letters(*pairs):
 
 _LADON = _by_letters(("གབ", "ཏུ"), ("ངདནརལམ", "དུ"), ("ས", "སུ"))
 
-GENITIVE_FORM = _by_letters(("གང", "གི"), ("སདབ", "ཀྱི"), ("ནམརལ", "གྱི"))
+VOWEL_SIGNS = "ིེོུ"
+GENITIVE_FORM = _by_letters(("གང", "གི"), ("སདབ", "ཀྱི"), ("ནམརལ", "གྱི"), (VOWEL_SIGNS, "ཡི"))
 GENITIVE = frozenset({"ཀྱི", "གྱི", "གི"})
+OLD_INCLUSIVE = frozenset({"གྱང"})
 AGENTIVE = frozenset({"ཀྱིས", "གྱིས", "གིས"})
 
 GROUP_SPECS = {g.name: g for g in (
@@ -103,10 +125,12 @@ GROUP_SPECS = {g.name: g for g in (
         Variant("AGT", AGENTIVE, {k: v + "ས" for k, v in GENITIVE_FORM.items()}, da_drag="ཀྱིས"),            # ཀྱིས གྱིས གིས
     )),
     Group("quote", (
-        Variant("QUO", frozenset({"ཅེས", "ཞེས"}), _by_letters(("གད", "ཅེས"), ("ངནམརས", "ཞེས")), da_drag="ཅེས"),
+        Variant("QUO", frozenset({"ཅེས", "ཞེས"}), _by_letters(("གད", "ཅེས"), ("ངནམརས", "ཞེས")), da_drag="ཅེས",
+                suggested={"བ": "ཅེས"}),
     )),
     Group("inclusive", (
         Variant("INC", frozenset({"ཀྱང", "ཡང"}), _by_letters(("ག", "ཀྱང"), ("ངམ", "ཡང")), da_drag="ཀྱང"),
+        Variant("GYANG", OLD_INCLUSIVE, _by_letters(("གདབས", "ཀྱང"), ("ངནམརལ" + VOWEL_SIGNS, "ཡང")), da_drag="ཀྱང"),
     )),
     Group("ending", (
         Variant("END", frozenset({"གོ", "ངོ", "དོ", "ནོ", "བོ", "མོ", "རོ", "ལོ", "སོ"}),
@@ -120,7 +144,8 @@ GROUP_SPECS = {g.name: g for g in (
         Variant("LAD", frozenset({"དུ", "ཏུ"}), _LADON, da_drag="ཏུ"),      # (སུ is also the word "who" and is tagged as an adposition)
     )),
     Group("connective", (
-        Variant("CON", frozenset({"ཏེ", "དེ", "སྟེ"}), _by_letters(("སནརལ", "ཏེ"), ("ངགབ", "སྟེ")), da_drag="ཏེ"),
+        Variant("CON", frozenset({"ཏེ", "དེ", "སྟེ"}), _by_letters(("སནརལ", "ཏེ"), ("ངགབ", "སྟེ")), da_drag="ཏེ",
+                suggested={"ད": "དེ"}),
     )),
     Group("converb", (                                 # ཞིང is tagged as a conjunction, so it is never touched; ན has no rule (ཅིང and ཞིང both occur)
         Variant("CNV", frozenset({"ཅིང", "ཤིང", "ཞིང"}), _by_letters(("ས", "ཤིང"), ("དགབ", "ཅིང")), da_drag="ཅིང"),

@@ -1,4 +1,4 @@
 types	text	expected	status	note
 abbreviation,old-tibetan,archaic,variant-spelling,particle	སེམས་ཅན་ཐཾད་གྱི་	སེམས་ཅན་ཐམས་ཅད་ཀྱི་	works	the particle follows the word written out
-abbreviation,old-tibetan,archaic,variant-spelling,particle	ཚད་མྱེད་པའྀ་	ཚད་མེད་པའི་	todo	several Old Tibetan habits at once
-abbreviation,old-tibetan,archaic,variant-spelling,particle	སྟགི་ཕུང་བོའི་	སྟག་གི་ཕུང་པོའི་	todo	a split, then a variant spelling
+abbreviation,old-tibetan,archaic,variant-spelling,particle	ཚད་མྱེད་པའྀ་	ཚད་མེད་པའི་	works	several Old Tibetan habits at once
+abbreviation,old-tibetan,archaic,variant-spelling,particle	སྟགི་ཕུང་བོའི་	སྟག་གི་ཕུང་པོའི་	works	a split, then a variant spelling

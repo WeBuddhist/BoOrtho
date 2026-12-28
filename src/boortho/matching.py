@@ -10,7 +10,7 @@ the tsheg between the syllables of a multi-syllable entry must be there.
 from __future__ import annotations
 
 from collections.abc import Callable, Collection, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Protocol
 
 from boortho.canonical import (
@@ -23,6 +23,13 @@ from boortho.canonical import (
 from boortho.lexicon import Entry
 from boortho.lexicon_format import strip_tsheg
 from boortho.segment import Segmenter, default_segmenter
+from boortho.syllables import is_open
+
+# Particles written onto a syllable that ends in a vowel. ས and ར are only
+# looked for after a form of several syllables: on a single one they make
+# another word too easily (ཆུ, ཆུས, ཆུར).
+ATTACHED = ("འི", "འིའོ", "འོ", "འང", "འམ")
+ATTACHED_TO_LONG_FORMS = ("ས", "ར")
 
 
 def tokenize(text: str) -> list[tuple[int, int]]:
@@ -63,6 +70,10 @@ class Matcher:
     Entries are given lowest precedence first: on a clash of canonical
     source, the later entry wins. An entry whose id is in `disabled` is left
     out, as if its lexicon did not have it.
+
+    An entry whose source and target both end in a vowel is also recognized with
+    a particle attached (ཕུང་བོ → ཕུང་པོ, so ཕུང་བོའི → ཕུང་པོའི), unless an entry
+    for that very form says otherwise.
     """
 
     def __init__(
@@ -79,6 +90,14 @@ class Matcher:
             self._entries[key] = entry
             if sum(1 for s, _ in spans if is_syllable_char(form[s])) == 1:
                 self._has_single_syllable = True
+        for key, entry in list(self._entries.items()):
+            for particle in _attachable(key, entry):
+                attached = replace(
+                    entry,
+                    source=entry.source + particle,
+                    target=entry.target + particle,
+                )
+                self._entries.setdefault((*key[:-1], key[-1] + particle), attached)
         lengths: dict[str, set[int]] = {}
         for key in self._entries:
             lengths.setdefault(key[0], set()).add(len(key))
@@ -130,6 +149,15 @@ class Matcher:
             else:
                 i += 1
         return matches
+
+
+def _attachable(key: tuple[str, ...], entry: Entry) -> tuple[str, ...]:
+    """The particles `entry` is also recognized with."""
+    target = canonicalize(entry.target)
+    start, end = tokenize(target)[-1]
+    if not is_open(key[-1]) or not is_open(target[start:end]):
+        return ()
+    return ATTACHED if len(key) == 1 else ATTACHED + ATTACHED_TO_LONG_FORMS
 
 
 def segmenter_provider(

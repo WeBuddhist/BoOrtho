@@ -24,6 +24,7 @@ from boortho.lexicon_format import (
 
 DA_DRAG = "da-drag"
 FIXED_EXPRESSIONS = "fixed-expressions"
+FINAL_SA = "final-sa"
 
 # Each list's name, and what it is for.
 WORD_LISTS = {
@@ -32,6 +33,10 @@ WORD_LISTS = {
         "the particles for ད."
     ),
     FIXED_EXPRESSIONS: "Set expressions the particle pass never touches.",
+    FINAL_SA: (
+        "Forms that end in ས, so that a merged སྟེ after one is ས་ཏེ. The "
+        "old-tibetan pass uses it."
+    ),
 }
 
 

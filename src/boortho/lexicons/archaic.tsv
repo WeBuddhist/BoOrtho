@@ -27,7 +27,7 @@ ARC-0025	ཐོ་འཚམ་པ	མཐོ་འཚམ་པ	true	alternatives.
 ARC-0026	ཐོན་བུ	ཐོམ་བུ	false	alternatives.sqlite	
 ARC-0027	དགུན་གདུང	དགུན་དུང	false	alternatives.sqlite	
 ARC-0028	དངོའ	དངོ	false	alternatives.sqlite	
-ARC-0029	དཔུང་དམྱྀག་བྱུང	དཔུང་དམྱིག་བྱུང	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0029	དཔུང་དམྱྀག་བྱུང	དཔུང་དམིག་བྱུང	false	monlam_alt_spellings.csv	target corrected
 ARC-0030	དབའ་སྒལ	དབའ་རྒལ	false	monlam_alt_spellings.csv	
 ARC-0031	དབུ་རྨོག་བརྩན་བ	དབུ་རྨོག་བཙན་པ	false	monlam_alt_spellings.csv	
 ARC-0032	དབྱིག་པ	དབྱུག་པ	false	alternatives.sqlite	
@@ -53,18 +53,18 @@ ARC-0051	མཁར་ལེན	མཁར་ལན	false	alternatives.sqlite	targ
 ARC-0052	མཚམས་བསྐུམས་པ	མཚམས་བསྐུམ་པ	false	monlam_alt_spellings.csv	
 ARC-0053	མོ་ཤམ	མོ་གཤམ	false	monlam_alt_spellings.csv	
 ARC-0054	མོང་རྟུལ	མོང་བརྟུལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0055	མྱེས་ཕོ	མྱེས་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0055	མྱེས་ཕོ	མེས་པོ	false	alternatives.sqlite	target corrected
 ARC-0056	ཙི་ཚུག	ཅི་ཙུག	false	alternatives.sqlite	
 ARC-0057	ཙུམ་པན	ཙུན་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0058	ཚད་མྱེད་པ	ཚད་མྱེད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0058	ཚད་མྱེད་པ	ཚད་མེད་པ	false	alternatives.sqlite	target corrected
 ARC-0059	ཚུན་ཚད	ཚུན་ཅད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0060	ཚེ་གུ	ཙི་གུ	false	alternatives.sqlite	
 ARC-0061	ཚེ་འདའས	ཚེ་འདའ	false	alternatives.sqlite	
 ARC-0062	ཝང་ལོང	ཝ་ལོང	false	alternatives.sqlite	
-ARC-0063	ཞང་ལོན་ཆེད་ཕོ	ཞང་བློན་ཆེད་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0063	ཞང་ལོན་ཆེད་ཕོ	ཞང་བློན་ཆེན་པོ	false	alternatives.sqlite	target corrected
 ARC-0064	ཞང་སློ	ཞང་ལོན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0065	ཞལ་འཚུས	ཞལ་ཚུས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0066	ཟད་མྱི་ཤེས་ཕའ	ཟད་མྱི་ཤེས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0066	ཟད་མྱི་ཤེས་ཕའ	ཟད་མི་ཤེས་པ	false	alternatives.sqlite	target corrected
 ARC-0067	ཟའ་བོག	ཟ་འོག	false	alternatives.sqlite	
 ARC-0068	ཟས་བརྣོགས་པ	ཟས་རྣོག་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0069	འཁོར་ཟུག	ཁོར་ཟུག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
@@ -76,17 +76,17 @@ ARC-0074	འཇིང	མཇིང	true	monlam_alt_spellings.csv	also read as �
 ARC-0075	འཇུར་བ	འཇུར་མ	false	alternatives.sqlite	
 ARC-0076	འཐམས་མྱེད་པའ	འཐམས་མེད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0077	འཐེམས	ཐེམས	false	alternatives.sqlite	
-ARC-0078	འདའས་པ	འདའས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0078	འདའས་པ	འདས་པ	false	alternatives.sqlite	target corrected
 ARC-0079	འདུ་འཛིའ	འདུ་འཛི	false	alternatives.sqlite	
 ARC-0080	འདུན་ཙ	འདུན་ཁང	false	alternatives.sqlite	
 ARC-0081	འདྲའ་བ	འདྲ་བ	false	alternatives.sqlite	
 ARC-0082	འདྲོན་ཕོ	འདྲོན་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0083	འཔེལ་བ	འཔེལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0083	འཔེལ་བ	འཕེལ་བ	false	alternatives.sqlite	target corrected
 ARC-0084	འཕྱད་པ	ཕྱད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0085	འཕྱེན་བཏང་བ	ཕྱེན་བཏང་བ	false	alternatives.sqlite	
 ARC-0086	འབྲུ་འབྲེལ	འབྲུ་འགྲེལ	false	alternatives.sqlite	
 ARC-0087	འབྲེང་པ	འབྲེང་བུ	false	alternatives.sqlite	
-ARC-0088	འཙལད	བཙལད	false	alternatives.sqlite	
+ARC-0088	འཙལད	འཚལ	false	alternatives.sqlite	target corrected
 ARC-0089	འཚལད་མའ་འཚལ	འཚལ་མ་འཚལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0090	འཛུར་ཕ	འཛུར	false	alternatives.sqlite	
 ARC-0091	འཛེན་པོ	མཛན་པོ	false	alternatives.sqlite	
@@ -100,7 +100,7 @@ ARC-0098	འོག་པགས	འོག་པག	false	monlam_alt_spellings.csv
 ARC-0099	ཡ་བོ	ཡ་པོ	false	alternatives.sqlite	
 ARC-0100	ཡ་ཟ་མ་ལུགས	ཡ་ཟ་མ་ལུག	false	alternatives.sqlite	
 ARC-0101	ཡི་ག་འཆུས་པ	ཡི་ག་འཆུ་བ	false	alternatives.sqlite	
-ARC-0102	ཡུལ་བཟུང	ཡུལ་གཟུང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0102	ཡུལ་བཟུང	ཡུལ་གཟུང	true	alternatives.sqlite	also 'having seized the place'
 ARC-0103	ཡོལ་སྒོ	ཡོལ་གོ	false	alternatives.sqlite	
 ARC-0104	རལ་ག	རལ་གུ	false	alternatives.sqlite	
 ARC-0105	རལ་ཚོགས	རལ་ཅོག	false	alternatives.sqlite	
@@ -116,7 +116,6 @@ ARC-0114	རྨེག་གཏའ	རྨེག་བཏའ	false	alternatives.sq
 ARC-0115	རྨེའུ	སྨེའུ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
 ARC-0116	རྨེའུ་ཟན	སྨེའུ་ཟན	false	alternatives.sqlite	
 ARC-0117	རྩེལ	སྩེལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0118	ལོ་ཐོ	ལི་ཐོ	false	alternatives.sqlite	
 ARC-0119	ལྐུག	ལྐུགས	false	alternatives.sqlite	
 ARC-0120	ལྡང་ཀ་སྐ	ལྡང་སྐོ་སྐ	false	alternatives.sqlite	
 ARC-0121	སྐད་ཅ	སྐད་ཆ	false	alternatives.sqlite	

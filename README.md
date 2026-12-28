@@ -55,6 +55,14 @@ why each one runs where it does, and lists the rules.
 
 ```
 
+Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
+
+```python
+>>> normalize("བཙན་པོའྀ་མྱིང་", types="old-tibetan").text
+'བཙན་པོའི་མིང་'
+
+```
+
 `fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants` and
 `fix_particles` each run one pass.
 
@@ -108,11 +116,18 @@ A lexicon is a tab-separated UTF-8 file with a header:
 | `id` | no | the rule's id; without one, an entry is called `file:row` |
 | `reference`, `note` | no | where the entry comes from, and comments |
 
+An entry that ends in a vowel also matches with a particle attached: ཕུང་བོ →
+ཕུང་པོ covers ཕུང་བོའི.
+
 `boortho check mine.tsv` finds mistakes in it.
 
 A word list has one word per line; lines starting with `#` are comments. The
-lists are `da-drag` (syllables with an unwritten second suffix ད) and
-`fixed-expressions` (expressions the particle pass never touches).
+lists are:
+
+- `da-drag`: syllables with an unwritten second suffix ད;
+- `fixed-expressions`: expressions the particle pass never touches;
+- `final-sa`: forms that end in ས, to split a merged སྟེ correctly
+  (དྲངསྟེ → དྲངས་ཏེ, but བྱུངསྟེ → བྱུང་སྟེ).
 
 ## Seeing without changing
 
@@ -150,5 +165,12 @@ design in [docs/adr](docs/adr).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The particle rules come from
-[BoSpell](docs/particles-provenance.md).
+MIT, see [LICENSE](LICENSE). Some rules and data come from elsewhere:
+
+- the particle rules, from [BoSpell](docs/particles-provenance.md) (MIT);
+- the Old Tibetan habits, from [botok](https://github.com/OpenPecha/botok)
+  (Apache 2.0), after the tibetan-nlp project;
+- the table of classical syllables, from
+  [tibetan-spellchecker](https://github.com/eroux/tibetan-spellchecker) (CC0);
+- the `final-sa` list, from the verb paradigms of
+  [lucene-bo](https://github.com/buda-base/lucene-bo) (Apache 2.0).

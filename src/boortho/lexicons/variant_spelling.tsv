@@ -827,7 +827,7 @@ VAR-0825	ལྟོང་ཀ	ལྟོང་ག	false	monlam_alt_spellings.csv
 VAR-0826	ལྡང་ལ	གདང་ལ	false	alternatives.sqlite	
 VAR-0827	ལྡེབས་མ	ལྡེབ་མ	false	alternatives.sqlite	
 VAR-0828	ལྦོས	སྦོས	false	monlam_alt_spellings.csv	
-VAR-0829	ལྷ་ཅིག	ལྷ་གཅིག	false	alternatives.sqlite	
+VAR-0829	ལྷ་ཅིག	ལྷ་གཅིག	true	alternatives.sqlite	also 'a certain god'
 VAR-0830	ལྷིང་པོ	ལྷིང་བ	false	alternatives.sqlite	
 VAR-0831	ལྷུགས་ཚིག	ལྷུག་ཚིག	false	alternatives.sqlite	
 VAR-0832	ལྷུགས་ལྷུགས	ལྷུག་ལྷུག	false	alternatives.sqlite	

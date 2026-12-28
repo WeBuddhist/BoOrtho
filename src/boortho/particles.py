@@ -3,13 +3,13 @@
 A particle is swapped for the form the final letter of the syllable before it calls for. The rules
 are in `rules.py`, each with a persistent id; this module applies them.
 
-    genitive   ཀྱི གྱི གི and ཀྱིས གྱིས གིས    ག ང -> གི;  ད བ ས -> ཀྱི;  ན མ ར ལ -> གྱི
-    quote      ཅེས ཞེས                         ག ད -> ཅེས;  ང ན མ ར ས -> ཞེས
-    inclusive  ཀྱང ཡང                          ག -> ཀྱང;  ང མ -> ཡང
+    genitive   ཀྱི གྱི གི and ཀྱིས གྱིས གིས    ག ང -> གི;  ད བ ས -> ཀྱི;  ན མ ར ལ -> གྱི;  a vowel sign -> ཡི
+    quote      ཅེས ཞེས                         ག ད -> ཅེས;  ང ན མ ར ས -> ཞེས  (suggested: བ -> ཅེས)
+    inclusive  ཀྱང ཡང                          ག -> ཀྱང;  ང མ -> ཡང;  གྱང after any letter
     ending     གོ ངོ དོ ནོ བོ མོ རོ ལོ སོ       the form that repeats the letter, last syllable before a shad
     question   ནམ དམ སམ (also looks for འམ གམ ཏམ)   ན -> ནམ;  ད -> དམ;  ས -> སམ
     ladon      དུ ཏུ (and སུ after ས)           ག བ -> ཏུ;  ང ད ན ར ལ མ -> དུ;  ས -> སུ
-    connective ཏེ སྟེ (དེ)                      ས ན ར ལ -> ཏེ;  ང ག བ -> སྟེ
+    connective ཏེ སྟེ (དེ)                      ས ན ར ལ -> ཏེ;  ང ག བ -> སྟེ  (suggested: ད -> དེ)
     converb    ཅིང ཤིང                          ས -> ཤིང;  ད ག བ -> ཅིང
     indefinite ཅིག ཞིག ཤིག                       ད -> ཅིག;  མ -> ཞིག
 
@@ -46,7 +46,9 @@ from typing import Iterable
 
 from boortho.changelog import APPLIED, SUGGESTED, RuleRef
 from boortho.protect import protected_spans
-from boortho.rules import AGENTIVE, DA_DRAG, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, SAFE_WHITELIST
+from boortho.rules import (
+    AGENTIVE, DA_DRAG, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, OLD_INCLUSIVE, SAFE_WHITELIST,
+)
 from boortho.segment import Segmenter, TaggedSegmenter, Token, default_segmenter
 
 TSHEG = "་"
@@ -87,6 +89,8 @@ def _load_ambiguous():
 
 AMBIGUOUS = _load_ambiguous()
 IMPERATIVE_NEXT = frozenset({"ཤིག", "ཞིག", "ཅིག"})      # X་གྱིས་ཤིག: གྱིས is the imperative of བྱེད, not the agentive
+# The tagger calls these particles; after a word they are, but a particle that follows them treats them as a word.
+DEMONSTRATIVES = frozenset({"དེ", "འདི"})
 # An agentive follows a noun (the agent). Right after a verb, or a word the tagger does not know,
 # གྱིས is the imperative of བྱེད (བླང་གྱིས་ཏེ, འཇུག་གྱིས་དང་), so it is left alone.
 NOT_AN_AGENT = frozenset({"VERB", "NO_POS"})
@@ -110,6 +114,16 @@ def _unsafe(text, group, found, prev_syllable, end):
 
 def _fixed_spans(text, expressions):
     return [m.span() for w in expressions for m in re.finditer(re.escape(w), text)]
+
+
+def _is_old_inclusive(base, prev):
+    """The tagger only knows གྱང as the noun "wall". It is the particle right after a verb, a word the
+    tagger does not know (ཡིན་གྱང), or a demonstrative."""
+    return base in OLD_INCLUSIVE and (prev.pos in NOT_AN_AGENT or _is_demonstrative(prev))
+
+
+def _is_demonstrative(tok):
+    return tok.text.rstrip(TSHEG) in DEMONSTRATIVES
 
 
 def _overlaps(start, end, spans):
@@ -141,7 +155,7 @@ def _group_swaps(text, toks, group, lists):
     for i in range(1, len(toks)):
         tok, prev = toks[i], toks[i - 1]
         base = tok.text.rstrip(TSHEG)
-        if tok.chunk != "TEXT" or tok.pos != "PART":
+        if tok.chunk != "TEXT" or not (tok.pos == "PART" or _is_old_inclusive(base, prev)):
             continue
         variant = next((v for v in group.variants if base in v.forms), None)
         if variant is None:
@@ -149,24 +163,29 @@ def _group_swaps(text, toks, group, lists):
         if group.clause_final and i + 1 < len(toks) and toks[i + 1].chunk == "TEXT":
             continue
         # directly after a word token: no shad or space in between, previous is not itself a particle
-        if prev.chunk != "TEXT" or prev.pos == "PART" or prev.end != tok.start or not prev.text.endswith(TSHEG):
+        if prev.chunk != "TEXT" or (prev.pos == "PART" and not _is_demonstrative(prev)) or prev.end != tok.start or not prev.text.endswith(TSHEG):
             continue
         last = prev.text.rstrip(TSHEG).split(TSHEG)[-1]
-        if len(last) < 2 or last[-1] not in variant.table:
+        called_for = variant.expected(last[-1])
+        if len(last) < 2 or called_for is None:
             continue
         if _overlaps(prev.start, tok.end, protected):
             continue
-        expected = variant.table[last[-1]]
+        expected, suggested = called_for
         # ཤིང is also the noun "tree, wood" (བྱང་ཆུབ་ཤིང་, ཕྱག་ཤིང་), and the tagger marks both as PART.
         # Rewriting an existing ཤིང is only safe right after a verb; otherwise leave it.
         if base == "ཤིང" and expected != base and prev.pos != "VERB":
+            continue
+        # དེ is also "that" (དཔེ་དེབ་དེ་), which some versions of the tagger mark as PART. The connective follows a verb.
+        if base == "དེ" and prev.pos != "VERB":
             continue
         if base in AGENTIVE and prev.pos in NOT_AN_AGENT:
             continue
         if base not in variant.accepted(last, last[-1], lists.da_drag) \
                 and not _unsafe(text, group.name, base, last, tok.start + len(base)):
-            rule = RuleRef(group.name, variant.rule_id(expected))
-            out.append(Swap(tok.start, tok.start + len(base), base, expected, rule))
+            rule = RuleRef(group.name, variant.rule_id(expected, suggested))
+            status = SUGGESTED if suggested else APPLIED
+            out.append(Swap(tok.start, tok.start + len(base), base, expected, rule, status))
     return out
 
 
@@ -177,8 +196,8 @@ def find_swaps(text: str, segmenter: Segmenter | None = None, groups: Iterable[s
 
     segmenter: a TaggedSegmenter; None = BoOrtho's default backend (raises SegmenterUnavailableError
     when none is importable). groups: names from GROUPS to run; default is every rule. disabled: ids of
-    rules to leave out. With protect=True, a swap inside a protected span (mantra clause or bracket
-    quote, see protect.py) is SUGGESTED; every other one is APPLIED."""
+    rules to leave out. A swap is APPLIED, unless its rule is only a suggestion or, with protect=True,
+    it is inside a protected span (mantra clause or bracket quote, see protect.py): then it is SUGGESTED."""
     names = resolve_groups(groups)
     toks = _tokens(text, segmenter)
     swaps = [s for name in names for s in _group_swaps(text, toks, GROUP_SPECS[name], lists)
@@ -190,7 +209,8 @@ def find_swaps(text: str, segmenter: Segmenter | None = None, groups: Iterable[s
 
 def particle_edits(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None) -> list[Edit]:
     """The swaps the engine would make, as Edit(start, end, found, expected), in text order."""
-    return [Edit(s.start, s.end, s.found, s.expected) for s in find_swaps(text, segmenter, groups)]
+    return [Edit(s.start, s.end, s.found, s.expected) for s in find_swaps(text, segmenter, groups)
+            if s.status == APPLIED]
 
 
 def apply_particles(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None,
