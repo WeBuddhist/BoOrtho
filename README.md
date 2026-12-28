@@ -1,168 +1,154 @@
-# README
+# BoOrtho
 
-> **Note:** This readme template is based on one from the [Good Docs Project](https://thegooddocsproject.dev). You can find it and a guide to filling it out [here](https://gitlab.com/tgdp/templates/-/tree/main/readme). (_Erase this note after filling out the readme._)
+BoOrtho normalizes the spelling of a Tibetan text. It writes abbreviations out,
+replaces archaic words and variant spellings by the forms modern readers
+expect, and gives particles the form their context calls for.
 
-<h1 align="center">
-  <br>
-  <a href="https://openpecha.org"><img src="https://avatars.githubusercontent.com/u/82142807?s=400&u=19e108a15566f3a1449bafb03b8dd706a72aebcd&v=4" alt="OpenPecha" width="150"></a>
-  <br>
-</h1>
-
-## _Project Name_
-_The project name should match its code's capability so that new users can easily understand what it does._
-
-## Owner(s)
-
-_Change to the owner(s) of the new repo. (This template's owners are:)_
-- [@ngawangtrinley](https://github.com/ngawangtrinley)
-- [@mikkokotila](https://github.com/mikkokotila)
-- [@evanyerburgh](https://github.com/evanyerburgh)
-
-
-## Table of contents
-<p align="center">
-  <a href="#project-description">Project description</a> •
-  <a href="#who-this-project-is-for">Who this project is for</a> •
-  <a href="#project-dependencies">Project dependencies</a> •
-  <a href="#instructions-for-use">Instructions for use</a> •
-  <a href="#contributing-guidelines">Contributing guidelines</a> •
-  <a href="#additional-documentation">Additional documentation</a> •
-  <a href="#how-to-get-help">How to get help</a> •
-  <a href="#terms-of-use">Terms of use</a>
-</p>
-<hr>
-
-## Project description
-_Use one of these:_
-
-With _Project Name_ you can _verb_ _noun_...
-
-_Project Name_ helps you _verb_ _noun_...
-
-
-## Normalizing one type at a time
-`normalize(text, types=[...])` runs several lexicon passes in a fixed order. To run
-a single type on its own, call one of the per-type functions. Each returns the same
-`NormalizationResult` (text and change log) as the equivalent `normalize` call, and
-takes the same optional user `lexicon`, `replace` flag and `segmenter`:
+It never changes anything silently: each change is logged with its place in the
+original text and the id of the rule behind it.
 
 ```python
-from boortho import fix_abbreviations, fix_variants, fix_archaic, fix_particles
+>>> from boortho import normalize, explain
+>>> result = normalize("སེམས་ཅན་ཐཾད་")
+>>> result.text
+'སེམས་ཅན་ཐམས་ཅད་'
+>>> change = result.change_log[0]
+>>> change.source, change.target, change.start, change.rule_id
+('ཐཾད', 'ཐམས་ཅད', 8, 'ABB-0090')
+>>> explain("ABB-0090").note
+'entire, all, whole, everything, everybody'
 
-fix_abbreviations(text)                     # == normalize(text, types=["abbreviation"])
-fix_variants(text, lexicon="mine.tsv")      # == normalize(text, types=["variant-spelling"], lexicons={...})
-fix_archaic(text, replace=True, lexicon="mine.tsv")
-fix_particles(text)                         # grammatical particles (see its docstring)
 ```
 
-**Ordering is the caller's decision.** Nothing enforces an order. As guidance only,
-the suggested order is the lexicon passes first, then the model, and the particle
-fix last.
+## Install
 
+```bash
+pip install git+https://github.com/WeBuddhist/BoOrtho.git
+```
 
-## Who this project is for
-This project is intended for _target user_ who wants to _user objective_.
+BoOrtho needs Python 3.10 or later. It finds words with
+[botok](https://github.com/OpenPecha/botok), which downloads its dictionary the
+first time it is used.
 
+## The passes
 
-## Project dependencies
-Before using _Project Name_, ensure you have:
-* python _version_
-* _Prerequisite 2_
-* _Prerequisite 3..._
+The rules are grouped in passes. Each pass works on the text the pass before it
+wrote, always in this order:
 
+| | Pass | What it does | By default |
+|---|---|---|---|
+| 1 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
+| 2 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
+| 3 | `archaic` | replaces archaic words by their modern form | yes |
+| 4 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
+| 5 | `particle` | gives a particle the form the syllable before calls for | no |
 
-## Instructions for use
-Get started with _Project Name_ by _(write the first step a user needs to start using the project. Use a verb to start.)_.
+You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
+why each one runs where it does, and lists the rules.
 
+```python
+>>> from boortho import PASS_ORDER
+>>> normalize("ཐཾད་", types="abbreviation").text
+'ཐམས་ཅད་'
+>>> normalize("ཐཾད་", types=["archaic", "particle"]).text
+'ཐཾད་'
 
-### Install _Project Name_
-1. _Write the step here._ 
+```
 
-    _Explanatory text here_ 
-    
-    _(Optional: Include a code sample or screenshot that helps your users complete this step.)_
+`fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants` and
+`fix_particles` each run one pass.
 
-2. _Write the step here._
- 
-    a. _Substep 1_ 
-    
-    b. _Substep 2_
+## Rules and their ids
 
+Every rule has a persistent id, such as `ABB-0090` for a lexicon entry or
+`PAR-GEN-KYI` for a particle rule. An id always means the same rule, and is
+never reused. To find out what one means, use `explain(id)`,
+`boortho explain ID` or [docs/rules.md](docs/rules.md).
 
-### Configure _Project Name_
-1. _Write the step here._
-2. _Write the step here._
+A rule is either applied or only *suggested*: when a form could also be
+something else, the change log reports it with the status `suggested` and the
+text is left alone.
 
+## Configuration
 
-### Run _Project Name_
-1. _Write the step here._
-2. _Write the step here._
+Everything BoOrtho consults can be extended, replaced or switched off:
 
+| To | Use |
+|---|---|
+| choose the passes | `types=["abbreviation", "archaic"]` |
+| add your own entries | `lexicons={"abbreviation": "mine.tsv"}` (or a list of files) |
+| use only your own entries | the same, with `replace=True` |
+| switch rules off | `disable=["ABB-0090", "PAR-GEN-KYI"]` |
+| extend the word lists | `word_lists={"da-drag": "mine.txt"}` |
+| find words another way | `segmenter=...` (see `boortho.segment`) |
 
-### Troubleshoot _Project Name_
-1. _Write the step here._
-2. _Write the step here._
+When two entries have the same source, the last file given wins, and your
+files win over the bundled one.
 
-<table>
-  <tr>
-   <td>
-    Issue
-   </td>
-   <td>
-    Solution
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-</table>
+To normalize many texts, build one `Normalizer`, so that the lexicons are read
+once:
 
+```python
+>>> from boortho import Normalizer
+>>> normalizer = Normalizer(types="abbreviation", disable=["ABB-0090"])
+>>> normalizer.normalize("ཐཾད་").text
+'ཐཾད་'
 
-Other troubleshooting supports:
-* _Link to FAQs_
-* _Link to runbooks_
-* _Link to other relevant support information_
+```
 
+### Lexicon files
 
-## Contributing guidelines
-If you'd like to help out, check out our [contributing guidelines](/CONTRIBUTING.md).
+A lexicon is a tab-separated UTF-8 file with a header:
 
+| Column | Required | |
+|---|---|---|
+| `source` | yes | the form found in the text |
+| `target` | yes | the form that replaces it |
+| `ambiguous` | yes | `true` to suggest the change instead of applying it |
+| `id` | no | the rule's id; without one, an entry is called `file:row` |
+| `reference`, `note` | no | where the entry comes from, and comments |
 
-## Additional documentation
-_Include links and brief descriptions to additional documentation._
+`boortho check mine.tsv` finds mistakes in it.
 
-For more information:
-* [Reference link 1](#)
-* [Reference link 2](#)
-* [Reference link 3](#)
+A word list has one word per line; lines starting with `#` are comments. The
+lists are `da-drag` (syllables with an unwritten second suffix ད) and
+`fixed-expressions` (expressions the particle pass never touches).
 
+## Seeing without changing
 
-## How to get help
-* File an issue.
-* Email us at openpecha[at]gmail.com.
-* Join our [discord](https://discord.com/invite/7GFpPFSTeA).
+- `lookup(form)` says what BoOrtho makes of one form.
+- `find_matches(text)` lists every form it recognizes in a text.
+- `particle_preview(text)` lists the particle changes it would make.
 
+## Command line
 
-## Terms of use
-_Project Name_ is licensed under the [MIT License](/LICENSE.md).
+```bash
+boortho normalize in.txt -o out.txt --changes changes.jsonl
+boortho normalize in.txt --types abbreviation,particle --disable PAR-GEN-KYI
+boortho particles in.txt --preview
+boortho rules --types particle
+boortho explain ABB-0090
+boortho check mine.tsv
+```
+
+## Contributing
+
+```bash
+pip install -e ".[dev]"
+pytest
+boortho check
+```
+
+- **Adding a rule**: give it the next free id of its pass, add the id to
+  `tests/data/rule_ids.txt` and add a case to `tests/data/cases/`.
+- **Removing a lexicon entry**: move it to `src/boortho/lexicons/retired.tsv`
+  and say why. Its id is never used again.
+- **After any change to the rules**: run `python scripts/build_rule_docs.py`.
+
+The vocabulary is in [GLOSSARY.md](GLOSSARY.md), and the decisions behind the
+design in [docs/adr](docs/adr).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The particle rules come from
+[BoSpell](docs/particles-provenance.md).

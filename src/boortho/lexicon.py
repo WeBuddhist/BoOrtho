@@ -7,7 +7,9 @@ loaded if the lexicon check finds no error in it.
 from __future__ import annotations
 
 import os
+from collections.abc import Iterable
 from dataclasses import dataclass
+from functools import lru_cache
 from importlib.abc import Traversable
 from importlib.resources import files
 
@@ -16,31 +18,34 @@ from boortho.check import lexicon_errors
 from boortho.lexicon_format import (
     LexiconError,
     LexiconPath,
+    as_paths,
     read_lexicon_file,
     read_rows,
     strip_tsheg,
 )
-
-# The replacement types, in the fixed pass order.
-REPLACEMENT_TYPES = ("abbreviation", "archaic", "variant-spelling")
+from boortho.order import REPLACEMENT_TYPES
 
 
 @dataclass(frozen=True)
 class Entry:
-    """One row of a lexicon. `row` is the line number in the file (header is 1)."""
+    """One row of a lexicon. `row` is the line number in the file (header is 1).
+
+    `id` is the entry's persistent rule id (see `EntryRef`).
+    """
 
     source: str
     target: str
     ambiguous: bool
     lexicon: str
     row: int
+    id: str
     reference: str = ""
     note: str = ""
 
     @property
     def ref(self) -> EntryRef:
         """What a change-log record uses to point at this entry."""
-        return EntryRef(self.lexicon, self.row)
+        return EntryRef(self.lexicon, self.row, self.id)
 
 
 @dataclass(frozen=True)
@@ -62,6 +67,7 @@ def parse_lexicon(text: str, name: str) -> Lexicon:
             ambiguous=fields["ambiguous"] == "true",
             lexicon=name,
             row=row,
+            id=fields.get("id") or f"{name}:{row}",
             reference=fields.get("reference", ""),
             note=fields.get("note", ""),
         )
@@ -91,6 +97,7 @@ def bundled_lexicon_file(replacement_type: str) -> Traversable:
     return files("boortho") / "lexicons" / f"{type_identifier(replacement_type)}.tsv"
 
 
+@lru_cache(maxsize=None)
 def load_bundled_lexicon(replacement_type: str) -> Lexicon:
     """Load the bundled lexicon for a replacement type from the package.
 
@@ -103,17 +110,17 @@ def load_bundled_lexicon(replacement_type: str) -> Lexicon:
 
 
 def lexicons_for(
-    replacement_type: str, user_path: LexiconPath | None, replace: bool
+    replacement_type: str,
+    user_paths: LexiconPath | Iterable[LexiconPath] | None,
+    replace: bool,
 ) -> list[Lexicon]:
     """The lexicons to match for one type, lowest precedence first.
 
-    With no user lexicon, the bundled one alone. With a user lexicon, the
-    bundled one then the user's (the user's entry wins on a clash of source),
-    or the user's alone when `replace` is set.
+    With no user lexicon, the bundled one alone. With user lexicons, the
+    bundled one then the user's in the order given (on a clash of source the
+    later entry wins), or the user's alone when `replace` is set.
     """
-    if user_path is None:
-        return [load_bundled_lexicon(replacement_type)]
-    user = load_lexicon(user_path)
-    if replace:
-        return [user]
-    return [load_bundled_lexicon(replacement_type), user]
+    user = [load_lexicon(path) for path in as_paths(user_paths)]
+    if user and replace:
+        return user
+    return [load_bundled_lexicon(replacement_type), *user]

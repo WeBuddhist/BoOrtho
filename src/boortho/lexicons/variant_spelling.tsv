@@ -1,1056 +1,1056 @@
-source	target	ambiguous	reference	note
-ཀ་ཅོག་ཞང་གསུམ	སྐ་ཅོག་ཞང་གསུམ	false	monlam_alt_spellings.csv	
-ཀ་བཀོལ་མ	ཀ་ཁོལ་མ	false	monlam_alt_spellings.csv	
-ཀ་བེད	ཀ་པེད	false	monlam_alt_spellings.csv	
-ཀ་འགོ	ཀ་མགོ	false	monlam_alt_spellings.csv	
-ཀ་རང་དབུན་རྙིང	ཀ་རང་སྤུན་རྙིང	false	monlam_alt_spellings.csv	
-ཀར་ཡོལ	དཀར་ཡོལ	false	monlam_alt_spellings.csv	
-ཀི་ཀུ	གི་གུ	false	monlam_alt_spellings.csv	
-ཀིང་ཤུ་ཀ	ཀེང་ཤུ་ཀ	false	alternatives.sqlite	
-ཀུ་མུཏ	ཀུ་མུད	false	alternatives.sqlite	
-ཀུག	གུག	false	monlam_alt_spellings.csv	
-ཀུག་ཀུག	གུག་གུག	false	monlam_alt_spellings.csv	
-ཀེ་རྩེ	ཀེའུ་ཙེ	false	alternatives.sqlite	
-ཀེམ་ཤང་ཁོང་ཅོ	གྱིམ་ཤིང་ཀོང་ཇོ	false	monlam_alt_spellings.csv	via གྱིམ་ཤང་ཀོང་ཇོ
-ཀེའུ་རྩེ	ཀེའུ་ཙེ	false	monlam_alt_spellings.csv	
-ཀེཨེ་ལ་ཤ	ཀེ་ལ་ཤ	false	alternatives.sqlite	
-ཀཻ་ལ་ཤ	ཀེ་ལ་ཤ	false	alternatives.sqlite	
-ཀོ་བྱིལ	ཀོ་བྱི་ལ	false	alternatives.sqlite	
-ཀོ་བླངས་པ	ཀོ་བླང་པ	false	monlam_alt_spellings.csv	
-ཀོ་ཙེ	སྐོ་ཙེ	false	alternatives.sqlite	
-ཀོ་སག	ཀོ་སེག	false	alternatives.sqlite	
-ཀོ་སྙོད	གོ་སྙོད	false	monlam_alt_spellings.csv	
-ཀོག་ཙེ	ཀོག་རྩེ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ཀོག་ཚེ	ཀོག་རྩེ	true	monlam_alt_spellings.csv	also read as ཀོག་ཙེ (alternatives.sqlite)
-ཀོང་ཅོ	ཀོང་ཇོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ཀོང་ཅོང	ཀོང་ཇོ	false	monlam_alt_spellings.csv	via ཀོང་ཅོ
-ཀོང་བཅོ	ཀོང་ཇོ	false	monlam_alt_spellings.csv	
-ཀོལ་མ	བསྐོལ་མ	false	monlam_alt_spellings.csv	
-ཀོས་ཀོ	ཀོ་སྐོ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ཀོས་སྐོ	ཀོ་སྐོ	false	monlam_alt_spellings.csv	via ཀོས་ཀོ
-ཀོཨོ་ཤི་ཧན	གུ་ཤི་ཧན	false	alternatives.sqlite	
-ཀཽ་ཤི་ཧན	གུ་ཤི་ཧན	false	alternatives.sqlite	
-ཀྭ་ཡེ	ཀ་ཡེ	false	monlam_alt_spellings.csv	
-ཀྱལ་རྟ	ཀྱལ་ཏ	false	alternatives.sqlite	
-ཀྱིར་ཀྱིར	ཀྱུར་ཀྱུར	false	monlam_alt_spellings.csv	
-ཀྱུ་རུ་ར	སྐྱུ་རུ་ར	false	monlam_alt_spellings.csv	
-ཀྱོག་པ	ཀྱོག་པོ	false	alternatives.sqlite	
-ཀྱོང་མོ	ཀྱོང་པོ	false	alternatives.sqlite	
-ཀྲང་ངེ	ཀྲོང་ངེ	false	monlam_alt_spellings.csv	
-ཀྲད་འཁོར	ཀྲད་ཀོར	false	alternatives.sqlite	
-ཀྲུམས	ཀྲུམ	false	monlam_alt_spellings.csv	
-ཀྲྀ་ཡོག་གཉིས	ཀྲི་ཡོག་གཉིས	false	monlam_alt_spellings.csv	
-ཀླད་གཞུངས	ཀླད་གཞུང	false	monlam_alt_spellings.csv	
-ཁ་ཐེག	ཁག་ཐེག	false	monlam_alt_spellings.csv	
-ཁ་དྲོ་པོ	ཁ་དྲོ་བ	false	alternatives.sqlite	
-ཁ་དྲོག	ཁ་གྲོག	false	monlam_alt_spellings.csv	
-ཁ་པོ	ཁ་བོ	false	monlam_alt_spellings.csv	
-ཁ་བབས	ཁ་བབ	false	monlam_alt_spellings.csv	
-ཁ་བྲ	ཁ་དབྲག	true	monlam_alt_spellings.csv	also read as ཁ་བྲག (alternatives.sqlite)
-ཁ་བྲག	ཁ་དབྲག	false	monlam_alt_spellings.csv	
-ཁ་མདོག	ཁ་དོག	false	alternatives.sqlite	
-ཁ་འཁྱེར	ཁ་ཁྱེར	false	monlam_alt_spellings.csv	
-ཁ་འདོན	ཁ་ཏོན	false	alternatives.sqlite	
-ཁ་ལོ་པ	ཁ་ལོ་བ	false	monlam_alt_spellings.csv	
-ཁ་ཤྭ	ཁ་ཤ	false	monlam_alt_spellings.csv	
-ཁ་སྟན	ཁ་གདན	false	alternatives.sqlite	
-ཁབ་བཙུན་མོ	ཁབ་བཙུན་མ	false	alternatives.sqlite	
-ཁམ་ཚོད	ཁམ་ཚད	false	alternatives.sqlite	
-ཁམས་ལོག་པ	ཁམས་ལྡོག་པ	false	alternatives.sqlite	
-ཁར་བ	འཁར་བ	false	monlam_alt_spellings.csv	
-ཁར་རྗེ	ཁ་རྗེ	false	monlam_alt_spellings.csv	
-ཁར་རྩང	ཁ་རྩང	false	monlam_alt_spellings.csv	
-ཁུ་དབྱུག	ཁུ་བྱུག	false	monlam_alt_spellings.csv	
-ཁུ་འཁྲིག	ཁུ་འཕྲིག	false	monlam_alt_spellings.csv	
-ཁུག་འཁྱོག	ཁུག་ཀྱོག	false	alternatives.sqlite	
-ཁུག་སྣ	ཁུག་རྣ	false	alternatives.sqlite	
-ཁུང་པོ	ཁུང་བུ	false	monlam_alt_spellings.csv	
-ཁུར་མང	ཁུར་མོང	false	alternatives.sqlite	
-ཁུར་ཚ	ཁུར་ཙ	false	alternatives.sqlite	
-ཁུར་ཚོས	མཁུར་ཚོས	false	monlam_alt_spellings.csv	
-ཁུལ་འཕྱིང	ཁུལ་ཕྱིང	false	monlam_alt_spellings.csv	
-ཁེ་རྐྱང	ཁེར་རྐྱང	false	monlam_alt_spellings.csv	
-ཁེངས་སྐྱུངས	ཁེངས་སྐྱུང	false	monlam_alt_spellings.csv	
-ཁེབ	ཁེབས	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ཁེམས	ཁེམ	false	monlam_alt_spellings.csv	
-ཁོ་ར་ཁོར་ཟུག	ཁོ་ར་ཁོར་ཡུག	false	monlam_alt_spellings.csv	
-ཁོག་ལྡིར	ཁོག་ལྟིར	false	monlam_alt_spellings.csv	
-ཁོགས	ཁོག	false	monlam_alt_spellings.csv	
-ཁྱགས	འཁྱགས	false	monlam_alt_spellings.csv	
-ཁྱད་པར་ལ་ཀུན་བརྟགས་པའི་ཀུན་བརྟགས	ཁྱད་པར་ལ་ཀུན་བཏགས་པའི་ཀུན་བཏགས	false	monlam_alt_spellings.csv	
-ཁྱིད	མཁྱིད	false	monlam_alt_spellings.csv	
-ཁྱིམ་ཐབས	ཁྱིམ་ཐབ	false	monlam_alt_spellings.csv	
-ཁྱུད་ཁོར	ཁྱུད་འཁོར	false	monlam_alt_spellings.csv	
-ཁྱོག་པོ	འཁྱོག་པོ	false	alternatives.sqlite	
-ཁྱོག་བཤད	འཁྱོག་བཤད	false	alternatives.sqlite	
-ཁྲག་འཁྲུགས	ཁྲག་འཁྲུག	false	monlam_alt_spellings.csv	
-ཁྲི་གཉན་བཟུང་བཙན	ཁྲི་གཉན་གཟུངས་བཙན	false	monlam_alt_spellings.csv	
-ཁྲི་དར་མ་འུ་དུམ་བཙན	ཁྲི་དར་མ་ཨུ་དུམ་བཙན	false	monlam_alt_spellings.csv	
-ཁྲི་བ	ཁྲི་པ	false	monlam_alt_spellings.csv	
-ཁྲི་བཙུག་ལྡེ་བཙན	ཁྲི་གཙུག་ལྡེ་བཙན	false	monlam_alt_spellings.csv	
-ཁྲི་མོ་ལོད	ཁྲི་མ་ལོད	false	monlam_alt_spellings.csv	
-ཁྲི་འདུས་སྲོང	ཁྲི་འདུ་སྲོང	false	alternatives.sqlite	
-ཁྲི་ཤིང	འཁྲི་ཤིང	false	monlam_alt_spellings.csv	
-ཁྲི་སྒྲ་སྤུངས་བཙན	ཁྲི་སྒྲ་དཔུང་བཙན	false	monlam_alt_spellings.csv	
-ཁྲི་སྤྲུལ་བློ་བཟང་རྒྱལ་མཚན་སེངྒེ	ཁྲི་སྤྲུལ་བློ་བཟང་རྒྱལ་མཚན་སེང་གེ	false	alternatives.sqlite	
-ཁྲི་སྲོང་ལྡེ་བརྩན	ཁྲི་སྲོང་ལྡེ་བཙན	false	monlam_alt_spellings.csv	
-ཁྲིམས་རྔའི་ཁང་བ	ཁྲིམས་རྔའི་ཁང་པ	false	monlam_alt_spellings.csv	
-ཁྲིའུ་ཚེ	ཁྲེའུ་ཚེ	false	alternatives.sqlite	
-ཁྲུ་སློག་པ	ཕྲུ་སློག་པ	false	alternatives.sqlite	
-ཁྲུས་མ	ཁྲུད་མ	false	monlam_alt_spellings.csv	
-ཁྲུས་འཆལ	ཁྲུས་ཆལ	false	alternatives.sqlite	
-ཁྲོག་ཆུང་པ	ཁྲོག་ཆུང་བ	false	monlam_alt_spellings.csv	
-ག་གཞའ	ག་ཞ	false	alternatives.sqlite	
-གཅགས	གཅག	false	monlam_alt_spellings.csv	
-གཅལ	བཅལ	false	monlam_alt_spellings.csv	
-གཅིའུ	གཅེའུ	false	monlam_alt_spellings.csv	
-གཅུ་བོ	གཅུ་པོ	false	monlam_alt_spellings.csv	
-གཅུང་བོ	གཅུང་པོ	false	monlam_alt_spellings.csv	
-གཅུས་གདན	གཅུ་གདན	false	monlam_alt_spellings.csv	
-གཅུས་གཟེར	གཅུ་གཟེར	false	monlam_alt_spellings.csv	
-གཅུས་དུང	གཅུ་དུང	false	monlam_alt_spellings.csv	
-གཅེར་ལོང	ཅེར་ལོང	false	monlam_alt_spellings.csv	
-གཅེས་བསྡུས	གཅེས་བཏུས	false	monlam_alt_spellings.csv	
-གཉང་མ	གཉང་བ	false	monlam_alt_spellings.csv	
-གཉན་ཡོད	མཉན་ཡོད	false	monlam_alt_spellings.csv	
-གཉིད་ལྗི་པོ	གཉིད་ལྕི་པོ	false	alternatives.sqlite	
-གཉིད་ལྗིད་པོ	གཉིད་ལྕི་པོ	false	alternatives.sqlite	
-གཉེན་ཀ	གཉེན་ཁ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-གཉེལ	མཉེལ	false	monlam_alt_spellings.csv	
-གཏན་ཚིག	གཏན་ཚིགས	false	monlam_alt_spellings.csv	
-གཏར་ཀ	གཏར་ཁ	false	monlam_alt_spellings.csv	
-གཏར་ཀའ	གཏར་ཁ	false	alternatives.sqlite	via གཏར་ཀ
-གཏར་ག	གཏར་ཁ	false	alternatives.sqlite	
-གཏི་གེ	གཏི་ཁེ	false	monlam_alt_spellings.csv	
-གཏིང་དཔོག	གཏིང་དཔག	false	monlam_alt_spellings.csv	
-གཏུགས་བཤེར	གཏུག་བཤེར	false	monlam_alt_spellings.csv	
-གད་ཀ	གད་ཁ	false	monlam_alt_spellings.csv	
-གད་བརྒྱངས	གད་རྒྱངས	false	monlam_alt_spellings.csv	
-གདང་ཕུར	རྡང་ཕུར	false	alternatives.sqlite	
-གདན་ལྕོག	གདན་ཅོག	false	monlam_alt_spellings.csv	
-གདན་ས་ཐེལ	གདན་ས་མཐིལ	false	alternatives.sqlite	
-གདམ་ཀ	འདམ་ག	false	alternatives.sqlite	
-གདམ་ང	འདམ་ང	false	alternatives.sqlite	
-གདམ་བྱའི་དབང་ཆ	བདམ་བྱའི་དབང་ཆ	false	alternatives.sqlite	
-གདུ་གུ	གདུ་བུ	false	alternatives.sqlite	
-གདུབ་སྐོར	གདུབ་ཀོར	false	monlam_alt_spellings.csv	
-གདོང་གྲོགས	སྡོངས་གྲོགས	true	monlam_alt_spellings.csv	also read as སྡོང་གྲོགས (alternatives.sqlite)
-གན་ཀྱལ	གན་རྐྱལ	false	monlam_alt_spellings.csv	
-གནན	མནན	false	monlam_alt_spellings.csv	
-གནོད་སྦྱིན་སྡེ་ཚན་སྒྲུབ་པའི་ལེའུ	གནོད་སྦྱིན་སྡེ་ཚན་བསྒྲུབ་པའི་ལེའུ	false	monlam_alt_spellings.csv	
-གབ་ཚེ	གབ་ཙེ	false	monlam_alt_spellings.csv	
-གཙགས་བུ	གཙག་བུ	false	monlam_alt_spellings.csv	
-གཙུབ་གཏན	གཙུབ་སྟན	false	monlam_alt_spellings.csv	
-གཙུབ་གདན	གཙུབ་སྟན	true	monlam_alt_spellings.csv	also read as གཙུབ་གཏན (alternatives.sqlite)
-གཙུབས་ཤིང	གཙུབ་ཤིང	false	monlam_alt_spellings.csv	
-གཙོག	བཙོག	false	monlam_alt_spellings.csv	
-གཞི་དགོན	གཞིས་དགོན	false	alternatives.sqlite	
-གཞི་བྱེས	གཞིས་བྱེས	false	alternatives.sqlite	
-གཞེས་ནིང	གཞེ་ནིང	false	monlam_alt_spellings.csv	
-གཞོམས	གཞོམ	false	monlam_alt_spellings.csv	
-གཟན་དྲོན	ཟན་དྲོན	false	alternatives.sqlite	
-གཟབ་བཤར	གཟབ་གཤར	false	alternatives.sqlite	
-གཟབ་སྤྲོས	གཟབ་སྤྲས	false	monlam_alt_spellings.csv	
-གཟབས	བཟབས	false	monlam_alt_spellings.csv	
-གཟའ་དུག་སེར་པོ	གཟའ་དུག་སེར་བོ	false	monlam_alt_spellings.csv	
-གཟུ་པ	གཟུ་བ	false	monlam_alt_spellings.csv	
-གཟུ་ལུམས་ཅན	གཟུ་ལུམ་ཅན	false	monlam_alt_spellings.csv	
-གཟེགས་མ	ཟེགས་མ	false	alternatives.sqlite	
-གཟེབ་མ	གཟེབ་སྣོད	false	alternatives.sqlite	
-གཟོབ	གཟབ	false	monlam_alt_spellings.csv	
-གཡམ་བཟང་བཀའ་བརྒྱུད	གཡའ་བཟང་བཀའ་བརྒྱུད	false	monlam_alt_spellings.csv	
-གཡའ་ཀྱི་མོ	གཡའ་ཀྱི་མ	false	monlam_alt_spellings.csv	
-གཡེར་མོ་ཐང	གཡར་མོ་ཐང	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-གར་བོ	གར་པོ	false	monlam_alt_spellings.csv	
-གར་མོ	གར་པོ	false	alternatives.sqlite	
-གཤན་པ	ཤན་པ	false	monlam_alt_spellings.csv	
-གཤམ་ཐབས	ཤམ་ཐབས	false	monlam_alt_spellings.csv	
-གཤལ	བཤལ	false	monlam_alt_spellings.csv	
-གཤིན་ཟན	གཤིན་ཟས	false	alternatives.sqlite	
-གཤུམ	བཤུམ	false	monlam_alt_spellings.csv	
-གཤེན་རབས	གཤེན་རབ	false	monlam_alt_spellings.csv	
-གསགས་ཀ	གསེག་ཀ	false	monlam_alt_spellings.csv	
-གསབ	གསོབ	false	monlam_alt_spellings.csv	
-གསུམ་རྩེན	སུམ་རྩེན	false	monlam_alt_spellings.csv	
-གསེ་བ	སེ་བ	false	alternatives.sqlite	
-གསེག་ཁ	གསེག་ཀ	false	monlam_alt_spellings.csv	
-གསེང་བར	གསེང་དབར	false	alternatives.sqlite	
-གསེང་ཡབ	གསེང་གཡབ	false	alternatives.sqlite	
-གསོང་བོ	སྲོང་བོ	false	alternatives.sqlite	
-གི་ཝང	གི་ཝཾ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-གི་ལིང	གྱི་ལིང	false	alternatives.sqlite	
-གི་ཧང	གི་ཝཾ	false	alternatives.sqlite	via གི་ཝང
-གུ་གུ	གི་གུ	false	alternatives.sqlite	
-གུ་ཤྲི་ཧན	གུ་ཤྲཱི་ཧན	false	monlam_alt_spellings.csv	
-གུང་སང	གུང་སེང	false	alternatives.sqlite	
-གུར་ཀུམ	གུར་གུམ	false	alternatives.sqlite	
-གོ་ཡོག	གོ་གཡོག	false	alternatives.sqlite	
-གོད་ཀ	གོད་ཁ	false	monlam_alt_spellings.csv	
-གོན་པ	གྱོན་པ	false	alternatives.sqlite	
-གྱ་ཙོམ	གྱ་ཚོམ	false	monlam_alt_spellings.csv	
-གྱིང་ཤང་ཀོང་ཇོ	གྱིམ་ཤིང་ཀོང་ཇོ	false	alternatives.sqlite	
-གྲུ་བུ	གྲུ་གུ	false	alternatives.sqlite	
-གྲུས་མ	དྲུས་མ	false	monlam_alt_spellings.csv	
-གྲོ་ཞིན	གྲོ་བཞིན	false	alternatives.sqlite	
-གྲོ་ཞུན	གྲོ་བཞིན	false	monlam_alt_spellings.csv	
-གྲོང་བའི་ཆོས	གྲོང་པའི་ཆོས	false	monlam_alt_spellings.csv	
-གྲྭ་བ	གྲྭ་པ	false	monlam_alt_spellings.csv	
-གླང་ཆེན་ཐལ་ཀར	གླང་ཆེན་ཐལ་དཀར	false	monlam_alt_spellings.csv	
-གླང་བོ་ཆེ	གླང་པོ་ཆེ	false	monlam_alt_spellings.csv	
-གླིང་ཁ	གླིང་ག	false	alternatives.sqlite	
-གླིང་གཞིའི་སྡེ	གླེང་གཞིའི་སྡེ	false	monlam_alt_spellings.csv	
-གླེ་གདམས་པ	སླེ་འདམས་པ	false	alternatives.sqlite	
-གླེ་འདམ་ཅན	སླེ་འདམ་ཅན	false	alternatives.sqlite	
-གླེང་མོ	གླེང་མོལ	false	monlam_alt_spellings.csv	
-གྷི་ཝམ	གི་ཝམ	false	alternatives.sqlite	
-གྷི་ཝཾ	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝཾ (alternatives.sqlite); via གི་ཝང
-ངག་བཀྱལ	ངག་ཀྱལ	false	alternatives.sqlite	
-ངན་དགུ	ངན་རྒུ	false	monlam_alt_spellings.csv	
-ངམ་ནག་པ	ངམ་གནག་པ	false	alternatives.sqlite	
-ངུ་དངགས	ངུ་ངག	false	monlam_alt_spellings.csv	
-ངེས་བཟུང	ངེས་གཟུང	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ངོ་བོ་ལ་ཀུན་བརྟགས་པའི་ཀུན་བརྟགས	ངོ་བོ་ལ་ཀུན་བཏགས་པའི་ཀུན་བཏགས	false	monlam_alt_spellings.csv	
-ཅ་གེ	ཅག་གེ	false	alternatives.sqlite	
-ཅག་ཀྲུམ	ཆག་ཀྲུམ	true	monlam_alt_spellings.csv	also read as ཆག་གྲུམ (alternatives.sqlite)
-ཅན་ནེ	ཅ་ནེ	false	monlam_alt_spellings.csv	
-ཅི་ཚུག	ཅི་ཙུག	false	alternatives.sqlite	
-ཅེར་རེ	ཅེ་རེ	false	alternatives.sqlite	
-ཅོ་ག	ཅོ་ཀ	false	monlam_alt_spellings.csv	
-ཅོ་ཐོ	ཅོ་ཏོ	false	monlam_alt_spellings.csv	
-ཅོག་ཅོག	ཙོག་ཙོག	false	alternatives.sqlite	
-ཅོང་རོང	གཅོང་རོང	false	monlam_alt_spellings.csv	
-ཅོལ་ལེ་བ	ཅོ་ལེ་བ	false	monlam_alt_spellings.csv	
-ཆ་ག་བ	ཆ་ག་པ	false	monlam_alt_spellings.csv	
-ཆ་བེ་ཆོ་བེ	ཆབ་བེ་ཆོབ་བེ	false	alternatives.sqlite	
-ཆ་སྤྱད	ཆ་དཔྱད	false	alternatives.sqlite	
-ཆག་ཅེ	ཆག་ཚེ	false	alternatives.sqlite	
-ཆང་ཟུང	འཆང་བཟུང	false	alternatives.sqlite	
-ཆང་སིངས	ཆང་སིང	false	alternatives.sqlite	
-ཆན་ལུང	ཆཱན་ལུང	false	monlam_alt_spellings.csv	
-ཆར་ཟིམ་པོ	ཆར་ཟིམ་བུ	false	alternatives.sqlite	
-ཆར་སིམ་བུ	ཆར་ཟིམ་བུ	false	alternatives.sqlite	
-ཆིག་སྐྱ་བ	ཆིག་རྐྱ་བ	false	alternatives.sqlite	
-ཆུ་གསུམ་བོ	ཆུ་གསུམ་པོ	false	monlam_alt_spellings.csv	
-ཆུ་བསིང	ཆུ་སིང	false	alternatives.sqlite	
-ཆུ་བེན	ཆུ་བན	false	alternatives.sqlite	
-ཆུ་འགོ	ཆུ་མགོ	false	monlam_alt_spellings.csv	
-ཆུ་ལྡུར	ཆུ་འདུར	false	alternatives.sqlite	
-ཆེ་གེ་བ	ཆེ་གེ་མོ	false	alternatives.sqlite	
-ཆེམས་ཆེམས	ཆེམ་ཆེམ	false	monlam_alt_spellings.csv	
-ཆོས་དཀོན་ཅོག	ཆོས་དཀོན་མཆོག	false	alternatives.sqlite	
-ཆོས་བཟང་ལྷའི་འདུན་ས	ཆོས་བཟང་ལྷའི་མདུན་ས	false	alternatives.sqlite	
-ཇི་རིགས་པ	ཅི་རིགས་པ	false	alternatives.sqlite	
-ཇུ་ཏིག	ཇུ་ཐིག	false	alternatives.sqlite	
-ཇོ་ཤག་རྣམ་གསུམ	ཇོ་ཤཱཀ་རྣམ་གསུམ	false	monlam_alt_spellings.csv	
-ཉགས་ཁྲི་བཟང་ཡང་སྟོན	སྙགས་ཁྲི་བཟང་ཡང་སྟོན	false	monlam_alt_spellings.csv	
-ཉང་ཁྲི་བཟང་ཡང་སྟོན	སྙགས་ཁྲི་བཟང་ཡང་སྟོན	false	monlam_alt_spellings.csv	
-ཉན་ཐོས་སྡེ་བ་བཅོ་བརྒྱད	ཉན་ཐོས་སྡེ་པ་བཅོ་བརྒྱད	false	monlam_alt_spellings.csv	
-ཉམས་གུད	ཉམས་རྒུད	false	alternatives.sqlite	
-ཉམས་ཉེས	ཉམ་ཉེས	false	monlam_alt_spellings.csv	
-ཉི་མ་ཧྲིལ་འཛིན	ཉི་མ་རིལ་འཛིན	false	alternatives.sqlite	
-ཉུག་ཉུག	མྱུག་མྱུག	false	alternatives.sqlite	
-ཉུངས་མ	ཉུང་མ	false	monlam_alt_spellings.csv	
-ཉེ་བ་འཁོར	ཉེ་བར་འཁོར	false	monlam_alt_spellings.csv	
-ཉེ་སྦས	ཉེར་སྦས	false	monlam_alt_spellings.csv	
-ཉེན་ཀ	ཉེན་ཁ	false	monlam_alt_spellings.csv	
-ཉེའུ་ཤིང	ཉེ་ཤིང	false	monlam_alt_spellings.csv	
-ཌི་ལི	ཊི་ལི	false	monlam_alt_spellings.csv	
-ཏ་དབེན	ཏཱ་དབེན	false	alternatives.sqlite	
-ཏ་མིང	ཏཱ་མིང	false	alternatives.sqlite	
-ཏན་ཏན་ཏིག་ཏིག	བརྟན་བརྟན་ཏིག་ཏིག	false	alternatives.sqlite	
-ཏཱ་ཡི	ཏཱ་ཡེ	false	monlam_alt_spellings.csv	
-ཏཱ་སིག	ཏ་ཟིག	false	monlam_alt_spellings.csv	
-ཏིག་ཚ	ཏི་ཚ	false	monlam_alt_spellings.csv	
-ཏེ་བོར	ཏེ་པོར	false	monlam_alt_spellings.csv	
-ཏེལ་བ	ཏེལ་པ	false	alternatives.sqlite	via ཏལ་བ
-ཐ་ཐོར	ཐར་ཐོར	false	monlam_alt_spellings.csv	
-ཐ་མལ་བ	ཐ་མལ་པ	false	monlam_alt_spellings.csv	
-ཐག་གུ	ཐ་གུ	false	monlam_alt_spellings.csv	
-ཐག་གྲུ	ཐ་གྲུ	false	monlam_alt_spellings.csv	
-ཐག་བསྲིང་བ་བཞི	ཐག་བསྲིང་པ་བཞི	false	alternatives.sqlite	
-ཐང་ཀ	ཐང་ག	false	monlam_alt_spellings.csv	
-ཐང་གཅིག	ཐང་ཅིག	false	monlam_alt_spellings.csv	
-ཐན་སྐོར	ཐན་ཀོར	false	monlam_alt_spellings.csv	
-ཐབ་ཁ	ཐབ་ཀ	false	monlam_alt_spellings.csv	
-ཐབ་ཅས	ཐབ་ཆས	false	monlam_alt_spellings.csv	
-ཐབས་བྱུས	ཐབས་ཇུས	false	alternatives.sqlite	
-ཐམ་ག	ཐམ་ཀ	false	monlam_alt_spellings.csv	
-ཐི་གུ	ཐ་གུ	false	monlam_alt_spellings.csv	
-ཐིང་རིལ	མཐིང་རིལ	false	monlam_alt_spellings.csv	
-ཐུ་མི་སཾ་བྷོ་ཊ	ཐུ་མི་སམ་བྷོ་ཊ	false	monlam_alt_spellings.csv	
-ཐུ་རུ	ཐོ་རུ	false	monlam_alt_spellings.csv	
-ཐུན་བྲབ	ཐུན་བྲབས	false	monlam_alt_spellings.csv	
-ཐུའུ་ཀྭན	ཐུའུ་བཀྭན	false	monlam_alt_spellings.csv	
-ཐུའུ་བཀཱན	ཐུའུ་ཀཱན	false	alternatives.sqlite	
-ཐེ་བྱུས	ཐེ་ཇུས	false	alternatives.sqlite	
-ཐེང་བོ	འཐེང་པོ	true	monlam_alt_spellings.csv	also read as འཐེང་བོ (alternatives.sqlite)
-ཐེལ་ཚེ	ཐེལ་ཙེ	false	monlam_alt_spellings.csv	
-ཐེལ་རྩེ	ཐེལ་ཙེ	false	monlam_alt_spellings.csv	
-ཐེས	ཐེ	false	monlam_alt_spellings.csv	
-ཐོ་ཆོ	ཐོ་ཅོ	false	alternatives.sqlite	
-ཐོ་འཚམས་པ	ཐོ་འཚམ་པ	false	monlam_alt_spellings.csv	
-ཐོ་རེངས	ཐོ་རངས	false	monlam_alt_spellings.csv	
-ཐོ་ལུམ	ཐུ་ལུམ	false	alternatives.sqlite	
-ཐོ་སྐོར	ཐོ་ཀོར	false	monlam_alt_spellings.csv	
-ཐོང་ཀ	ཐོང་ག	false	monlam_alt_spellings.csv	
-ཐོང་བཤོལ	ཐོང་གཤོལ	false	monlam_alt_spellings.csv	
-ཐོད་ལེ་ཀོར	ཐོ་ལེ་ཀོར	false	monlam_alt_spellings.csv	
-ཐོན་ཐི	ཐུན་ཐི	false	monlam_alt_spellings.csv	
-ཐོབ་ཅི	ཐེབས་ཆི	false	alternatives.sqlite	
-ཐོབ་ཆི	ཐེབས་ཆི	false	alternatives.sqlite	
-ཐོབ་ཆུ	ཐེབས་ཆི	false	alternatives.sqlite	
-ཐོམ་ཡོར	འཐོམ་ཡོར	false	alternatives.sqlite	
-ཐོའུ་ཀཱན	ཐུའུ་ཀཱན	false	alternatives.sqlite	
-ཐོའུ་ཀྭན	ཐུའུ་བཀྭན	false	alternatives.sqlite	via ཐུའུ་ཀྭན
-ཐོར་ཙུགས	ཐོར་ཚུགས	false	alternatives.sqlite	
-ད་ཕྲུག	དྭ་ཕྲུག	false	alternatives.sqlite	
-དཀུ་འཕེལ	དཀུ་འབེལ	false	alternatives.sqlite	
-དཀོན་མོ	དཀོན་པོ	false	alternatives.sqlite	
-དཀྱིག	བཀྱིག	false	monlam_alt_spellings.csv	
-དཀྱིལ་དཀྲུང	སྐྱིལ་ཀྲུང	false	monlam_alt_spellings.csv	
-དགུར་བ	སྒུར་བ	false	alternatives.sqlite	
-དགུར་མོ	སྒུར་མོ	true	monlam_alt_spellings.csv	also read as དགུར་བ (alternatives.sqlite)
-དགོང་ག	དགོང་ཀ	false	monlam_alt_spellings.csv	
-དགྱེ་བོ	དགྱེ་པོ	false	monlam_alt_spellings.csv	
-དགྲད	བགྲད	false	alternatives.sqlite	
-དངུད་མོ	ངུད་མོ	false	monlam_alt_spellings.csv	
-དཔའ་ཀློང	དབའ་ཀློང	false	monlam_alt_spellings.csv	
-དཔའ་བཀོང	སྤ་བཀོང	false	alternatives.sqlite	
-དཔའ་བརྟུལ	དཔའ་རྟུལ	false	monlam_alt_spellings.csv	
-དཔལ་སྡིངས་དགོན	དཔལ་ལྡིང་དགོན	false	monlam_alt_spellings.csv	
-དཔུང་བ	དཔུང་པ	false	monlam_alt_spellings.csv	
-དབུ་དཔངས	དབུ་འཕང	false	alternatives.sqlite	
-དབུ་མ་ཐལ་འགྱུར་པ	དབུ་མ་ཐལ་འགྱུར་བ	false	monlam_alt_spellings.csv	
-དབུར་སྟོད	དབུ་རུ་སྟོད	false	alternatives.sqlite	
-དབུས་རུ	དབུ་རུ	false	alternatives.sqlite	
-དབྱངས་ཀྱིས་སྙད་པའི་སྡེ	དབྱངས་ཀྱིས་བསྙད་པའི་སྡེ	false	monlam_alt_spellings.csv	
-དབྱར་ཀ	དབྱར་ཁ	false	alternatives.sqlite	
-དམ་ག	དམ་ཁ	false	monlam_alt_spellings.csv	
-དམ་མོ	དམ་པོ	false	alternatives.sqlite	
-དམ་འབི	དམ་བེ	false	alternatives.sqlite	
-དམར་བོ་དར་ཡ་ཀན	དམར་པོ་དར་ཡ་ཀན	false	monlam_alt_spellings.csv	
-དར་གུད	དར་རྒུད	false	monlam_alt_spellings.csv	
-དར་ཅོག	དར་ལྕོག	false	alternatives.sqlite	
-དར་བབས	དར་བབ	false	monlam_alt_spellings.csv	
-དུ་ཁུང	དུད་ཁུང	false	alternatives.sqlite	
-དུང་འཕྱུར	དུང་ཕྱུར	false	monlam_alt_spellings.csv	
-དེབ་གཏེར	དེབ་ཐེར	false	alternatives.sqlite	
-དེམ་ཙི	དེམ་ཙེ	false	alternatives.sqlite	
-དོ་པོ	དོ་བོ	false	monlam_alt_spellings.csv	
-དོང་ཀ	དོང་ག	false	monlam_alt_spellings.csv	
-དྲ་ཕྱེད	དྲྭ་ཕྱེད	false	alternatives.sqlite	
-དྲན་པ་ཉེར་བཞག་བཞི	དྲན་པ་ཉེར་གཞག་བཞི	false	monlam_alt_spellings.csv	
-དྲན་སྐྱེན་པ	དྲན་སྐྱེན་པོ	false	alternatives.sqlite	
-དྲལ་ཕྱམ	དྲལ་ལྕམ	false	alternatives.sqlite	
-དྲལ་མ	གྲལ་མ	false	monlam_alt_spellings.csv	
-དྲོག་ཕྱཱ	གྲོག་ཕྱཱ	false	alternatives.sqlite	
-དྲོག་ཕྱྭ	གྲོག་ཕྱྭ	false	alternatives.sqlite	
-དྲོག་སྐད	གྲོག་སྐད	false	alternatives.sqlite	
-ནག་ཐིང་ངེ	ནག་ཏིང་ངེ	false	alternatives.sqlite	
-ནང་གི་གཟུགས་ཅན་དང་བ	ནང་གི་གཟུགས་ཅན་དྭངས་པ	true	monlam_alt_spellings.csv	also read as ནང་གི་གཟུགས་ཅན་དཱངས་པ (alternatives.sqlite)
-ནང་བཟན	ནང་ཟན	false	alternatives.sqlite	
-ནང་བྱན་ཚུད་པ	ནང་བྱན་ཆུད་པ	false	alternatives.sqlite	
-ནམ་དམུས་པ	ནམ་རྨུས་པ	false	alternatives.sqlite	
-ནམ་མཁའ་མཐའ་ཡས་སྐྱེད་མཆེད	ནམ་མཁའ་མཐའ་ཡས་སྐྱེ་མཆེད	false	monlam_alt_spellings.csv	
-ནར་ནར་མོ	ནར་ནར་པོ	false	alternatives.sqlite	
-ནེ་གསིང	ནེའུ་གསིང	false	alternatives.sqlite	
-ནེ་ལེ	ནེའུ་ལེ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ནེའུ་སིང	ནེའུ་གསིང	false	monlam_alt_spellings.csv	
-ནོས	མནོས	true	monlam_alt_spellings.csv	also read as གནོས (monlam_alt_spellings.csv)
-པ་ཝ་སངས	པ་སངས	false	monlam_alt_spellings.csv	
-པག་པོར	པག་ཕོར	false	monlam_alt_spellings.csv	
-པགས་ཚག	པགས་རྩག	false	alternatives.sqlite	
-པད་མ་ཅན	པདྨ་ཅན	false	monlam_alt_spellings.csv	
-པདམ	པད་མ	false	alternatives.sqlite	
-པར་ཐང	པར་ཏང	false	alternatives.sqlite	
-པུ་ཏི	པོ་ཏི	false	monlam_alt_spellings.csv	
-པུས་པ་ལ	པུ་ས་ལ	false	alternatives.sqlite	
-པེ་ཅིན	པེ་ཅིང	false	monlam_alt_spellings.csv	
-པོག་པོར	པོག་ཕོར	false	monlam_alt_spellings.csv	
-པྲོག་མ	སྤྲོག་མ	false	alternatives.sqlite	
-ཕ་བ་ལྒོ་ལྒོ	ཕ་བ་དགོ་དགོ	false	monlam_alt_spellings.csv	
-ཕ་ཝོང	ཕ་བོང	false	monlam_alt_spellings.csv	
-ཕ་ཝཾ་རྡོ་རྗེ་རྒྱ་གྲམ་ཅན	ཕ་བོང་རྡོ་རྗེ་རྒྱ་གྲམ་ཅན	false	monlam_alt_spellings.csv	
-ཕན་ཆོད	ཕན་ཆད	false	monlam_alt_spellings.csv	
-ཕན་ཐོགས་པོ	ཕན་ཐོགས་པ	false	alternatives.sqlite	
-ཕལ་ཅེར	ཕལ་ཆེར	false	alternatives.sqlite	
-ཕུང་བོ	ཕུང་པོ	false	monlam_alt_spellings.csv	
-ཕུང་སུམ་པ	ཕུང་གསུམ་པ	false	monlam_alt_spellings.csv	
-ཕུབ་མ	ཕུག་མ	false	monlam_alt_spellings.csv	
-ཕུར་གདང	ཕུར་རྡང	false	alternatives.sqlite	
-ཕེར་པོ	འཕེར་པོ	false	alternatives.sqlite	
-ཕེར་བ	འཕེར་བ	false	alternatives.sqlite	
-ཕོག་གུ	ཕོ་གུ	false	monlam_alt_spellings.csv	
-ཕོག་དུག	ཕོག་ཐུག	false	monlam_alt_spellings.csv	
-ཕྱགས་དར	ཕྱག་དར	false	monlam_alt_spellings.csv	
-ཕྱང་འཕྲུལ	ཕྱང་ཕྲུལ	false	monlam_alt_spellings.csv	
-ཕྱཱ་པ་ཆོས་ཀྱི་སེང་གེ	ཆ་པ་ཆོས་ཀྱི་སེང་གེ	false	monlam_alt_spellings.csv	
-ཕྱི་ནུར	ཕྱི་ནུད	false	monlam_alt_spellings.csv	
-ཕྱིན་ག་ལོག	ཕྱིན་ཀ་ལོག	false	monlam_alt_spellings.csv	
-ཕྱུར་ཁུ	ཆུར་ཁུ	false	alternatives.sqlite	
-ཕྱུར་ཕྱུར	འཕྱུར་འཕྱུར	false	alternatives.sqlite	
-ཕྱུར་བུ	བྱུར་བུ	false	alternatives.sqlite	
-ཕྱེ་མྱེས	ཕ་མེས	false	monlam_alt_spellings.csv	
-ཕྲག་རྡང	ཕྲག་གདང	false	alternatives.sqlite	
-ཕྲེད	འཕྲེད	false	monlam_alt_spellings.csv	
-བ་གླང	བ་ལང	true	alternatives.sqlite	source is also a modern word or Monlam headword
-བ་ལང་སྤྱོད	བ་གླང་སྤྱོད	false	alternatives.sqlite	
-བཀའ་ཚིགས	བཀའ་གཙིགས	false	alternatives.sqlite	
-བཀོད་ཇུས	བཀོད་བྱུས	false	monlam_alt_spellings.csv	
-བཀྲེན་པོ	བཀྲེན་པ	false	alternatives.sqlite	
-བག་གྲོ་བ	བག་དྲོ་བ	false	alternatives.sqlite	
-བག་གྲོ་བྱིན་ཆེ་བ	བག་དྲོ་བྱིན་ཆེ་བ	false	alternatives.sqlite	
-བཅིབ་རེས	ཆིབས་རེས	false	alternatives.sqlite	
-བབ་ཆོལ	བབ་ཅོལ	false	monlam_alt_spellings.csv	
-བཞིན་གནག་པ	བཞིན་ནག་པ	false	alternatives.sqlite	
-བཞུན་པོ	གཞུན་པོ	false	alternatives.sqlite	
-བཞོགས	བཞོག	false	monlam_alt_spellings.csv	
-བཟོ་ཏ	བཟོ་ལྟ	false	monlam_alt_spellings.csv	
-བཟོད་བསྲན	བཟོད་སྲན	false	monlam_alt_spellings.csv	
-བརྒད	བགད	false	monlam_alt_spellings.csv	
-བརྒྱགས་བརྔན	རྒྱགས་རྔན	false	alternatives.sqlite	
-བརྙས་ཆོས	བརྙས་བཅོས	false	monlam_alt_spellings.csv	
-བརྟུལ་ཕོད	རྟུལ་ཕོད	false	monlam_alt_spellings.csv	
-བརྡལ་གླ	རྡལ་གླ	false	alternatives.sqlite	
-བརྡལ་བ་དབྱིངས་ཀྱི་སྐུ	གདལ་བ་དབྱིངས་ཀྱི་སྐུ	false	monlam_alt_spellings.csv	
-བརྫུས་སྐྱེས	རྫུས་སྐྱེས	false	alternatives.sqlite	
-བརླིང་བ	བརླིང་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-བལ་པ་ཛ	བལ་བ་ཛ	false	monlam_alt_spellings.csv	
-བཤན་པ	ཤན་པ	false	monlam_alt_spellings.csv	
-བཤའ་མ	གཤའ་མ	false	monlam_alt_spellings.csv	
-བཤའ་ཚེ	གཤའ་ཚེ	false	monlam_alt_spellings.csv	
-བཤེད་མ	གཤེད་མ	false	monlam_alt_spellings.csv	
-བསིངས་བུ	བསིངས་པོ	false	alternatives.sqlite	
-བསིལ་འགུགས	བསིལ་འགུག	false	monlam_alt_spellings.csv	
-བསུ་བེལ	གསུ་བེལ	false	alternatives.sqlite	
-བསུན	སུན	false	alternatives.sqlite	
-བསྐོ་གཞག	བསྐོ་བཞག	false	monlam_alt_spellings.csv	
-བསྐོལ་འདན	བསྐོལ་ལྡན	false	monlam_alt_spellings.csv	
-བསྟི་སྟངས	བསྟི་སྟང	false	monlam_alt_spellings.csv	
-བསྲུན་པོ	སྲུན་པོ	false	alternatives.sqlite	
-བསླེབས	སླེབས	false	alternatives.sqlite	
-བུངས	བོངས	false	monlam_alt_spellings.csv	
-བུབ་ཀ	བུབ་ཁ	false	monlam_alt_spellings.csv	
-བེ་གེ	བེག་གེ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
-བེ་ཆོན	བེ་ཅོན	false	monlam_alt_spellings.csv	
-བེ་ཏ	འབེ་ཏ	false	monlam_alt_spellings.csv	
-བེའུ་གདང	བེའུ་རྡང	false	alternatives.sqlite	
-བྱ་བོ་ཙི	བྱ་ཕོ་ཙི	false	alternatives.sqlite	
-བྱད་ཁ	བྱད་ཀ	false	monlam_alt_spellings.csv	
-བྱི་ཏང་ག	བྱི་ཏང་ཀ	false	monlam_alt_spellings.csv	
-བྱི་ཕོ	བྱི་པོ	false	monlam_alt_spellings.csv	
-བྱི་རིལ	བྱེ་རིལ	false	alternatives.sqlite	
-བྱི་རུ	བྱུ་རུ	false	monlam_alt_spellings.csv	
-བྱིའུ་འུར་བ	བྱིའུ་འུར་པ	false	monlam_alt_spellings.csv	
-བྱུར་པོ	བྱུར་བུ	false	alternatives.sqlite	
-བྱེ་མ་ཉུ་གུ	བྱེ་མ་མྱུ་གུ	false	monlam_alt_spellings.csv	
-བྱེའུ	བྱིའུ	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
-བྲག་ལྷ་ཀླུ་སྒུག	བྲག་ལྷ་ཀླུ་ཕུག	false	alternatives.sqlite	
-བྲན་པོ	བྲན་ཕོ	false	monlam_alt_spellings.csv	
-བྲུ་ཞ	བྲུ་ཤ	false	alternatives.sqlite	
-བྲེལ་ཚུབ	བྲེལ་འཚུབ	false	alternatives.sqlite	
-བླ་བཅོལ	བླ་ཅོལ	false	alternatives.sqlite	
-བླ་འཆོལ	བླ་ཅོལ	false	monlam_alt_spellings.csv	
-བློང་བློང	བློ་བློང	false	monlam_alt_spellings.csv	
-བྷུ་ལི་སྤྲུལ་སྐུ	བུ་ལི་སྤྲུལ་སྐུ	false	monlam_alt_spellings.csv	
-མ་གའི་ཡུལ	མ་ཁའི་ཡུལ	false	monlam_alt_spellings.csv	
-མཁར་སིལ	འཁར་གསིལ	false	monlam_alt_spellings.csv	
-མཁུ	འཁུ	false	monlam_alt_spellings.csv	
-མཁུན	འཁུན	false	monlam_alt_spellings.csv	
-མཁོན	འཁོན	false	monlam_alt_spellings.csv	
-མཁྲང་ཐེང	མཁྲང་ཐང	false	monlam_alt_spellings.csv	
-མགལ་པ	མགལ་བ	true	monlam_alt_spellings.csv	also read as མགལ་དུམ (alternatives.sqlite)
-མང་གཙོ	དམངས་གཙོ	false	monlam_alt_spellings.csv	
-མངན་པ	དངན་པ	false	alternatives.sqlite	
-མངས་སྟོན་པ	མང་སྟོན་པ	false	monlam_alt_spellings.csv	
-མཆད་ཀ	མཆད་པ	false	alternatives.sqlite	
-མཆིག་གུ	མཆི་གུ	false	monlam_alt_spellings.csv	
-མཆིན་ཀ	མཆིན་ཁ	false	alternatives.sqlite	
-མཆིལ་པ	མཆིལ་བ	false	monlam_alt_spellings.csv	
-མཆིལ་མའ	མཆིལ་མ	false	alternatives.sqlite	
-མཆིས་འབྲང	མཆིས་བྲང	false	alternatives.sqlite	
-མཆུ་ཐོ	མཆུ་ཏོ	false	monlam_alt_spellings.csv	
-མཆུ་ཤཱ	མཆུ་ཤོ	false	alternatives.sqlite	
-མཆུ་ཤྭ	མཆུ་ཤོ	false	alternatives.sqlite	
-མཆོགས་མ	མཚོག་མ	false	monlam_alt_spellings.csv	
-མཆོད་རྐོང	མཆོད་ཀོང	false	monlam_alt_spellings.csv	
-མཇོར	འཇོར	false	monlam_alt_spellings.csv	
-མཉེ་ཤིང	ཉེ་ཤིང	false	monlam_alt_spellings.csv	
-མཉེན་པོ	མཉེན་པ	false	alternatives.sqlite	
-མཉེལ་པ	མཉེལ་བ	false	monlam_alt_spellings.csv	
-མཐའ་གྲུ	ཐ་གྲུ	false	alternatives.sqlite	
-མཐུག་པ	མཐུག་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-མཐོ་པོ	མཐོ་བ	false	alternatives.sqlite	
-མཐོ་ཡོར	ཐོ་ཡོར	false	alternatives.sqlite	
-མཐོང་ཀ	ཐོང་ག	false	alternatives.sqlite	via མཐོང་ག
-མཐོང་ཁ	ཐོང་ག	false	monlam_alt_spellings.csv	via མཐོང་ག
-མཐོང་ག	ཐོང་ག	true	alternatives.sqlite	source is also a modern word or Monlam headword
-མཐོན་ག	མཐོན་ཀ	false	alternatives.sqlite	
-མདག་པ	མདག་མ	false	alternatives.sqlite	
-མདའ་གཡབ	མདའ་ཡབ	false	monlam_alt_spellings.csv	
-མདའ་མོ་ཆེ	མདའ་བོ་ཆེ	false	monlam_alt_spellings.csv	
-མདོ་སྡེ་བ	མདོ་སྡེ་པ	false	monlam_alt_spellings.csv	
-མདོང་ངུ	མདོང་མོ	false	alternatives.sqlite	
-མདོངས་གསོལ	མདོང་གསོལ	false	monlam_alt_spellings.csv	
-མདོམས	འདོམས	false	monlam_alt_spellings.csv	
-མནར་སྤྱོད	མནར་གཅོད	false	monlam_alt_spellings.csv	
-མནོག་ཟན	རྣོག་ཟན	false	alternatives.sqlite	
-མཚག་པ	འཚག་པ	false	monlam_alt_spellings.csv	
-མཚགས	མཚག	false	monlam_alt_spellings.csv	
-མཚལ་ལུ	མཚའ་ལུ	false	monlam_alt_spellings.csv	
-མཛུ་གུ	མཛུག་གུ	false	alternatives.sqlite	
-མཛེས་པོ	མཛེས་པ	false	alternatives.sqlite	
-མཛོ་གདང	མཛོ་རྡང	false	alternatives.sqlite	
-མི་བྱེད་རྒུ་བྱེད	མི་བྱེད་དགུ་བྱེད	false	alternatives.sqlite	
-མི་འམ་ཅི	མིའམ་ཅི	false	alternatives.sqlite	
-མིག་གཡོར	མིག་ཡོར	false	monlam_alt_spellings.csv	
-མིག་བསླེ་བོ	མིག་སླེ་བོ	false	alternatives.sqlite	
-མིག་རིག་རིག	མིག་ཧྲིག་ཧྲིག	false	alternatives.sqlite	
-མིག་རྒྱུ	སྨིག་རྒྱུ	false	monlam_alt_spellings.csv	
-མུ་ཏོ་བ	མུ་ཏོ་པ	false	alternatives.sqlite	via མུ་ལྟོ་བ
-མུ་ལྟོ་བ	མུ་ཏོ་པ	false	alternatives.sqlite	
-མུར་གོང་གཤོང	མུར་གོང་གཤོངས	false	monlam_alt_spellings.csv	
-མོའུ་དགལ་གྱི་བུ	མོའུ་འགལ་གྱི་བུ	false	monlam_alt_spellings.csv	
-མོའུ་མགལ་གྱི་བུ	མོའུ་འགལ་གྱི་བུ	false	monlam_alt_spellings.csv	
-མྱག་ཕྲན	ཉག་ཕྲན	false	monlam_alt_spellings.csv	
-མྱུར་པོ	མྱུར་བ	false	alternatives.sqlite	
-ཙ་ར་ཁུང	ཅ་ར་ཁུང	false	monlam_alt_spellings.csv	
-ཙནྡན་དཀར་པོ	ཙན་དན་དཀར་པོ	false	monlam_alt_spellings.csv	
-ཙནྡན་དམར་པོ	ཙན་དན་དམར་པོ	false	alternatives.sqlite	
-ཙབ་ཀྲོལ་ཅན	རྩབ་ཀྲོལ་ཅན	false	monlam_alt_spellings.csv	
-ཙབ་ཧྲལ	རྩབ་ཧྲལ	false	alternatives.sqlite	
-ཙབྱཱ	ཙ་བྱཱ	false	monlam_alt_spellings.csv	
-ཙི་གི	ཙི་གུ	false	monlam_alt_spellings.csv	
-ཙིག་གུ	ཙི་གུ	false	monlam_alt_spellings.csv	
-ཚ་ནོན	ཚ་གནོན	false	monlam_alt_spellings.csv	
-ཚ་ལུམ	ཚ་ལུ་མ	false	monlam_alt_spellings.csv	
-ཚག་པར	ཚགས་པར	false	alternatives.sqlite	
-ཚང་ར	མཚང་ར	false	alternatives.sqlite	
-ཚབ་ཚུབ	འཚབ་འཚུབ	false	alternatives.sqlite	
-ཚམ་ངམ	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
-ཚམ་རྔམས	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
-ཚམས་ངམ	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
-ཚམས་རྔམས	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
-ཚིག་གུ	ཚི་གུ	false	alternatives.sqlite	
-ཚུན་ཆོད	ཚུན་ཆད	false	alternatives.sqlite	
-ཚུབ་མ	འཚུབ་མ	false	alternatives.sqlite	
-ཚེམ་སྲུབ	ཚེམ་སྲུབས	false	alternatives.sqlite	
-ཚེས་མགོ	ཚེས་འགོ	false	alternatives.sqlite	
-ཚོ་པ	ཚོ་པོ	false	monlam_alt_spellings.csv	via ཚོ་བ
-ཛར་ཛར	འཛར་འཛར	false	alternatives.sqlite	
-ཝལ་ལེ	ཝ་ལེ	false	monlam_alt_spellings.csv	
-ཞག་ཀེག	ཞག་ཀག	false	alternatives.sqlite	
-ཞག་རྩི	ཞག་ཚི	false	alternatives.sqlite	
-ཞབས་ཐོག	ཞབས་ཏོག	false	alternatives.sqlite	
-ཞར	ཞོར	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ཞར་རྒོག	ཞར་གོག	false	alternatives.sqlite	
-ཞལ་ཏ་བ	ཞལ་ཏ་པ	false	monlam_alt_spellings.csv	
-ཞལ་སྐྱེམ	ཞལ་སྐྱེམས	false	alternatives.sqlite	
-ཞིང་ག	ཞིང་ཁ	false	alternatives.sqlite	
-ཞུ་ངོ	ཞུས་ངོ	false	alternatives.sqlite	
-ཞེ་ཁམས་ཕའ	ཞེ་ཁམ་པ	false	monlam_alt_spellings.csv	
-ཞེང་ག	ཞེང་ཁ	false	monlam_alt_spellings.csv	
-ཞོག་མ	ཞོགས་མ	false	alternatives.sqlite	
-ཟ་འཕྲུག	ཟ་ཕྲུག	false	alternatives.sqlite	
-ཟངས་ཐལ	ཟང་ཐལ	false	alternatives.sqlite	
-ཟབ་པོ	ཟབ་མོ	false	alternatives.sqlite	
-ཟེ་ཚ	ཟེ་ཚྭ	false	alternatives.sqlite	
-ཟེ་འབྲུ	ཟེའུ་འབྲུ	false	alternatives.sqlite	
-ཟོ་ཆུན་རྒྱུད་མོ	ཟོ་ཆུན་འཁྱུད་མོ	false	alternatives.sqlite	
-ཟོག་རྫུ	ཟོག་རྫུན	false	alternatives.sqlite	
-འཁན་པ	མཁན་པ	false	alternatives.sqlite	
-འཁུ་འཁྲིག	འཁུ་འཕྲིག	false	monlam_alt_spellings.csv	
-འཁེགས	ཁེགས	false	monlam_alt_spellings.csv	
-འཁེབ	ཁེབས	false	monlam_alt_spellings.csv	via ཁེབ
-འཁོས་ཁ	འཁོས་ཀ	false	monlam_alt_spellings.csv	
-འཁྱ་རེ་འཁྱོར་རེ	ཁྱ་རེ་ཁྱོར་རེ	false	alternatives.sqlite	
-འཁྱམས་པོ་གཟའ་ནད	འཁྱམ་པོ་གཟའ་ནད	false	monlam_alt_spellings.csv	
-འཁྱུག་ཙམ	ཁྱུག་ཙམ	false	alternatives.sqlite	
-འཁྲང	མཁྲང	false	monlam_alt_spellings.csv	
-འཁྲལ་འཁྲུལ	ཁྲལ་ཁྲུལ	false	alternatives.sqlite	
-འཁྲུན	ཁྲུན	true	monlam_alt_spellings.csv	also read as ཁྲིན (alternatives.sqlite)
-འཁྲོས	ཁྲོས	false	alternatives.sqlite	
-འགང	འགངས	true	alternatives.sqlite	direction undecided: conflicts with རྩ་འགངས
-འགན་ཁུར་པ	འགན་འཁུར་པ	false	monlam_alt_spellings.csv	
-འགན་རྒྱ	གན་རྒྱ	false	monlam_alt_spellings.csv	
-འགི་ཝང	གི་ཝཾ	true	alternatives.sqlite	via གི་ཝང; source is also a modern word or Monlam headword
-འགི་ཧང	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝང (alternatives.sqlite); via འགི་ཝང; via གི་ཝང
-འགིའུ་ཝང	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝང (alternatives.sqlite); via འགི་ཝང; via གི་ཝང
-འགུག	འགུགས	true	monlam_alt_spellings.csv	direction undecided: conflicts with བསིལ་འགུགས
-འགུར་ཞོ	མགུར་ཞོ	false	alternatives.sqlite	
-འགོ་པ	མགོ་པ	false	monlam_alt_spellings.csv	
-འགོ་མ	མགོ་མ	false	monlam_alt_spellings.csv	
-འགོ་མཇུག	མགོ་མཇུག	false	monlam_alt_spellings.csv	
-འགོ་འདོམས	མགོ་འདོམས	false	monlam_alt_spellings.csv	
-འགོ་འདྲེན	མགོ་འདྲེན	false	monlam_alt_spellings.csv	
-འགོ་འཛིན	མགོ་འཛིན	false	monlam_alt_spellings.csv	
-འགྱེས	གྱེས	false	monlam_alt_spellings.csv	
-འགྲང་ལྟོགས	འགྲངས་ལྟོགས	false	monlam_alt_spellings.csv	
-འགྲིགས་པོ	འགྲིག་པོ	false	monlam_alt_spellings.csv	
-འགྲེད	འདྲེད	false	alternatives.sqlite	
-འགྲོ་བ་རིས་དྲུག	འགྲོ་བ་རིགས་དྲུག	false	alternatives.sqlite	
-འགྲོ་བ་རིས་ལྔ	འགྲོ་བ་རིགས་ལྔ	false	alternatives.sqlite	
-འགྲོན	མགྲོན	false	alternatives.sqlite	
-འཆང་གཟུང	འཆང་བཟུང	false	monlam_alt_spellings.csv	
-འཆི་ཀ	འཆི་ཁ	false	alternatives.sqlite	
-འཆིང་ང་རྩེ་དྲུག	འཕྱིང་བ་རྩེ་དྲུག	false	monlam_alt_spellings.csv	
-འཆུར་ར	འཆུར་བ	false	monlam_alt_spellings.csv	
-འཇབ་ཚེ	འཇབ་ཙེ	false	alternatives.sqlite	
-འཇབ་རྩེ	འཇབ་ཙེ	false	alternatives.sqlite	
-འཇམ་ཅག་གེ་བ	འཇམ་ཆག་གེ་བ	false	alternatives.sqlite	
-འཇམ་ཡས	འབྱམས་ཡས	false	monlam_alt_spellings.csv	
-འཇལ་སྡུམ	འཇལ་དུམ	false	alternatives.sqlite	
-འཇུངས་པ་ཆན	འཇུངས་པ་ཅན	false	alternatives.sqlite	
-འཇུར་འགེགས	འཇུར་གེགས	false	alternatives.sqlite	
-འཇེམ་པོ	འཇེམ་པ	false	monlam_alt_spellings.csv	
-འཇོང་བོ	འཇོང་མོ	false	monlam_alt_spellings.csv	via འཇོང་པོ
-འཐང	མཐང	false	monlam_alt_spellings.csv	
-འཐམ་ལག	ཐམ་ལག	false	alternatives.sqlite	
-འཐུག་པ	མཐུག་པོ	true	monlam_alt_spellings.csv	also read as མཐུག་པོ (alternatives.sqlite); via མཐུག་པ
-འཐུར	མཐུར	false	monlam_alt_spellings.csv	
-འཐོལ	མཐོལ	false	monlam_alt_spellings.csv	
-འདག་བག	འདམ་བག	false	alternatives.sqlite	
-འདག་བྱིལ	འདག་བྱེའུ	false	alternatives.sqlite	
-འདམ་ཀ	འདམ་ག	false	alternatives.sqlite	
-འདའ་ག	འདའ་ཀ	false	alternatives.sqlite	
-འདུར་བོན	དུར་བོན	false	alternatives.sqlite	
-འདེལ་པ	འདེལ་བ	false	monlam_alt_spellings.csv	
-འདོ་ལི	མདོ་ལི	false	alternatives.sqlite	
-འདོ་ལེ	མདོ་ལི	false	alternatives.sqlite	
-འདོད་ཁམས་གནས་རིས་ཉི་ཤུ	འདོད་ཁམས་གནས་ཉི་ཤུ	false	monlam_alt_spellings.csv	
-འདོད་རྔམས	འདོད་རྔམ	false	monlam_alt_spellings.csv	
-འདོལ་པོ	འདོལ་བ	false	alternatives.sqlite	
-འདྲ་ཆགས་པ	འདྲ་ཆགས་པོ	false	alternatives.sqlite	
-འདྲལ་པ	འདྲལ་བ	false	monlam_alt_spellings.csv	
-འདྲུ	འབྲུ	true	monlam_alt_spellings.csv	also read as བྲུ (monlam_alt_spellings.csv)
-འདྲུམ་པ	འདྲུམས་པ	false	alternatives.sqlite	
-འདྲེ་ལྡོག	འགྲེ་ལྡོག	false	monlam_alt_spellings.csv	
-འདྲེག	འབྲེག	false	monlam_alt_spellings.csv	
-འཕག་ཚགས	འཕག་འཚག	false	monlam_alt_spellings.csv	
-འཕར་འབོབ	འཕར་བོབས	false	alternatives.sqlite	
-འཕལ་ཀ	འཕལ་ཁ	false	monlam_alt_spellings.csv	
-འཕལ་ག	འཕལ་ཁ	false	alternatives.sqlite	via འཕལ་ཀ
-འཕུང་དཀྲུག	ཕུང་དཀྲུག	false	alternatives.sqlite	
-འཕེལ་ཀ	འཕེལ་ཁ	false	monlam_alt_spellings.csv	
-འཕེལ་བྲི	འཕེལ་འབྲི	false	monlam_alt_spellings.csv	
-འཕོང་གི་སྤོང་ས	འཕོང་གི་དཔོང་ས	false	alternatives.sqlite	
-འཕོད	ཕོད	false	alternatives.sqlite	
-འཕོན་པོ	ཕོན་པོ	false	alternatives.sqlite	
-འཕྱང་འཕྲུལ	ཕྱང་ཕྲུལ	false	alternatives.sqlite	
-འཕྱམ	ཕྱམ	false	alternatives.sqlite	
-འཕྱར་ཁ	འཕྱར་ཀ	false	monlam_alt_spellings.csv	
-འཕྱིང་པ	ཕྱིང་བ	false	alternatives.sqlite	
-འཕྱུར་པོ	འཕྱུར་བུ	false	alternatives.sqlite	
-འཕྱེན	ཕྱེན	false	monlam_alt_spellings.csv	
-འཕྲས	ཕྲས	false	alternatives.sqlite	
-འཕྲེང་ཐག	ཕྲེང་ཐག	false	alternatives.sqlite	
-འཕྲེང་རྒྱུད	ཕྲེང་རྒྱུད	false	alternatives.sqlite	
-འཕྲེང་རྡོག	ཕྲེང་རྡོག	false	alternatives.sqlite	
-འབག་བཙོག	འབགས་བཙོག	false	monlam_alt_spellings.csv	
-འབའ་ཁུག	སྦ་ཁུག	false	monlam_alt_spellings.csv	
-འབའ་ཇི	འབའ་ཆི	false	alternatives.sqlite	
-འབེལ་བ	འབེལ་པོ	false	alternatives.sqlite	
-འབེལ་བོ	འབེལ་པོ	false	alternatives.sqlite	via འབེལ་བ
-འབོ་དོ་ཙི	བོ་དེ་ཙི	false	alternatives.sqlite	
-འབོག་ཏོ	འབོག་ཐོ	false	alternatives.sqlite	
-འབོལ་བ	འབོལ་པོ	false	alternatives.sqlite	
-འབྱུང་བོ	འབྱུང་པོ	false	monlam_alt_spellings.csv	
-འབྲས་མོ་གཞོངས	འབྲས་མོ་གཤོངས	false	alternatives.sqlite	
-འབྲུ་ཚ	འབྲུ་ཙ	false	alternatives.sqlite	
-འབྲུལ	བྲུལ	false	alternatives.sqlite	
-འབྲོས་འབྱོལ	བྲོས་བྱོལ	false	alternatives.sqlite	
-འཚག	མཚག	true	alternatives.sqlite	source is also a modern word or Monlam headword
-འཚང་ག	འཚང་ཁ	false	monlam_alt_spellings.csv	
-འཚང་ར	མཚང་ར	false	alternatives.sqlite	
-འཚམས་པོ	འཚམ་པོ	false	alternatives.sqlite	
-འཚུལ་བ	མཚུལ་བ	false	alternatives.sqlite	
-འཚེར་སྣང	མཚེར་སྣང	false	alternatives.sqlite	
-འཛེར་དུམ	མཛེར་དུམ	false	alternatives.sqlite	
-འཛོམ་པོ	འཛོམས་པོ	false	alternatives.sqlite	
-འར་འུར	འ་འུར	false	alternatives.sqlite	
-འུག་པ་ལག་པ	འུག་པའི་ལག་པ	false	alternatives.sqlite	
-འུག་སྤུར	འུག་པུར	false	monlam_alt_spellings.csv	
-འུབས་པ	འུབ་པ	false	alternatives.sqlite	
-འུར་རུ་རུ	འུ་རུ་རུ	false	alternatives.sqlite	
-འོག་གཟུར	འོག་གཟུ	false	alternatives.sqlite	
-འོང་ག	འོང་ཁ	false	alternatives.sqlite	
-འོན་གསེང	འོན་སེང	false	alternatives.sqlite	
-འོལ་མདུད	ཨོལ་མདུད	false	alternatives.sqlite	
-ཡ་དཀན	ཡ་རྐན	false	alternatives.sqlite	
-ཡ་ཕུབས	ཡ་ཕུབ	false	alternatives.sqlite	
-ཡ་ཡུས	ཡ་ཡུད	false	alternatives.sqlite	
-ཡག་མོ	ཡག་པོ	false	alternatives.sqlite	
-ཡང་ལྗིད	ཡང་ལྕི	false	alternatives.sqlite	
-ཡས་ཐགས	ཡས་སྟགས	false	alternatives.sqlite	
-ཡི་འཆུས་པ	ཡི་ག་འཆུ་བ	false	alternatives.sqlite	
-ཡིད་མུག་པ	ཡིད་རྨུགས་པ	false	alternatives.sqlite	
-ཡིད་ལ་མནགས་པ	ཡིད་ལ་བརྣགས་པ	false	alternatives.sqlite	
-ཡུག་ཟ་མོ	ཡུག་ཟ་མ	false	alternatives.sqlite	
-ཡུགས་ས་མ	ཡུག་ཟ་མ	false	alternatives.sqlite	
-ཡུང་ང	ཡུང་བ	false	alternatives.sqlite	
-ཡེ་འབྲོག	ཡེ་འདྲོག	false	monlam_alt_spellings.csv	
-ཡེལ	གཡེལ	false	monlam_alt_spellings.csv	
-ཡོ་སྤྱད	ཡོ་བྱད	false	alternatives.sqlite	
-ཡོས་ཧྲལ	ཡོས་དྲལ	false	monlam_alt_spellings.csv	
-ར་གདང	ར་རྡང	false	monlam_alt_spellings.csv	
-རག་ལུས་པ	རག་ལས་པ	false	alternatives.sqlite	
-རག་ཤ་སེང་གདོང	རཀྵ་སེང་གདོང	false	monlam_alt_spellings.csv	
-རང་བྱན་ཚུད་པ	རང་བྱན་ཆུད་པ	false	alternatives.sqlite	
-རད་རུད	རད་རོད	false	alternatives.sqlite	
-རལ་ལྕོག	རལ་ཅོག	false	alternatives.sqlite	
-རི་ཡི་རྐང་པ	རི་བོའི་རྐང་པ	false	alternatives.sqlite	
-རི་ལུ	རིལ་བུ	false	alternatives.sqlite	
-རི་སྐེགས	རི་སྐྱེགས	false	alternatives.sqlite	
-རིགས་འཛིན་བཞི	རིག་འཛིན་བཞི	false	monlam_alt_spellings.csv	
-རིངས་པོ	རིངས་པ	false	alternatives.sqlite	
-རིས་ཁྲ	རིས་བཀྲ	false	alternatives.sqlite	
-རུ་མཚན	རུ་མཙན	false	alternatives.sqlite	
-རེ་སྨ	རེ་རྨ	false	alternatives.sqlite	
-རེག་ཟིན	རེག་ཟིག	false	alternatives.sqlite	
-རེས་འགའ	རེ་འགའ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-རྐང་འབམ	རྐང་བམ	false	monlam_alt_spellings.csv	
-རྐང་སྔུན	རྐང་སྔོན	false	alternatives.sqlite	
-རྐོང་བུ	ཀོང་བུ	false	alternatives.sqlite	
-རྐོན་བུ	རྐོན་པ	false	alternatives.sqlite	
-རྐྱ་མ	སྐྱ་མ	false	alternatives.sqlite	
-རྐྱག་པ	སྐྱག་པ	false	monlam_alt_spellings.csv	
-རྒས་ཀ	རྒས་ཁ	false	monlam_alt_spellings.csv	
-རྒུ་ཐུབ	དགུ་ཐུབ	false	monlam_alt_spellings.csv	
-རྒུད་པོ	གུད་པོ	false	alternatives.sqlite	
-རྒུར	སྒུར	false	alternatives.sqlite	
-རྒོ་བ	དགོ་བ	false	monlam_alt_spellings.csv	
-རྒྱ་ཆང	རྒྱ་ཅང	false	alternatives.sqlite	
-རྒྱ་ཕུབས	རྒྱ་ཕིབས	false	alternatives.sqlite	
-རྒྱ་ཟོང	རྒྱ་ཟོག	false	alternatives.sqlite	
-རྒྱངས་པན	རྒྱང་ཕན	false	monlam_alt_spellings.csv	via རྒྱངས་ཕན
-རྒྱངས་ཕན	རྒྱང་ཕན	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-རྒྱལ་བོ	རྒྱལ་པོ	false	alternatives.sqlite	
-རྒྱུད་གཞན་གྲུབ་པ	རྒྱུད་གཞན་སྒྲུབ་པ	true	monlam_alt_spellings.csv	direction undecided: form_a -> form_b chosen arbitrarily, needs review
-རྒྱོབས	རྒྱོབ	false	alternatives.sqlite	
-རྔན་བསྒྲང་བ	མངན་བགྲང་བ	false	monlam_alt_spellings.csv	
-རྔོག་སྟན་གྲུམ་ཟེ	རྔོག་སྟན་གྲུམ་རྩེ	false	alternatives.sqlite	
-རྔོམ་ཉི་ཤུ	རྔམ་ཉི་ཤུ	false	monlam_alt_spellings.csv	
-རྗེན་ཆེར	རྗེན་གཅེར	false	monlam_alt_spellings.csv	
-རྙ་ལོ	སྙ་ལོ	false	monlam_alt_spellings.csv	
-རྙང་བ	གཉང་བ	false	alternatives.sqlite	
-རྙིང་ཚད	རྙིངས་ཚད	false	alternatives.sqlite	
-རྙིངས་པ	རྙིང་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-རྟ་འོ་ལ	རྟ་འོལ་བ	false	alternatives.sqlite	
-རྟ་རྨུ་རྒོད	རྟ་དམུ་རྒོད	false	alternatives.sqlite	
-རྟགས་རིག	རྟགས་རིགས	false	alternatives.sqlite	
-རྟས་པ	བརྟས་པ	false	alternatives.sqlite	
-རྟུན་པ	བརྟུན་པ	false	alternatives.sqlite	
-རྟོག་གེ་བ	རྟོག་གེ་པ	false	monlam_alt_spellings.csv	
-རྟོག་མེད་ཡིད་ཤེས་འཁྲུལ་བ	རྟོག་མེད་ཡིད་ཤེས་འཁྲུལ་པ	false	monlam_alt_spellings.csv	
-རྡ་རྡུ་ར	རྡ་དུ་ར	false	monlam_alt_spellings.csv	
-རྡུམ་པོ	རྡུམ་པ	false	alternatives.sqlite	
-རྡེག་འཆའ་བ	བརྡེག་འཆའ་བ	false	monlam_alt_spellings.csv	
-རྡེག་འཆོས་པ	བརྡེག་འཆོས་པ	true	monlam_alt_spellings.csv	also read as རྡེག་འཆའ་བ (alternatives.sqlite)
-རྡོ་ཧྲུབ	རྡོ་ཧྲུག	false	alternatives.sqlite	
-རྡོབ་རྡོབ	རྡབ་རྡོབ	false	alternatives.sqlite	
-རྡོལ་བོན	བརྡོལ་བོན	false	monlam_alt_spellings.csv	
-རྣ་གཡག	གནའ་གཡག	false	monlam_alt_spellings.csv	
-རྣ་ཅོག	རྣ་ལྕོག	false	alternatives.sqlite	
-རྣམ་པར་སྨིན་པ་མིན་པའི་སྐད་ཅིག་མའི་སྦྱོར་བ	རྣམ་པར་སྨིན་པ་མ་ཡིན་པའི་སྐད་ཅིག་མའི་སྦྱོར་བ	false	alternatives.sqlite	
-རྣམ་ཕྱིང	སྣམ་ཕྱིང	false	alternatives.sqlite	
-རྣོ་པོ	རྣོ་བ	false	alternatives.sqlite	
-རྦ་ཀློང	དབའ་ཀློང	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-རྦ་བཞེད	སྦ་བཞེད	false	monlam_alt_spellings.csv	
-རྨངས་ཚེར	རྨང་ཚེར	true	monlam_alt_spellings.csv	also read as སྨང་ཚེར (alternatives.sqlite)
-རྨར་ཁམས	སྨར་ཁམས	true	monlam_alt_spellings.csv	also read as སྨར་ཁམས་སྒར (monlam_alt_spellings.csv)
-རྨི་ལི	མུ་ལི	false	monlam_alt_spellings.csv	
-རྨུན	དམུན	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
-རྨུན་པ	རྨུན་པོ	false	alternatives.sqlite	
-རྨོང་འཇབ	རྨངས་འཇབ	false	alternatives.sqlite	
-རྨོའི་ལགས	རྨོ་ལགས	false	alternatives.sqlite	
-རྨོའོ་ལགས	རྨོ་ལགས	false	monlam_alt_spellings.csv	
-རྩ་མཁྲིས་བ་མོ་ཁ	རྩྭ་མཁྲིས་བ་མོ་ཁ	false	monlam_alt_spellings.csv	
-རྩ་འགངས	རྩ་འགང	false	monlam_alt_spellings.csv	
-རྩ་སྦུག	རྩ་སྦུབས	false	monlam_alt_spellings.csv	
-རྩང་པོ	གཙང་པོ	false	monlam_alt_spellings.csv	
-རྩངས	རྩང	true	alternatives.sqlite	direction undecided: a longer entry's target keeps the source form
-རྩབས་མོ	རྩབ་མོ	false	alternatives.sqlite	
-རྩལ་འདོན	རྩལ་བཏོན	false	alternatives.sqlite	
-རྩི་ཐོག	རྩི་ཏོག	false	monlam_alt_spellings.csv	
-རྩི་དམར་ཟིལ་བ	རྩི་དམར་ཟིལ་པ	false	monlam_alt_spellings.csv	
-རྩིང་བ	རྩིང་པོ	false	alternatives.sqlite	
-རྩུབ་མོ	རྩུབ་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-རྩྭ་མཁྲིས་མཆོག	རྩ་མཁྲིས་མཆོག	false	monlam_alt_spellings.csv	
-རྩྭ་རམ་བུ	རྩྭ་རམ་པ	false	alternatives.sqlite	
-རྫོང་བརྡ	རྫོང་བདའ	false	alternatives.sqlite	
-རྫོངས་ཏ	རྫོངས་སྟ	false	monlam_alt_spellings.csv	
-རྭ་ལུང	ར་ལུང	false	monlam_alt_spellings.csv	
-རླུང་གཡོར	རླུང་ཡོར	true	monlam_alt_spellings.csv	also read as རླུར་ཡོར (alternatives.sqlite)
-རླུང་ཚུབ	རླུང་འཚུབ	false	alternatives.sqlite	
-རླུང་ཡབ	རླུང་གཡབ	false	monlam_alt_spellings.csv	
-རླུང་ལུམས	རླངས་ལུམས	false	alternatives.sqlite	
-ལག་ཁྱེར	ལག་འཁྱེར	false	monlam_alt_spellings.csv	
-ལག་གཟུངས	ལག་གཟུང	false	monlam_alt_spellings.csv	
-ལག་ཅ	ལག་ཆ	false	monlam_alt_spellings.csv	
-ལག་བརྟེན	ལག་རྟེན	false	monlam_alt_spellings.csv	
-ལག་སྡོག	ལག་དོག	false	alternatives.sqlite	
-ལཉཚ	ལཉཛ	false	alternatives.sqlite	
-ལམ་ཀ	ལམ་ཁ	false	alternatives.sqlite	
-ལི་ཀ་ར	ལི་ཁ་ར	false	alternatives.sqlite	
-ལིའུ་ཐོ	ལི་ཐོ	false	alternatives.sqlite	via ལེའུ་ཐོ
-ལུག་གདང	ལུག་རྡང	false	alternatives.sqlite	
-ལུགས་ཤུབས	ལུག་ཤུབས	false	alternatives.sqlite	
-ལུང་ཐང་མིག	ལུང་ཏོང་མིག	false	alternatives.sqlite	
-ལེ་དབར	ལེ་བར	false	monlam_alt_spellings.csv	
-ལེབ་པོ	ལེབ་མོ	false	alternatives.sqlite	
-ལོ་ཀག	ལོ་ཀེག	false	monlam_alt_spellings.csv	
-ལོ་ཙཚ་བ	ལོ་ཙཱ་བ	false	alternatives.sqlite	
-ལོ་སར	ལོ་གསར	false	alternatives.sqlite	
-ལོ་སྐྱེག	ལོ་ཀེག	false	monlam_alt_spellings.csv	
-ལོང་ཀ	ལོང་ག	false	monlam_alt_spellings.csv	
-ལོང་ཁ	ལོང་ག	false	monlam_alt_spellings.csv	
-ལོང་ཁྲིད	ལོང་འཁྲིད	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ལོད་པ	ལོད་པོ	false	alternatives.sqlite	
-ལྐུག་པ	ལྐུགས་པ	false	alternatives.sqlite	
-ལྒང་བ	ལྒང་པ	false	alternatives.sqlite	
-ལྒང་སྦུག	ལྒང་ཕུག	false	monlam_alt_spellings.csv	
-ལྕགས་པོད	ལྕགས་ཕོད	false	monlam_alt_spellings.csv	
-ལྕགས་སེག	ལྕགས་སག	false	alternatives.sqlite	
-ལྕིད	ལྗིད	false	monlam_alt_spellings.csv	
-ལྕུང་ཀ	སྐྱུང་ཀ	false	monlam_alt_spellings.csv	
-ལྕུང་ག	སྐྱུང་ཀ	false	monlam_alt_spellings.csv	
-ལྕོག་ཁེབས	ཅོག་ཁེབས	false	alternatives.sqlite	
-ལྕོག་ཅེ	ཅོག་ཙེ	false	alternatives.sqlite	
-ལྕོག་ཙེ	ཅོག་ཙེ	false	monlam_alt_spellings.csv	
-ལྗང་དགུན་ཆོས	འཇང་དགུན་ཆོས	false	alternatives.sqlite	
-ལྗིབས	ལྕིབས	false	monlam_alt_spellings.csv	
-ལྟང་ཚེ	ལྟང་རྩེ	false	alternatives.sqlite	
-ལྟབ	ལྟེབ	false	monlam_alt_spellings.csv	
-ལྟེངས་ཀ	ལྟེང་ཀ	false	monlam_alt_spellings.csv	
-ལྟོ་གླང	ལྟོ་བརླང	false	monlam_alt_spellings.csv	
-ལྟོང་ཀ	ལྟོང་ག	false	monlam_alt_spellings.csv	
-ལྡང་ལ	གདང་ལ	false	alternatives.sqlite	
-ལྡེབས་མ	ལྡེབ་མ	false	alternatives.sqlite	
-ལྦོས	སྦོས	false	monlam_alt_spellings.csv	
-ལྷ་ཅིག	ལྷ་གཅིག	false	alternatives.sqlite	
-ལྷིང་པོ	ལྷིང་བ	false	alternatives.sqlite	
-ལྷུགས་ཚིག	ལྷུག་ཚིག	false	alternatives.sqlite	
-ལྷུགས་ལྷུགས	ལྷུག་ལྷུག	false	alternatives.sqlite	
-ལྷེབས	ལྷབས	false	monlam_alt_spellings.csv	
-ཤ་མོང	ཤ་མོ	false	monlam_alt_spellings.csv	
-ཤ་ཚེ	གཤའ་ཚེ	false	alternatives.sqlite	
-ཤ་འཛེར	ཤ་མཛེར	false	monlam_alt_spellings.csv	
-ཤང་དོ	ཤང་ཏོ	false	monlam_alt_spellings.csv	
-ཤཱ་བ	ཤ་བ	false	alternatives.sqlite	
-ཤི་བོ	ཤི་པོ	false	alternatives.sqlite	
-ཤིང་ཁོ	ཤིང་རྐོ	false	alternatives.sqlite	
-ཤིམ་ལ	སིམ་ལ	false	monlam_alt_spellings.csv	
-ཤོ་གདན	ཤོ་སྟན	false	alternatives.sqlite	
-ཤོ་ལི	ཤོ་ཀ་ལི	false	monlam_alt_spellings.csv	
-ཤོག་ཀ	གཤོག་ཀ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ཤོག་གྲིལ	ཤོག་དྲིལ	false	alternatives.sqlite	
-ཤོགས་ཀ	གཤོག་ཀ	true	monlam_alt_spellings.csv	also read as གཤོག་ཀ (alternatives.sqlite); via ཤོག་ཀ
-ཤོས་བུ	བཤོས་བུ	false	alternatives.sqlite	
-ས་ཚུར	ས་མཚུར	false	alternatives.sqlite	
-ས་ལྡང	ས་འདང	false	monlam_alt_spellings.csv	
-ས་སྟན	ས་གདན	false	alternatives.sqlite	
-སག་རྡར	སེག་རྡར	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
-སབ་མོ	སབ་མ	false	alternatives.sqlite	
-སར་པ	གསར་པ	false	alternatives.sqlite	
-སིངས་པ	སིང་པོ	false	alternatives.sqlite	
-སིངས་པོ	སིང་པོ	false	monlam_alt_spellings.csv	
-སིབ་བི	སིབ་བུ	false	monlam_alt_spellings.csv	
-སིལ་ལི་མ	སི་ལི་མ	false	alternatives.sqlite	
-སུག་མེལ	སུག་སྨེལ	false	alternatives.sqlite	
-སུམ་བྲིཏ	སུམ་བིད	false	alternatives.sqlite	
-སུམ་བྲྀཏ	སུམ་བིད	false	alternatives.sqlite	
-སུམ་འཕུ་རྒྱག	སུམ་འཕྲུ་རྒྱག	false	alternatives.sqlite	
-སེ་ཁོལ	སེ་གོལ	false	monlam_alt_spellings.csv	
-སེ་ཡབ	བསེ་ཡབ	false	alternatives.sqlite	
-སེ་ར་ཆོས་ལྡིང	སེ་ར་ཆོས་སྡིངས	false	monlam_alt_spellings.csv	
-སེ་ཤིང	བསེ་ཤིང	false	alternatives.sqlite	
-སེག་མ	ཟེགས་མ	false	monlam_alt_spellings.csv	
-སེབ	གསེབ	false	monlam_alt_spellings.csv	
-སེའུ་བཅུ་པ	སེའུ་བཅུ་བ	false	monlam_alt_spellings.csv	
-སེར་ཁ	སེར་ཀ	false	monlam_alt_spellings.csv	
-སེར་ག	སེར་ཀ	false	alternatives.sqlite	
-སེར་འཕྲེང	སེར་ཕྲེང	false	monlam_alt_spellings.csv	
-སོ་ཀ	སོས་ཀ	false	monlam_alt_spellings.csv	
-སོ་ག	སོས་ཀ	false	monlam_alt_spellings.csv	
-སོ་གསོད་པོ	སོ་གསོད་པ	false	alternatives.sqlite	
-སོ་ཉུལ	སོ་མྱུལ	false	monlam_alt_spellings.csv	
-སོ་ཚི	སོ་རྩི	false	alternatives.sqlite	
-སོག་ཁ་པ	སོག་ཀ་པ	false	alternatives.sqlite	
-སོག་ག་པ	སོག་ཀ་པ	false	alternatives.sqlite	
-སོམ་གཞིག	བསམ་གཞིག	false	monlam_alt_spellings.csv	
-སོས་དལ	སོས་གདལ	false	alternatives.sqlite	
-སྐ་ཅིག	སྐད་ཅིག	false	monlam_alt_spellings.csv	
-སྐང་ར	འཁང་ར	false	monlam_alt_spellings.csv	
-སྐུ་སྙེ	སྐུ་སྙེས	false	alternatives.sqlite	
-སྐེ་ཙོང	སྐེ་རྩོང	false	alternatives.sqlite	
-སྐེག	སྐག	false	monlam_alt_spellings.csv	
-སྐེད་འཆིང	སྐེད་ཆིངས	false	alternatives.sqlite	
-སྐོབ	སྐོབས	false	alternatives.sqlite	
-སྐྱ་བསང	སྐྱ་སང	false	alternatives.sqlite	
-སྐྱ་བསངས	སྐྱ་སང	false	alternatives.sqlite	
-སྐྱལ་ནུལ	སྐྱང་ནུལ	false	monlam_alt_spellings.csv	
-སྐྱི་བསེར	སྐྱི་སེར	false	monlam_alt_spellings.csv	
-སྐྱིགས་པ	སྐྱིག་པ	false	alternatives.sqlite	via སྐྱིགས་བུ
-སྐྱིན་ཁབ	སྐྱིང་ཁབ	false	alternatives.sqlite	
-སྐྱིན་ཁེབ	སྐྱིང་ཁབ	false	alternatives.sqlite	
-སྐྱིན་ཁེབས	སྐྱིང་ཁབ	false	alternatives.sqlite	
-སྐྱིན་པོ	སྐྱིན་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-སྐྱུག་བྲོ་བ	སྐྱུག་བྲོ་པོ	false	alternatives.sqlite	
-སྐྱུང་བོ	སྐྱུང་བུ	false	monlam_alt_spellings.csv	
-སྐྱེ་ཚེ	སྐེ་ཚེ	false	monlam_alt_spellings.csv	
-སྐྱེ་སྐར	སྐྱེས་སྐར	false	monlam_alt_spellings.csv	
-སྐྱེགས	སྐེགས	true	monlam_alt_spellings.csv	direction undecided: conflicts with རི་སྐེགས
-སྐྱེད་ཁ	སྐྱེད་ཀ	false	monlam_alt_spellings.csv	
-སྐྱེན་པོ	སྐྱེན་པ	true	alternatives.sqlite	direction undecided: conflicts with དྲན་སྐྱེན་པ
-སྐྱེར་པ	སྐྱེར་བ	false	monlam_alt_spellings.csv	
-སྐྱོ་ངོགས	སྐྱོ་སྔོགས	false	monlam_alt_spellings.csv	
-སྐྱོ་བསངས	སྐྱོ་སང	false	alternatives.sqlite	
-སྐྱོ་འདུར	སྐྱོ་ལྡུར	false	alternatives.sqlite	
-སྐྱོ་སངས	སྐྱོ་བསང	false	monlam_alt_spellings.csv	
-སྐྲོག	དཀྲོག	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
-སྒུ་བ	སྒུ་བོ	false	alternatives.sqlite	
-སྒེ་ཁུང	སྒེའུ་ཁུང	false	alternatives.sqlite	
-སྒོ་ང་ཕྱེད་ཚལ་པ	སྒོ་ང་ཕྱེད་ཚལ་བ	false	monlam_alt_spellings.csv	
-སྒྱིད་པུ	སྒྱེད་པུ	false	monlam_alt_spellings.csv	
-སྒྱིད་ལུག་པའི་ལེ་ལོ	སྒྱིད་ལུག་གི་ལེ་ལོ	false	monlam_alt_spellings.csv	
-སྒྱུངས	རྒྱུངས	false	monlam_alt_spellings.csv	
-སྒྲིམ་པོ	གྲིམ་པོ	false	monlam_alt_spellings.csv	
-སྒྲུན་ཟླ	བསྒྲུན་ཟླ	false	alternatives.sqlite	
-སྒྲོ་གུ	སྒྲོག་གུ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
-སྒྲོན་མེ་ཤིང	སྒྲོན་ཤིང	false	alternatives.sqlite	
-སྔངས་པ	དངངས་པ	false	alternatives.sqlite	
-སྔོ་བསང	སྔོ་བསངས	false	monlam_alt_spellings.csv	
-སྙབ་སྙབ	རྙབ་རྙབ	false	monlam_alt_spellings.csv	
-སྙིང་བོ་མདོ་ལྔ	སྙིང་པོ་མདོ་ལྔ	false	monlam_alt_spellings.csv	
-སྙུག་ཅུ་གང	སྨྱུག་ཅུ་གང	false	alternatives.sqlite	
-སྙུག་བྱ	སྨྱུག་བྱ	false	alternatives.sqlite	
-སྙུག་མ	སྨྱུག་མ	false	alternatives.sqlite	
-སྙུགས་མ	གཉུག་མ	false	monlam_alt_spellings.csv	
-སྙེན་སྲིང	བསྙེན་བསྲིང	false	monlam_alt_spellings.csv	
-སྙོལ	སྙལ	false	monlam_alt_spellings.csv	
-སྟར་ཁ	སྟར་ཀ	false	monlam_alt_spellings.csv	
-སྟར་ག	སྟར་ཀ	true	monlam_alt_spellings.csv	also read as སྟར་ཁ (alternatives.sqlite)
-སྟི་ཀ	སྟི་ག	false	monlam_alt_spellings.csv	
-སྟོད་སྒག	སྟོད་འགག	false	alternatives.sqlite	
-སྟོན་ཀ	སྟོན་ཁ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
-སྟོན་ཏོག	སྟོན་ཐོག	false	monlam_alt_spellings.csv	
-སྡོང་རོས	ལྡོང་རོས	false	alternatives.sqlite	
-སྣ་ཐུག	སྣ་རྟུག	false	alternatives.sqlite	
-སྣ་འཇུ	སྣ་གཅུ	false	monlam_alt_spellings.csv	
-སྣ་འཛར	སྣེ་འཛར	false	alternatives.sqlite	
-སྣ་ལེན	སྣེ་ལེན	false	monlam_alt_spellings.csv	
-སྣེ་རྒོད	སྣེའུ་རྒོད	false	monlam_alt_spellings.csv	
-སྣེའུ་གདོང	སྣེ་གདོང	false	monlam_alt_spellings.csv	
-སྣོག་ཟན	རྣོག་ཟན	false	monlam_alt_spellings.csv	
-སྤ་ཀོང	སྤ་བཀོང	false	monlam_alt_spellings.csv	
-སྤ་ཅོག	སྤ་ལྕོག	false	alternatives.sqlite	
-སྤ་འབྲུ	སྤ་འབྲུམ	false	monlam_alt_spellings.csv	
-སྤང་གཤོངས	སྤང་གཤོང	false	monlam_alt_spellings.csv	
-སྤམ་བཤད	སྤོམ་བཤད	false	alternatives.sqlite	
-སྤར་མ	དཔར་མ	false	monlam_alt_spellings.csv	via པར་མ
-སྤུ་དེ་གུང་རྒྱལ	པུ་དེ་གུང་རྒྱལ	false	alternatives.sqlite	
-སྤུ་རངས	སྤུ་ཧྲེང	false	monlam_alt_spellings.csv	
-སྤུ་རེངས	སྤུ་ཧྲེང	false	monlam_alt_spellings.csv	
-སྤུས་དག་པ	སྤུས་དག་པོ	false	alternatives.sqlite	
-སྤེན་ཐོག	སྤེན་ཏོག	false	monlam_alt_spellings.csv	
-སྤོ་ཐོ	པོ་ཐོ	true	monlam_alt_spellings.csv	also read as སྤོ་ཏོ (alternatives.sqlite)
-སྤོ་ཕོ	སྤོ་བོ	false	monlam_alt_spellings.csv	
-སྤོས་སྤོག	སྤོས་སྤྲོག	false	monlam_alt_spellings.csv	
-སྤྱང་ཐག	དཔྱང་ཐག	false	monlam_alt_spellings.csv	
-སྤྱི་གཅེར	སྤྱི་ཅེར	false	monlam_alt_spellings.csv	
-སྤྱི་ཆེར	སྤྱི་ཅེར	false	monlam_alt_spellings.csv	
-སྤྱི་བཏང	སྤྱིར་བཏང	false	monlam_alt_spellings.csv	
-སྤྱི་ཚུགས	སྤྱིའུ་ཚུགས	false	monlam_alt_spellings.csv	
-སྤྱིའུ་བླུགས	སྤྱི་བླུགས	false	monlam_alt_spellings.csv	
-སྤྲེ	སྤྲེའུ	false	monlam_alt_spellings.csv	
-སྤྲེའུ་ལད	སྤྲེལ་ལད	false	alternatives.sqlite	
-སྦ་བྱི	རྦ་བྱི	false	monlam_alt_spellings.csv	
-སྦབ་ཅ	སྦབ་ཆ	false	monlam_alt_spellings.csv	
-སྦར་མོ	སྤར་མོ	false	monlam_alt_spellings.csv	
-སྦིད་པ	སྦུད་པ	false	monlam_alt_spellings.csv	
-སྦུག་ཆོལ	སྦུག་ཆལ	false	monlam_alt_spellings.csv	
-སྦུགས	སྦུག	false	monlam_alt_spellings.csv	
-སྦུབ་ཆ	སྦུབ་ཆལ	true	monlam_alt_spellings.csv	also read as སྦུག་ཆལ (alternatives.sqlite)
-སྦུབ་ཆོལ	སྦུབ་ཆལ	false	monlam_alt_spellings.csv	
-སྦུར་བ	སྦུར་མ	false	monlam_alt_spellings.csv	
-སྦྱར་ཀ	སྦྱར་ཁ	false	monlam_alt_spellings.csv	
-སྦྱོང་ཐར	སྦྱོང་བརྡར	false	alternatives.sqlite	
-སྦྲང་ཡབ	སྦྲང་གཡབ	false	alternatives.sqlite	
-སྦྲང་ལྷག	སྦྲང་ལྷད	false	alternatives.sqlite	
-སྦྲེང་ཚར	སྦྲེངས་ཚར	false	monlam_alt_spellings.csv	
-སྨ་འབེབས	དམའ་འབེབས	false	monlam_alt_spellings.csv	
-སྨན་ཤར	དམན་ཤར	false	alternatives.sqlite	
-སྨུགས་པ	སྨུག་པ	false	monlam_alt_spellings.csv	
-སྨེལ	རྨེལ	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
-སྨྱག་ཤད	སྨག་ཤད	false	alternatives.sqlite	
-སྨྱང	རྨྱང	false	monlam_alt_spellings.csv	
-སྨྱུག་གུ	སྨྱུ་གུ	false	monlam_alt_spellings.csv	
-སྨྲིག་རྒྱུ	སྨིག་རྒྱུ	false	monlam_alt_spellings.csv	
-སྲ་རྩི་པོག	སྲ་རྩི་སྤོག	false	alternatives.sqlite	
-སྲབ་གོར	སྲབ་སྒོར	false	alternatives.sqlite	
-སྲབ་མོ	སྲབ་པོ	false	alternatives.sqlite	
-སྲབ་སྐྱོག	སྲབ་སྐྱོགས	false	monlam_alt_spellings.csv	
-སྲི་ཁྲི་བཙན་པོ	སྲིབ་ཁྲི་བཙན་པོ	false	alternatives.sqlite	
-སྲིན་འབུ	སྲིན་བུ	false	alternatives.sqlite	
-སྲུབས་དབར	སྲུབས་དབྲག	false	alternatives.sqlite	
-སྲོ་ཁང	བསྲོ་ཁང	false	monlam_alt_spellings.csv	
-སྲོ་གང	བསྲོ་ཁང	false	monlam_alt_spellings.csv	
-སྲོལ་ཀ	སྲོལ་ཁ	false	monlam_alt_spellings.csv	
-སླ་ཆོས	སླ་བཅོས	false	alternatives.sqlite	
-སླག་པ	སློག་པ	false	monlam_alt_spellings.csv	
-སླད་ཙ	སླད་ཚ	false	alternatives.sqlite	
-སླུ་འབྲིད	སླུ་འདྲིད	false	alternatives.sqlite	
-སླེ་བོ	སླེ་བ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ཧབ་ཤང་ཙེའུ	ཧབ་ཤང་མཚེའུ	false	alternatives.sqlite	
-ཧབ་ཤང་ཚེའུ	ཧབ་ཤང་མཚེའུ	false	alternatives.sqlite	
-ཧུ་ཐུག་ཐུ	ཧོ་ཐོག་ཐུ	false	alternatives.sqlite	
-ཧོར་ཀོང	ཧོར་ཁོང	false	alternatives.sqlite	
-ཧོལ་རྒྱུགས	ཧོལ་རྒྱུག	false	alternatives.sqlite	
-ཧྲག་པ	ཧྲག་པོ	false	alternatives.sqlite	
-ཧྲག་བསྡུས	ཧྲགས་བསྡུས	false	alternatives.sqlite	
-ཧྲབ་ཧྲབ	ཧྲབ་ཧྲིབ	false	alternatives.sqlite	
-ཧྲལ་བ	ཧྲལ་པོ	false	alternatives.sqlite	
-ཧྲིལ་བ	ཧྲིལ་པོ	false	alternatives.sqlite	
-ཧྲིལ་མོ	ཧྲིལ་པོ	false	alternatives.sqlite	
-ཧྲུག་པ	ཧྲུག་པོ	false	alternatives.sqlite	
-ཧྲུད་པོ	ཧྲུད་པ	false	alternatives.sqlite	
-ཧྲུལ་བུ	ཧྲུལ་པོ	false	alternatives.sqlite	
-ཧྲེང་བ	ཧྲང་བ	false	alternatives.sqlite	
-ཧྲེངས	ཧྲེང	false	alternatives.sqlite	
-ཧྲོག་པོ	ཧྲོག་པ	false	alternatives.sqlite	
-ཧྲོབ་པོ	ཧྲོབ་པ	false	alternatives.sqlite	
-ཨ་ཀ་རུ	ཨ་ག་རུ	false	alternatives.sqlite	
-ཨ་ཆི་ཐོ	ཨ་ཆི་ཐུ	false	alternatives.sqlite	
-ཨ་ཆོར	ཨ་ཅོར	false	monlam_alt_spellings.csv	
-ཨ་ཕོ་ཧོར	ཨ་པོ་ཧོར	false	alternatives.sqlite	
-ཨ་ཙ་ཙ	ཨ་ཚ་ཚ	false	alternatives.sqlite	
-ཨ་ཙི་ཙི	ཨ་ཙི	false	alternatives.sqlite	
-ཨ་ཙེ	ཨ་ཙི	false	alternatives.sqlite	
-ཨ་འུ་ཙི	ཨཱུ་ཙི	false	alternatives.sqlite	
-ཨ་ལུང	ཨ་ལོང	false	alternatives.sqlite	
-ཨ་ལྕོག	ཨ་མཆོག	false	monlam_alt_spellings.csv	
-ཨ་ཤྭ་ཀ	ཨ་ཤོ་ཀ	false	alternatives.sqlite	
-ཨ་ཧོ་ཡེ	ཨ་ཧོ	false	alternatives.sqlite	
-ཨག་ཚོམ	ཨོག་ཚོམ	false	alternatives.sqlite	
-ཨང་ཀ	ཨང་ཀི	false	alternatives.sqlite	
-ཨང་གསར	ཨང་བསར	false	monlam_alt_spellings.csv	
-ཨང་གསར་སྦེ་ལེན	ཨང་བསར་པེ་ལེན	false	monlam_alt_spellings.csv	
-ཨན་ཏར	ཨན་རྡར	false	monlam_alt_spellings.csv	
-ཨན་དར	ཨན་རྡར	false	monlam_alt_spellings.csv	
-ཨམ་མཆོག	ཨམ་ཆོག	false	alternatives.sqlite	
-ཨར་ག	ཨར་ཀ	false	monlam_alt_spellings.csv	
-ཨར་མོ་ནིག	ཨ་མོ་ནིག	false	alternatives.sqlite	
-ཨི་ས་ལེམ	ཨི་ཟི་ལམ	false	monlam_alt_spellings.csv	
-ཨིམ་ཆི	ཨེམ་ཆི	false	alternatives.sqlite	
-ཨུ་ཐུག་པ	འུ་ཐུག་པ	false	alternatives.sqlite	
-ཨུར་ཆ	འུར་ཆ	false	monlam_alt_spellings.csv
-ཨེ་ཁུང	ཨི་ཁུང	false	alternatives.sqlite	
-ཨེ་ཉ་ཡ	ཨེ་ན་ཡ	false	alternatives.sqlite	
-ཨེ་ཉ་ཡ་ན	ཨེ་ན་ཡ	false	alternatives.sqlite	
-ཨོ་མུ་སུ	ཨཽ་མུ་སུ	false	alternatives.sqlite	
-ཨོ་མོ་སུ་ལུ	ཨཽ་མུ་སུ	false	alternatives.sqlite	
-ཨོ་རྒྱན	ཨུ་རྒྱན	true	monlam_alt_spellings.csv	also read as ཨཽ་རྒྱན (alternatives.sqlite)
-ཨོག་སྐོར	ཨོག་ཀོར	false	monlam_alt_spellings.csv	
-ཨོར་བ	དབོར་བ	false	alternatives.sqlite	
-ཨོལ་རྔམས	འོལ་རྔམས	false	monlam_alt_spellings.csv	
-ཨཽ་ཐུག་པ	འུ་ཐུག་པ	false	alternatives.sqlite	
+id	source	target	ambiguous	reference	note
+VAR-0001	ཀ་ཅོག་ཞང་གསུམ	སྐ་ཅོག་ཞང་གསུམ	false	monlam_alt_spellings.csv	
+VAR-0002	ཀ་བཀོལ་མ	ཀ་ཁོལ་མ	false	monlam_alt_spellings.csv	
+VAR-0003	ཀ་བེད	ཀ་པེད	false	monlam_alt_spellings.csv	
+VAR-0004	ཀ་འགོ	ཀ་མགོ	false	monlam_alt_spellings.csv	
+VAR-0005	ཀ་རང་དབུན་རྙིང	ཀ་རང་སྤུན་རྙིང	false	monlam_alt_spellings.csv	
+VAR-0006	ཀར་ཡོལ	དཀར་ཡོལ	false	monlam_alt_spellings.csv	
+VAR-0007	ཀི་ཀུ	གི་གུ	false	monlam_alt_spellings.csv	
+VAR-0008	ཀིང་ཤུ་ཀ	ཀེང་ཤུ་ཀ	false	alternatives.sqlite	
+VAR-0009	ཀུ་མུཏ	ཀུ་མུད	false	alternatives.sqlite	
+VAR-0010	ཀུག	གུག	false	monlam_alt_spellings.csv	
+VAR-0011	ཀུག་ཀུག	གུག་གུག	false	monlam_alt_spellings.csv	
+VAR-0012	ཀེ་རྩེ	ཀེའུ་ཙེ	false	alternatives.sqlite	
+VAR-0013	ཀེམ་ཤང་ཁོང་ཅོ	གྱིམ་ཤིང་ཀོང་ཇོ	false	monlam_alt_spellings.csv	via གྱིམ་ཤང་ཀོང་ཇོ
+VAR-0014	ཀེའུ་རྩེ	ཀེའུ་ཙེ	false	monlam_alt_spellings.csv	
+VAR-0015	ཀེཨེ་ལ་ཤ	ཀེ་ལ་ཤ	false	alternatives.sqlite	
+VAR-0016	ཀཻ་ལ་ཤ	ཀེ་ལ་ཤ	false	alternatives.sqlite	
+VAR-0017	ཀོ་བྱིལ	ཀོ་བྱི་ལ	false	alternatives.sqlite	
+VAR-0018	ཀོ་བླངས་པ	ཀོ་བླང་པ	false	monlam_alt_spellings.csv	
+VAR-0019	ཀོ་ཙེ	སྐོ་ཙེ	false	alternatives.sqlite	
+VAR-0020	ཀོ་སག	ཀོ་སེག	false	alternatives.sqlite	
+VAR-0021	ཀོ་སྙོད	གོ་སྙོད	false	monlam_alt_spellings.csv	
+VAR-0022	ཀོག་ཙེ	ཀོག་རྩེ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0023	ཀོག་ཚེ	ཀོག་རྩེ	true	monlam_alt_spellings.csv	also read as ཀོག་ཙེ (alternatives.sqlite)
+VAR-0024	ཀོང་ཅོ	ཀོང་ཇོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0025	ཀོང་ཅོང	ཀོང་ཇོ	false	monlam_alt_spellings.csv	via ཀོང་ཅོ
+VAR-0026	ཀོང་བཅོ	ཀོང་ཇོ	false	monlam_alt_spellings.csv	
+VAR-0027	ཀོལ་མ	བསྐོལ་མ	false	monlam_alt_spellings.csv	
+VAR-0028	ཀོས་ཀོ	ཀོ་སྐོ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0029	ཀོས་སྐོ	ཀོ་སྐོ	false	monlam_alt_spellings.csv	via ཀོས་ཀོ
+VAR-0030	ཀོཨོ་ཤི་ཧན	གུ་ཤི་ཧན	false	alternatives.sqlite	
+VAR-0031	ཀཽ་ཤི་ཧན	གུ་ཤི་ཧན	false	alternatives.sqlite	
+VAR-0032	ཀྭ་ཡེ	ཀ་ཡེ	false	monlam_alt_spellings.csv	
+VAR-0033	ཀྱལ་རྟ	ཀྱལ་ཏ	false	alternatives.sqlite	
+VAR-0034	ཀྱིར་ཀྱིར	ཀྱུར་ཀྱུར	false	monlam_alt_spellings.csv	
+VAR-0035	ཀྱུ་རུ་ར	སྐྱུ་རུ་ར	false	monlam_alt_spellings.csv	
+VAR-0036	ཀྱོག་པ	ཀྱོག་པོ	false	alternatives.sqlite	
+VAR-0037	ཀྱོང་མོ	ཀྱོང་པོ	false	alternatives.sqlite	
+VAR-0038	ཀྲང་ངེ	ཀྲོང་ངེ	false	monlam_alt_spellings.csv	
+VAR-0039	ཀྲད་འཁོར	ཀྲད་ཀོར	false	alternatives.sqlite	
+VAR-0040	ཀྲུམས	ཀྲུམ	false	monlam_alt_spellings.csv	
+VAR-0041	ཀྲྀ་ཡོག་གཉིས	ཀྲི་ཡོག་གཉིས	false	monlam_alt_spellings.csv	
+VAR-0042	ཀླད་གཞུངས	ཀླད་གཞུང	false	monlam_alt_spellings.csv	
+VAR-0043	ཁ་ཐེག	ཁག་ཐེག	false	monlam_alt_spellings.csv	
+VAR-0044	ཁ་དྲོ་པོ	ཁ་དྲོ་བ	false	alternatives.sqlite	
+VAR-0045	ཁ་དྲོག	ཁ་གྲོག	false	monlam_alt_spellings.csv	
+VAR-0046	ཁ་པོ	ཁ་བོ	false	monlam_alt_spellings.csv	
+VAR-0047	ཁ་བབས	ཁ་བབ	false	monlam_alt_spellings.csv	
+VAR-0048	ཁ་བྲ	ཁ་དབྲག	true	monlam_alt_spellings.csv	also read as ཁ་བྲག (alternatives.sqlite)
+VAR-0049	ཁ་བྲག	ཁ་དབྲག	false	monlam_alt_spellings.csv	
+VAR-0050	ཁ་མདོག	ཁ་དོག	false	alternatives.sqlite	
+VAR-0051	ཁ་འཁྱེར	ཁ་ཁྱེར	false	monlam_alt_spellings.csv	
+VAR-0052	ཁ་འདོན	ཁ་ཏོན	false	alternatives.sqlite	
+VAR-0053	ཁ་ལོ་པ	ཁ་ལོ་བ	false	monlam_alt_spellings.csv	
+VAR-0054	ཁ་ཤྭ	ཁ་ཤ	false	monlam_alt_spellings.csv	
+VAR-0055	ཁ་སྟན	ཁ་གདན	false	alternatives.sqlite	
+VAR-0056	ཁབ་བཙུན་མོ	ཁབ་བཙུན་མ	false	alternatives.sqlite	
+VAR-0057	ཁམ་ཚོད	ཁམ་ཚད	false	alternatives.sqlite	
+VAR-0058	ཁམས་ལོག་པ	ཁམས་ལྡོག་པ	false	alternatives.sqlite	
+VAR-0059	ཁར་བ	འཁར་བ	false	monlam_alt_spellings.csv	
+VAR-0060	ཁར་རྗེ	ཁ་རྗེ	false	monlam_alt_spellings.csv	
+VAR-0061	ཁར་རྩང	ཁ་རྩང	false	monlam_alt_spellings.csv	
+VAR-0062	ཁུ་དབྱུག	ཁུ་བྱུག	false	monlam_alt_spellings.csv	
+VAR-0063	ཁུ་འཁྲིག	ཁུ་འཕྲིག	false	monlam_alt_spellings.csv	
+VAR-0064	ཁུག་འཁྱོག	ཁུག་ཀྱོག	false	alternatives.sqlite	
+VAR-0065	ཁུག་སྣ	ཁུག་རྣ	false	alternatives.sqlite	
+VAR-0066	ཁུང་པོ	ཁུང་བུ	false	monlam_alt_spellings.csv	
+VAR-0067	ཁུར་མང	ཁུར་མོང	false	alternatives.sqlite	
+VAR-0068	ཁུར་ཚ	ཁུར་ཙ	false	alternatives.sqlite	
+VAR-0069	ཁུར་ཚོས	མཁུར་ཚོས	false	monlam_alt_spellings.csv	
+VAR-0070	ཁུལ་འཕྱིང	ཁུལ་ཕྱིང	false	monlam_alt_spellings.csv	
+VAR-0071	ཁེ་རྐྱང	ཁེར་རྐྱང	false	monlam_alt_spellings.csv	
+VAR-0072	ཁེངས་སྐྱུངས	ཁེངས་སྐྱུང	false	monlam_alt_spellings.csv	
+VAR-0073	ཁེབ	ཁེབས	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0074	ཁེམས	ཁེམ	false	monlam_alt_spellings.csv	
+VAR-0075	ཁོ་ར་ཁོར་ཟུག	ཁོ་ར་ཁོར་ཡུག	false	monlam_alt_spellings.csv	
+VAR-0076	ཁོག་ལྡིར	ཁོག་ལྟིར	false	monlam_alt_spellings.csv	
+VAR-0077	ཁོགས	ཁོག	false	monlam_alt_spellings.csv	
+VAR-0078	ཁྱགས	འཁྱགས	false	monlam_alt_spellings.csv	
+VAR-0079	ཁྱད་པར་ལ་ཀུན་བརྟགས་པའི་ཀུན་བརྟགས	ཁྱད་པར་ལ་ཀུན་བཏགས་པའི་ཀུན་བཏགས	false	monlam_alt_spellings.csv	
+VAR-0080	ཁྱིད	མཁྱིད	false	monlam_alt_spellings.csv	
+VAR-0081	ཁྱིམ་ཐབས	ཁྱིམ་ཐབ	false	monlam_alt_spellings.csv	
+VAR-0082	ཁྱུད་ཁོར	ཁྱུད་འཁོར	false	monlam_alt_spellings.csv	
+VAR-0083	ཁྱོག་པོ	འཁྱོག་པོ	false	alternatives.sqlite	
+VAR-0084	ཁྱོག་བཤད	འཁྱོག་བཤད	false	alternatives.sqlite	
+VAR-0085	ཁྲག་འཁྲུགས	ཁྲག་འཁྲུག	false	monlam_alt_spellings.csv	
+VAR-0086	ཁྲི་གཉན་བཟུང་བཙན	ཁྲི་གཉན་གཟུངས་བཙན	false	monlam_alt_spellings.csv	
+VAR-0087	ཁྲི་དར་མ་འུ་དུམ་བཙན	ཁྲི་དར་མ་ཨུ་དུམ་བཙན	false	monlam_alt_spellings.csv	
+VAR-0088	ཁྲི་བ	ཁྲི་པ	false	monlam_alt_spellings.csv	
+VAR-0089	ཁྲི་བཙུག་ལྡེ་བཙན	ཁྲི་གཙུག་ལྡེ་བཙན	false	monlam_alt_spellings.csv	
+VAR-0090	ཁྲི་མོ་ལོད	ཁྲི་མ་ལོད	false	monlam_alt_spellings.csv	
+VAR-0091	ཁྲི་འདུས་སྲོང	ཁྲི་འདུ་སྲོང	false	alternatives.sqlite	
+VAR-0092	ཁྲི་ཤིང	འཁྲི་ཤིང	false	monlam_alt_spellings.csv	
+VAR-0093	ཁྲི་སྒྲ་སྤུངས་བཙན	ཁྲི་སྒྲ་དཔུང་བཙན	false	monlam_alt_spellings.csv	
+VAR-0094	ཁྲི་སྤྲུལ་བློ་བཟང་རྒྱལ་མཚན་སེངྒེ	ཁྲི་སྤྲུལ་བློ་བཟང་རྒྱལ་མཚན་སེང་གེ	false	alternatives.sqlite	
+VAR-0095	ཁྲི་སྲོང་ལྡེ་བརྩན	ཁྲི་སྲོང་ལྡེ་བཙན	false	monlam_alt_spellings.csv	
+VAR-0096	ཁྲིམས་རྔའི་ཁང་བ	ཁྲིམས་རྔའི་ཁང་པ	false	monlam_alt_spellings.csv	
+VAR-0097	ཁྲིའུ་ཚེ	ཁྲེའུ་ཚེ	false	alternatives.sqlite	
+VAR-0098	ཁྲུ་སློག་པ	ཕྲུ་སློག་པ	false	alternatives.sqlite	
+VAR-0099	ཁྲུས་མ	ཁྲུད་མ	false	monlam_alt_spellings.csv	
+VAR-0100	ཁྲུས་འཆལ	ཁྲུས་ཆལ	false	alternatives.sqlite	
+VAR-0101	ཁྲོག་ཆུང་པ	ཁྲོག་ཆུང་བ	false	monlam_alt_spellings.csv	
+VAR-0102	ག་གཞའ	ག་ཞ	false	alternatives.sqlite	
+VAR-0103	གཅགས	གཅག	false	monlam_alt_spellings.csv	
+VAR-0104	གཅལ	བཅལ	false	monlam_alt_spellings.csv	
+VAR-0105	གཅིའུ	གཅེའུ	false	monlam_alt_spellings.csv	
+VAR-0106	གཅུ་བོ	གཅུ་པོ	false	monlam_alt_spellings.csv	
+VAR-0107	གཅུང་བོ	གཅུང་པོ	false	monlam_alt_spellings.csv	
+VAR-0108	གཅུས་གདན	གཅུ་གདན	false	monlam_alt_spellings.csv	
+VAR-0109	གཅུས་གཟེར	གཅུ་གཟེར	false	monlam_alt_spellings.csv	
+VAR-0110	གཅུས་དུང	གཅུ་དུང	false	monlam_alt_spellings.csv	
+VAR-0111	གཅེར་ལོང	ཅེར་ལོང	false	monlam_alt_spellings.csv	
+VAR-0112	གཅེས་བསྡུས	གཅེས་བཏུས	false	monlam_alt_spellings.csv	
+VAR-0113	གཉང་མ	གཉང་བ	false	monlam_alt_spellings.csv	
+VAR-0114	གཉན་ཡོད	མཉན་ཡོད	false	monlam_alt_spellings.csv	
+VAR-0115	གཉིད་ལྗི་པོ	གཉིད་ལྕི་པོ	false	alternatives.sqlite	
+VAR-0116	གཉིད་ལྗིད་པོ	གཉིད་ལྕི་པོ	false	alternatives.sqlite	
+VAR-0117	གཉེན་ཀ	གཉེན་ཁ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0118	གཉེལ	མཉེལ	false	monlam_alt_spellings.csv	
+VAR-0119	གཏན་ཚིག	གཏན་ཚིགས	false	monlam_alt_spellings.csv	
+VAR-0120	གཏར་ཀ	གཏར་ཁ	false	monlam_alt_spellings.csv	
+VAR-0121	གཏར་ཀའ	གཏར་ཁ	false	alternatives.sqlite	via གཏར་ཀ
+VAR-0122	གཏར་ག	གཏར་ཁ	false	alternatives.sqlite	
+VAR-0123	གཏི་གེ	གཏི་ཁེ	false	monlam_alt_spellings.csv	
+VAR-0124	གཏིང་དཔོག	གཏིང་དཔག	false	monlam_alt_spellings.csv	
+VAR-0125	གཏུགས་བཤེར	གཏུག་བཤེར	false	monlam_alt_spellings.csv	
+VAR-0126	གད་ཀ	གད་ཁ	false	monlam_alt_spellings.csv	
+VAR-0127	གད་བརྒྱངས	གད་རྒྱངས	false	monlam_alt_spellings.csv	
+VAR-0128	གདང་ཕུར	རྡང་ཕུར	false	alternatives.sqlite	
+VAR-0129	གདན་ལྕོག	གདན་ཅོག	false	monlam_alt_spellings.csv	
+VAR-0130	གདན་ས་ཐེལ	གདན་ས་མཐིལ	false	alternatives.sqlite	
+VAR-0131	གདམ་ཀ	འདམ་ག	false	alternatives.sqlite	
+VAR-0132	གདམ་ང	འདམ་ང	false	alternatives.sqlite	
+VAR-0133	གདམ་བྱའི་དབང་ཆ	བདམ་བྱའི་དབང་ཆ	false	alternatives.sqlite	
+VAR-0134	གདུ་གུ	གདུ་བུ	false	alternatives.sqlite	
+VAR-0135	གདུབ་སྐོར	གདུབ་ཀོར	false	monlam_alt_spellings.csv	
+VAR-0136	གདོང་གྲོགས	སྡོངས་གྲོགས	true	monlam_alt_spellings.csv	also read as སྡོང་གྲོགས (alternatives.sqlite)
+VAR-0137	གན་ཀྱལ	གན་རྐྱལ	false	monlam_alt_spellings.csv	
+VAR-0138	གནན	མནན	false	monlam_alt_spellings.csv	
+VAR-0139	གནོད་སྦྱིན་སྡེ་ཚན་སྒྲུབ་པའི་ལེའུ	གནོད་སྦྱིན་སྡེ་ཚན་བསྒྲུབ་པའི་ལེའུ	false	monlam_alt_spellings.csv	
+VAR-0140	གབ་ཚེ	གབ་ཙེ	false	monlam_alt_spellings.csv	
+VAR-0141	གཙགས་བུ	གཙག་བུ	false	monlam_alt_spellings.csv	
+VAR-0142	གཙུབ་གཏན	གཙུབ་སྟན	false	monlam_alt_spellings.csv	
+VAR-0143	གཙུབ་གདན	གཙུབ་སྟན	true	monlam_alt_spellings.csv	also read as གཙུབ་གཏན (alternatives.sqlite)
+VAR-0144	གཙུབས་ཤིང	གཙུབ་ཤིང	false	monlam_alt_spellings.csv	
+VAR-0145	གཙོག	བཙོག	false	monlam_alt_spellings.csv	
+VAR-0146	གཞི་དགོན	གཞིས་དགོན	false	alternatives.sqlite	
+VAR-0147	གཞི་བྱེས	གཞིས་བྱེས	false	alternatives.sqlite	
+VAR-0148	གཞེས་ནིང	གཞེ་ནིང	false	monlam_alt_spellings.csv	
+VAR-0149	གཞོམས	གཞོམ	false	monlam_alt_spellings.csv	
+VAR-0150	གཟན་དྲོན	ཟན་དྲོན	false	alternatives.sqlite	
+VAR-0151	གཟབ་བཤར	གཟབ་གཤར	false	alternatives.sqlite	
+VAR-0152	གཟབ་སྤྲོས	གཟབ་སྤྲས	false	monlam_alt_spellings.csv	
+VAR-0153	གཟབས	བཟབས	false	monlam_alt_spellings.csv	
+VAR-0154	གཟའ་དུག་སེར་པོ	གཟའ་དུག་སེར་བོ	false	monlam_alt_spellings.csv	
+VAR-0155	གཟུ་པ	གཟུ་བ	false	monlam_alt_spellings.csv	
+VAR-0156	གཟུ་ལུམས་ཅན	གཟུ་ལུམ་ཅན	false	monlam_alt_spellings.csv	
+VAR-0157	གཟེགས་མ	ཟེགས་མ	false	alternatives.sqlite	
+VAR-0158	གཟེབ་མ	གཟེབ་སྣོད	false	alternatives.sqlite	
+VAR-0159	གཟོབ	གཟབ	false	monlam_alt_spellings.csv	
+VAR-0160	གཡམ་བཟང་བཀའ་བརྒྱུད	གཡའ་བཟང་བཀའ་བརྒྱུད	false	monlam_alt_spellings.csv	
+VAR-0161	གཡའ་ཀྱི་མོ	གཡའ་ཀྱི་མ	false	monlam_alt_spellings.csv	
+VAR-0162	གཡེར་མོ་ཐང	གཡར་མོ་ཐང	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0163	གར་བོ	གར་པོ	false	monlam_alt_spellings.csv	
+VAR-0164	གར་མོ	གར་པོ	false	alternatives.sqlite	
+VAR-0165	གཤན་པ	ཤན་པ	false	monlam_alt_spellings.csv	
+VAR-0166	གཤམ་ཐབས	ཤམ་ཐབས	false	monlam_alt_spellings.csv	
+VAR-0167	གཤལ	བཤལ	false	monlam_alt_spellings.csv	
+VAR-0168	གཤིན་ཟན	གཤིན་ཟས	false	alternatives.sqlite	
+VAR-0169	གཤུམ	བཤུམ	false	monlam_alt_spellings.csv	
+VAR-0170	གཤེན་རབས	གཤེན་རབ	false	monlam_alt_spellings.csv	
+VAR-0171	གསགས་ཀ	གསེག་ཀ	false	monlam_alt_spellings.csv	
+VAR-0172	གསབ	གསོབ	false	monlam_alt_spellings.csv	
+VAR-0173	གསུམ་རྩེན	སུམ་རྩེན	false	monlam_alt_spellings.csv	
+VAR-0174	གསེ་བ	སེ་བ	false	alternatives.sqlite	
+VAR-0175	གསེག་ཁ	གསེག་ཀ	false	monlam_alt_spellings.csv	
+VAR-0176	གསེང་བར	གསེང་དབར	false	alternatives.sqlite	
+VAR-0177	གསེང་ཡབ	གསེང་གཡབ	false	alternatives.sqlite	
+VAR-0178	གསོང་བོ	སྲོང་བོ	false	alternatives.sqlite	
+VAR-0179	གི་ཝང	གི་ཝཾ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0180	གི་ལིང	གྱི་ལིང	false	alternatives.sqlite	
+VAR-0181	གི་ཧང	གི་ཝཾ	false	alternatives.sqlite	via གི་ཝང
+VAR-0182	གུ་གུ	གི་གུ	false	alternatives.sqlite	
+VAR-0183	གུ་ཤྲི་ཧན	གུ་ཤྲཱི་ཧན	false	monlam_alt_spellings.csv	
+VAR-0184	གུང་སང	གུང་སེང	false	alternatives.sqlite	
+VAR-0185	གུར་ཀུམ	གུར་གུམ	false	alternatives.sqlite	
+VAR-0186	གོ་ཡོག	གོ་གཡོག	false	alternatives.sqlite	
+VAR-0187	གོད་ཀ	གོད་ཁ	false	monlam_alt_spellings.csv	
+VAR-0188	གོན་པ	གྱོན་པ	false	alternatives.sqlite	
+VAR-0189	གྱ་ཙོམ	གྱ་ཚོམ	false	monlam_alt_spellings.csv	
+VAR-0190	གྱིང་ཤང་ཀོང་ཇོ	གྱིམ་ཤིང་ཀོང་ཇོ	false	alternatives.sqlite	
+VAR-0191	གྲུ་བུ	གྲུ་གུ	false	alternatives.sqlite	
+VAR-0192	གྲུས་མ	དྲུས་མ	false	monlam_alt_spellings.csv	
+VAR-0193	གྲོ་ཞིན	གྲོ་བཞིན	false	alternatives.sqlite	
+VAR-0194	གྲོ་ཞུན	གྲོ་བཞིན	false	monlam_alt_spellings.csv	
+VAR-0195	གྲོང་བའི་ཆོས	གྲོང་པའི་ཆོས	false	monlam_alt_spellings.csv	
+VAR-0196	གྲྭ་བ	གྲྭ་པ	false	monlam_alt_spellings.csv	
+VAR-0197	གླང་ཆེན་ཐལ་ཀར	གླང་ཆེན་ཐལ་དཀར	false	monlam_alt_spellings.csv	
+VAR-0198	གླང་བོ་ཆེ	གླང་པོ་ཆེ	false	monlam_alt_spellings.csv	
+VAR-0199	གླིང་ཁ	གླིང་ག	false	alternatives.sqlite	
+VAR-0200	གླིང་གཞིའི་སྡེ	གླེང་གཞིའི་སྡེ	false	monlam_alt_spellings.csv	
+VAR-0201	གླེ་གདམས་པ	སླེ་འདམས་པ	false	alternatives.sqlite	
+VAR-0202	གླེ་འདམ་ཅན	སླེ་འདམ་ཅན	false	alternatives.sqlite	
+VAR-0203	གླེང་མོ	གླེང་མོལ	false	monlam_alt_spellings.csv	
+VAR-0204	གྷི་ཝམ	གི་ཝམ	false	alternatives.sqlite	
+VAR-0205	གྷི་ཝཾ	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝཾ (alternatives.sqlite); via གི་ཝང
+VAR-0206	ངག་བཀྱལ	ངག་ཀྱལ	false	alternatives.sqlite	
+VAR-0207	ངན་དགུ	ངན་རྒུ	false	monlam_alt_spellings.csv	
+VAR-0208	ངམ་ནག་པ	ངམ་གནག་པ	false	alternatives.sqlite	
+VAR-0209	ངུ་དངགས	ངུ་ངག	false	monlam_alt_spellings.csv	
+VAR-0210	ངེས་བཟུང	ངེས་གཟུང	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0211	ངོ་བོ་ལ་ཀུན་བརྟགས་པའི་ཀུན་བརྟགས	ངོ་བོ་ལ་ཀུན་བཏགས་པའི་ཀུན་བཏགས	false	monlam_alt_spellings.csv	
+VAR-0212	ཅ་གེ	ཅག་གེ	false	alternatives.sqlite	
+VAR-0213	ཅག་ཀྲུམ	ཆག་ཀྲུམ	true	monlam_alt_spellings.csv	also read as ཆག་གྲུམ (alternatives.sqlite)
+VAR-0214	ཅན་ནེ	ཅ་ནེ	false	monlam_alt_spellings.csv	
+VAR-0215	ཅི་ཚུག	ཅི་ཙུག	false	alternatives.sqlite	
+VAR-0216	ཅེར་རེ	ཅེ་རེ	false	alternatives.sqlite	
+VAR-0217	ཅོ་ག	ཅོ་ཀ	false	monlam_alt_spellings.csv	
+VAR-0218	ཅོ་ཐོ	ཅོ་ཏོ	false	monlam_alt_spellings.csv	
+VAR-0219	ཅོག་ཅོག	ཙོག་ཙོག	false	alternatives.sqlite	
+VAR-0220	ཅོང་རོང	གཅོང་རོང	false	monlam_alt_spellings.csv	
+VAR-0221	ཅོལ་ལེ་བ	ཅོ་ལེ་བ	false	monlam_alt_spellings.csv	
+VAR-0222	ཆ་ག་བ	ཆ་ག་པ	false	monlam_alt_spellings.csv	
+VAR-0223	ཆ་བེ་ཆོ་བེ	ཆབ་བེ་ཆོབ་བེ	false	alternatives.sqlite	
+VAR-0224	ཆ་སྤྱད	ཆ་དཔྱད	false	alternatives.sqlite	
+VAR-0225	ཆག་ཅེ	ཆག་ཚེ	false	alternatives.sqlite	
+VAR-0226	ཆང་ཟུང	འཆང་བཟུང	false	alternatives.sqlite	
+VAR-0227	ཆང་སིངས	ཆང་སིང	false	alternatives.sqlite	
+VAR-0228	ཆན་ལུང	ཆཱན་ལུང	false	monlam_alt_spellings.csv	
+VAR-0229	ཆར་ཟིམ་པོ	ཆར་ཟིམ་བུ	false	alternatives.sqlite	
+VAR-0230	ཆར་སིམ་བུ	ཆར་ཟིམ་བུ	false	alternatives.sqlite	
+VAR-0231	ཆིག་སྐྱ་བ	ཆིག་རྐྱ་བ	false	alternatives.sqlite	
+VAR-0232	ཆུ་གསུམ་བོ	ཆུ་གསུམ་པོ	false	monlam_alt_spellings.csv	
+VAR-0233	ཆུ་བསིང	ཆུ་སིང	false	alternatives.sqlite	
+VAR-0234	ཆུ་བེན	ཆུ་བན	false	alternatives.sqlite	
+VAR-0235	ཆུ་འགོ	ཆུ་མགོ	false	monlam_alt_spellings.csv	
+VAR-0236	ཆུ་ལྡུར	ཆུ་འདུར	false	alternatives.sqlite	
+VAR-0237	ཆེ་གེ་བ	ཆེ་གེ་མོ	false	alternatives.sqlite	
+VAR-0238	ཆེམས་ཆེམས	ཆེམ་ཆེམ	false	monlam_alt_spellings.csv	
+VAR-0239	ཆོས་དཀོན་ཅོག	ཆོས་དཀོན་མཆོག	false	alternatives.sqlite	
+VAR-0240	ཆོས་བཟང་ལྷའི་འདུན་ས	ཆོས་བཟང་ལྷའི་མདུན་ས	false	alternatives.sqlite	
+VAR-0241	ཇི་རིགས་པ	ཅི་རིགས་པ	false	alternatives.sqlite	
+VAR-0242	ཇུ་ཏིག	ཇུ་ཐིག	false	alternatives.sqlite	
+VAR-0243	ཇོ་ཤག་རྣམ་གསུམ	ཇོ་ཤཱཀ་རྣམ་གསུམ	false	monlam_alt_spellings.csv	
+VAR-0244	ཉགས་ཁྲི་བཟང་ཡང་སྟོན	སྙགས་ཁྲི་བཟང་ཡང་སྟོན	false	monlam_alt_spellings.csv	
+VAR-0245	ཉང་ཁྲི་བཟང་ཡང་སྟོན	སྙགས་ཁྲི་བཟང་ཡང་སྟོན	false	monlam_alt_spellings.csv	
+VAR-0246	ཉན་ཐོས་སྡེ་བ་བཅོ་བརྒྱད	ཉན་ཐོས་སྡེ་པ་བཅོ་བརྒྱད	false	monlam_alt_spellings.csv	
+VAR-0247	ཉམས་གུད	ཉམས་རྒུད	false	alternatives.sqlite	
+VAR-0248	ཉམས་ཉེས	ཉམ་ཉེས	false	monlam_alt_spellings.csv	
+VAR-0249	ཉི་མ་ཧྲིལ་འཛིན	ཉི་མ་རིལ་འཛིན	false	alternatives.sqlite	
+VAR-0250	ཉུག་ཉུག	མྱུག་མྱུག	false	alternatives.sqlite	
+VAR-0251	ཉུངས་མ	ཉུང་མ	false	monlam_alt_spellings.csv	
+VAR-0252	ཉེ་བ་འཁོར	ཉེ་བར་འཁོར	false	monlam_alt_spellings.csv	
+VAR-0253	ཉེ་སྦས	ཉེར་སྦས	false	monlam_alt_spellings.csv	
+VAR-0254	ཉེན་ཀ	ཉེན་ཁ	false	monlam_alt_spellings.csv	
+VAR-0255	ཉེའུ་ཤིང	ཉེ་ཤིང	false	monlam_alt_spellings.csv	
+VAR-0256	ཌི་ལི	ཊི་ལི	false	monlam_alt_spellings.csv	
+VAR-0257	ཏ་དབེན	ཏཱ་དབེན	false	alternatives.sqlite	
+VAR-0258	ཏ་མིང	ཏཱ་མིང	false	alternatives.sqlite	
+VAR-0259	ཏན་ཏན་ཏིག་ཏིག	བརྟན་བརྟན་ཏིག་ཏིག	false	alternatives.sqlite	
+VAR-0260	ཏཱ་ཡི	ཏཱ་ཡེ	false	monlam_alt_spellings.csv	
+VAR-0261	ཏཱ་སིག	ཏ་ཟིག	false	monlam_alt_spellings.csv	
+VAR-0262	ཏིག་ཚ	ཏི་ཚ	false	monlam_alt_spellings.csv	
+VAR-0263	ཏེ་བོར	ཏེ་པོར	false	monlam_alt_spellings.csv	
+VAR-0264	ཏེལ་བ	ཏེལ་པ	false	alternatives.sqlite	via ཏལ་བ
+VAR-0265	ཐ་ཐོར	ཐར་ཐོར	false	monlam_alt_spellings.csv	
+VAR-0266	ཐ་མལ་བ	ཐ་མལ་པ	false	monlam_alt_spellings.csv	
+VAR-0267	ཐག་གུ	ཐ་གུ	false	monlam_alt_spellings.csv	
+VAR-0268	ཐག་གྲུ	ཐ་གྲུ	false	monlam_alt_spellings.csv	
+VAR-0269	ཐག་བསྲིང་བ་བཞི	ཐག་བསྲིང་པ་བཞི	false	alternatives.sqlite	
+VAR-0270	ཐང་ཀ	ཐང་ག	false	monlam_alt_spellings.csv	
+VAR-0271	ཐང་གཅིག	ཐང་ཅིག	false	monlam_alt_spellings.csv	
+VAR-0272	ཐན་སྐོར	ཐན་ཀོར	false	monlam_alt_spellings.csv	
+VAR-0273	ཐབ་ཁ	ཐབ་ཀ	false	monlam_alt_spellings.csv	
+VAR-0274	ཐབ་ཅས	ཐབ་ཆས	false	monlam_alt_spellings.csv	
+VAR-0275	ཐབས་བྱུས	ཐབས་ཇུས	false	alternatives.sqlite	
+VAR-0276	ཐམ་ག	ཐམ་ཀ	false	monlam_alt_spellings.csv	
+VAR-0277	ཐི་གུ	ཐ་གུ	false	monlam_alt_spellings.csv	
+VAR-0278	ཐིང་རིལ	མཐིང་རིལ	false	monlam_alt_spellings.csv	
+VAR-0279	ཐུ་མི་སཾ་བྷོ་ཊ	ཐུ་མི་སམ་བྷོ་ཊ	false	monlam_alt_spellings.csv	
+VAR-0280	ཐུ་རུ	ཐོ་རུ	false	monlam_alt_spellings.csv	
+VAR-0281	ཐུན་བྲབ	ཐུན་བྲབས	false	monlam_alt_spellings.csv	
+VAR-0282	ཐུའུ་ཀྭན	ཐུའུ་བཀྭན	false	monlam_alt_spellings.csv	
+VAR-0283	ཐུའུ་བཀཱན	ཐུའུ་ཀཱན	false	alternatives.sqlite	
+VAR-0284	ཐེ་བྱུས	ཐེ་ཇུས	false	alternatives.sqlite	
+VAR-0285	ཐེང་བོ	འཐེང་པོ	true	monlam_alt_spellings.csv	also read as འཐེང་བོ (alternatives.sqlite)
+VAR-0286	ཐེལ་ཚེ	ཐེལ་ཙེ	false	monlam_alt_spellings.csv	
+VAR-0287	ཐེལ་རྩེ	ཐེལ་ཙེ	false	monlam_alt_spellings.csv	
+VAR-0288	ཐེས	ཐེ	false	monlam_alt_spellings.csv	
+VAR-0289	ཐོ་ཆོ	ཐོ་ཅོ	false	alternatives.sqlite	
+VAR-0290	ཐོ་འཚམས་པ	ཐོ་འཚམ་པ	false	monlam_alt_spellings.csv	
+VAR-0291	ཐོ་རེངས	ཐོ་རངས	false	monlam_alt_spellings.csv	
+VAR-0292	ཐོ་ལུམ	ཐུ་ལུམ	false	alternatives.sqlite	
+VAR-0293	ཐོ་སྐོར	ཐོ་ཀོར	false	monlam_alt_spellings.csv	
+VAR-0294	ཐོང་ཀ	ཐོང་ག	false	monlam_alt_spellings.csv	
+VAR-0295	ཐོང་བཤོལ	ཐོང་གཤོལ	false	monlam_alt_spellings.csv	
+VAR-0296	ཐོད་ལེ་ཀོར	ཐོ་ལེ་ཀོར	false	monlam_alt_spellings.csv	
+VAR-0297	ཐོན་ཐི	ཐུན་ཐི	false	monlam_alt_spellings.csv	
+VAR-0298	ཐོབ་ཅི	ཐེབས་ཆི	false	alternatives.sqlite	
+VAR-0299	ཐོབ་ཆི	ཐེབས་ཆི	false	alternatives.sqlite	
+VAR-0300	ཐོབ་ཆུ	ཐེབས་ཆི	false	alternatives.sqlite	
+VAR-0301	ཐོམ་ཡོར	འཐོམ་ཡོར	false	alternatives.sqlite	
+VAR-0302	ཐོའུ་ཀཱན	ཐུའུ་ཀཱན	false	alternatives.sqlite	
+VAR-0303	ཐོའུ་ཀྭན	ཐུའུ་བཀྭན	false	alternatives.sqlite	via ཐུའུ་ཀྭན
+VAR-0304	ཐོར་ཙུགས	ཐོར་ཚུགས	false	alternatives.sqlite	
+VAR-0305	ད་ཕྲུག	དྭ་ཕྲུག	false	alternatives.sqlite	
+VAR-0306	དཀུ་འཕེལ	དཀུ་འབེལ	false	alternatives.sqlite	
+VAR-0307	དཀོན་མོ	དཀོན་པོ	false	alternatives.sqlite	
+VAR-0308	དཀྱིག	བཀྱིག	false	monlam_alt_spellings.csv	
+VAR-0309	དཀྱིལ་དཀྲུང	སྐྱིལ་ཀྲུང	false	monlam_alt_spellings.csv	
+VAR-0310	དགུར་བ	སྒུར་བ	false	alternatives.sqlite	
+VAR-0311	དགུར་མོ	སྒུར་མོ	true	monlam_alt_spellings.csv	also read as དགུར་བ (alternatives.sqlite)
+VAR-0312	དགོང་ག	དགོང་ཀ	false	monlam_alt_spellings.csv	
+VAR-0313	དགྱེ་བོ	དགྱེ་པོ	false	monlam_alt_spellings.csv	
+VAR-0314	དགྲད	བགྲད	false	alternatives.sqlite	
+VAR-0315	དངུད་མོ	ངུད་མོ	false	monlam_alt_spellings.csv	
+VAR-0316	དཔའ་ཀློང	དབའ་ཀློང	false	monlam_alt_spellings.csv	
+VAR-0317	དཔའ་བཀོང	སྤ་བཀོང	false	alternatives.sqlite	
+VAR-0318	དཔའ་བརྟུལ	དཔའ་རྟུལ	false	monlam_alt_spellings.csv	
+VAR-0319	དཔལ་སྡིངས་དགོན	དཔལ་ལྡིང་དགོན	false	monlam_alt_spellings.csv	
+VAR-0320	དཔུང་བ	དཔུང་པ	false	monlam_alt_spellings.csv	
+VAR-0321	དབུ་དཔངས	དབུ་འཕང	false	alternatives.sqlite	
+VAR-0322	དབུ་མ་ཐལ་འགྱུར་པ	དབུ་མ་ཐལ་འགྱུར་བ	false	monlam_alt_spellings.csv	
+VAR-0323	དབུར་སྟོད	དབུ་རུ་སྟོད	false	alternatives.sqlite	
+VAR-0324	དབུས་རུ	དབུ་རུ	false	alternatives.sqlite	
+VAR-0325	དབྱངས་ཀྱིས་སྙད་པའི་སྡེ	དབྱངས་ཀྱིས་བསྙད་པའི་སྡེ	false	monlam_alt_spellings.csv	
+VAR-0326	དབྱར་ཀ	དབྱར་ཁ	false	alternatives.sqlite	
+VAR-0327	དམ་ག	དམ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0328	དམ་མོ	དམ་པོ	false	alternatives.sqlite	
+VAR-0329	དམ་འབི	དམ་བེ	false	alternatives.sqlite	
+VAR-0330	དམར་བོ་དར་ཡ་ཀན	དམར་པོ་དར་ཡ་ཀན	false	monlam_alt_spellings.csv	
+VAR-0331	དར་གུད	དར་རྒུད	false	monlam_alt_spellings.csv	
+VAR-0332	དར་ཅོག	དར་ལྕོག	false	alternatives.sqlite	
+VAR-0333	དར་བབས	དར་བབ	false	monlam_alt_spellings.csv	
+VAR-0334	དུ་ཁུང	དུད་ཁུང	false	alternatives.sqlite	
+VAR-0335	དུང་འཕྱུར	དུང་ཕྱུར	false	monlam_alt_spellings.csv	
+VAR-0336	དེབ་གཏེར	དེབ་ཐེར	false	alternatives.sqlite	
+VAR-0337	དེམ་ཙི	དེམ་ཙེ	false	alternatives.sqlite	
+VAR-0338	དོ་པོ	དོ་བོ	false	monlam_alt_spellings.csv	
+VAR-0339	དོང་ཀ	དོང་ག	false	monlam_alt_spellings.csv	
+VAR-0340	དྲ་ཕྱེད	དྲྭ་ཕྱེད	false	alternatives.sqlite	
+VAR-0341	དྲན་པ་ཉེར་བཞག་བཞི	དྲན་པ་ཉེར་གཞག་བཞི	false	monlam_alt_spellings.csv	
+VAR-0342	དྲན་སྐྱེན་པ	དྲན་སྐྱེན་པོ	false	alternatives.sqlite	
+VAR-0343	དྲལ་ཕྱམ	དྲལ་ལྕམ	false	alternatives.sqlite	
+VAR-0344	དྲལ་མ	གྲལ་མ	false	monlam_alt_spellings.csv	
+VAR-0345	དྲོག་ཕྱཱ	གྲོག་ཕྱཱ	false	alternatives.sqlite	
+VAR-0346	དྲོག་ཕྱྭ	གྲོག་ཕྱྭ	false	alternatives.sqlite	
+VAR-0347	དྲོག་སྐད	གྲོག་སྐད	false	alternatives.sqlite	
+VAR-0348	ནག་ཐིང་ངེ	ནག་ཏིང་ངེ	false	alternatives.sqlite	
+VAR-0349	ནང་གི་གཟུགས་ཅན་དང་བ	ནང་གི་གཟུགས་ཅན་དྭངས་པ	true	monlam_alt_spellings.csv	also read as ནང་གི་གཟུགས་ཅན་དཱངས་པ (alternatives.sqlite)
+VAR-0350	ནང་བཟན	ནང་ཟན	false	alternatives.sqlite	
+VAR-0351	ནང་བྱན་ཚུད་པ	ནང་བྱན་ཆུད་པ	false	alternatives.sqlite	
+VAR-0352	ནམ་དམུས་པ	ནམ་རྨུས་པ	false	alternatives.sqlite	
+VAR-0353	ནམ་མཁའ་མཐའ་ཡས་སྐྱེད་མཆེད	ནམ་མཁའ་མཐའ་ཡས་སྐྱེ་མཆེད	false	monlam_alt_spellings.csv	
+VAR-0354	ནར་ནར་མོ	ནར་ནར་པོ	false	alternatives.sqlite	
+VAR-0355	ནེ་གསིང	ནེའུ་གསིང	false	alternatives.sqlite	
+VAR-0356	ནེ་ལེ	ནེའུ་ལེ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0357	ནེའུ་སིང	ནེའུ་གསིང	false	monlam_alt_spellings.csv	
+VAR-0358	ནོས	མནོས	true	monlam_alt_spellings.csv	also read as གནོས (monlam_alt_spellings.csv)
+VAR-0359	པ་ཝ་སངས	པ་སངས	false	monlam_alt_spellings.csv	
+VAR-0360	པག་པོར	པག་ཕོར	false	monlam_alt_spellings.csv	
+VAR-0361	པགས་ཚག	པགས་རྩག	false	alternatives.sqlite	
+VAR-0362	པད་མ་ཅན	པདྨ་ཅན	false	monlam_alt_spellings.csv	
+VAR-0363	པདམ	པད་མ	false	alternatives.sqlite	
+VAR-0364	པར་ཐང	པར་ཏང	false	alternatives.sqlite	
+VAR-0365	པུ་ཏི	པོ་ཏི	false	monlam_alt_spellings.csv	
+VAR-0366	པུས་པ་ལ	པུ་ས་ལ	false	alternatives.sqlite	
+VAR-0367	པེ་ཅིན	པེ་ཅིང	false	monlam_alt_spellings.csv	
+VAR-0368	པོག་པོར	པོག་ཕོར	false	monlam_alt_spellings.csv	
+VAR-0369	པྲོག་མ	སྤྲོག་མ	false	alternatives.sqlite	
+VAR-0370	ཕ་བ་ལྒོ་ལྒོ	ཕ་བ་དགོ་དགོ	false	monlam_alt_spellings.csv	
+VAR-0371	ཕ་ཝོང	ཕ་བོང	false	monlam_alt_spellings.csv	
+VAR-0372	ཕ་ཝཾ་རྡོ་རྗེ་རྒྱ་གྲམ་ཅན	ཕ་བོང་རྡོ་རྗེ་རྒྱ་གྲམ་ཅན	false	monlam_alt_spellings.csv	
+VAR-0373	ཕན་ཆོད	ཕན་ཆད	false	monlam_alt_spellings.csv	
+VAR-0374	ཕན་ཐོགས་པོ	ཕན་ཐོགས་པ	false	alternatives.sqlite	
+VAR-0375	ཕལ་ཅེར	ཕལ་ཆེར	false	alternatives.sqlite	
+VAR-0376	ཕུང་བོ	ཕུང་པོ	false	monlam_alt_spellings.csv	
+VAR-0377	ཕུང་སུམ་པ	ཕུང་གསུམ་པ	false	monlam_alt_spellings.csv	
+VAR-0378	ཕུབ་མ	ཕུག་མ	false	monlam_alt_spellings.csv	
+VAR-0379	ཕུར་གདང	ཕུར་རྡང	false	alternatives.sqlite	
+VAR-0380	ཕེར་པོ	འཕེར་པོ	false	alternatives.sqlite	
+VAR-0381	ཕེར་བ	འཕེར་བ	false	alternatives.sqlite	
+VAR-0382	ཕོག་གུ	ཕོ་གུ	false	monlam_alt_spellings.csv	
+VAR-0383	ཕོག་དུག	ཕོག་ཐུག	false	monlam_alt_spellings.csv	
+VAR-0384	ཕྱགས་དར	ཕྱག་དར	false	monlam_alt_spellings.csv	
+VAR-0385	ཕྱང་འཕྲུལ	ཕྱང་ཕྲུལ	false	monlam_alt_spellings.csv	
+VAR-0386	ཕྱཱ་པ་ཆོས་ཀྱི་སེང་གེ	ཆ་པ་ཆོས་ཀྱི་སེང་གེ	false	monlam_alt_spellings.csv	
+VAR-0387	ཕྱི་ནུར	ཕྱི་ནུད	false	monlam_alt_spellings.csv	
+VAR-0388	ཕྱིན་ག་ལོག	ཕྱིན་ཀ་ལོག	false	monlam_alt_spellings.csv	
+VAR-0389	ཕྱུར་ཁུ	ཆུར་ཁུ	false	alternatives.sqlite	
+VAR-0390	ཕྱུར་ཕྱུར	འཕྱུར་འཕྱུར	false	alternatives.sqlite	
+VAR-0391	ཕྱུར་བུ	བྱུར་བུ	false	alternatives.sqlite	
+VAR-0392	ཕྱེ་མྱེས	ཕ་མེས	false	monlam_alt_spellings.csv	
+VAR-0393	ཕྲག་རྡང	ཕྲག་གདང	false	alternatives.sqlite	
+VAR-0394	ཕྲེད	འཕྲེད	false	monlam_alt_spellings.csv	
+VAR-0395	བ་གླང	བ་ལང	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0396	བ་ལང་སྤྱོད	བ་གླང་སྤྱོད	false	alternatives.sqlite	
+VAR-0397	བཀའ་ཚིགས	བཀའ་གཙིགས	false	alternatives.sqlite	
+VAR-0398	བཀོད་ཇུས	བཀོད་བྱུས	false	monlam_alt_spellings.csv	
+VAR-0399	བཀྲེན་པོ	བཀྲེན་པ	false	alternatives.sqlite	
+VAR-0400	བག་གྲོ་བ	བག་དྲོ་བ	false	alternatives.sqlite	
+VAR-0401	བག་གྲོ་བྱིན་ཆེ་བ	བག་དྲོ་བྱིན་ཆེ་བ	false	alternatives.sqlite	
+VAR-0402	བཅིབ་རེས	ཆིབས་རེས	false	alternatives.sqlite	
+VAR-0403	བབ་ཆོལ	བབ་ཅོལ	false	monlam_alt_spellings.csv	
+VAR-0404	བཞིན་གནག་པ	བཞིན་ནག་པ	false	alternatives.sqlite	
+VAR-0405	བཞུན་པོ	གཞུན་པོ	false	alternatives.sqlite	
+VAR-0406	བཞོགས	བཞོག	false	monlam_alt_spellings.csv	
+VAR-0407	བཟོ་ཏ	བཟོ་ལྟ	false	monlam_alt_spellings.csv	
+VAR-0408	བཟོད་བསྲན	བཟོད་སྲན	false	monlam_alt_spellings.csv	
+VAR-0409	བརྒད	བགད	false	monlam_alt_spellings.csv	
+VAR-0410	བརྒྱགས་བརྔན	རྒྱགས་རྔན	false	alternatives.sqlite	
+VAR-0411	བརྙས་ཆོས	བརྙས་བཅོས	false	monlam_alt_spellings.csv	
+VAR-0412	བརྟུལ་ཕོད	རྟུལ་ཕོད	false	monlam_alt_spellings.csv	
+VAR-0413	བརྡལ་གླ	རྡལ་གླ	false	alternatives.sqlite	
+VAR-0414	བརྡལ་བ་དབྱིངས་ཀྱི་སྐུ	གདལ་བ་དབྱིངས་ཀྱི་སྐུ	false	monlam_alt_spellings.csv	
+VAR-0415	བརྫུས་སྐྱེས	རྫུས་སྐྱེས	false	alternatives.sqlite	
+VAR-0416	བརླིང་བ	བརླིང་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0417	བལ་པ་ཛ	བལ་བ་ཛ	false	monlam_alt_spellings.csv	
+VAR-0418	བཤན་པ	ཤན་པ	false	monlam_alt_spellings.csv	
+VAR-0419	བཤའ་མ	གཤའ་མ	false	monlam_alt_spellings.csv	
+VAR-0420	བཤའ་ཚེ	གཤའ་ཚེ	false	monlam_alt_spellings.csv	
+VAR-0421	བཤེད་མ	གཤེད་མ	false	monlam_alt_spellings.csv	
+VAR-0422	བསིངས་བུ	བསིངས་པོ	false	alternatives.sqlite	
+VAR-0423	བསིལ་འགུགས	བསིལ་འགུག	false	monlam_alt_spellings.csv	
+VAR-0424	བསུ་བེལ	གསུ་བེལ	false	alternatives.sqlite	
+VAR-0425	བསུན	སུན	false	alternatives.sqlite	
+VAR-0426	བསྐོ་གཞག	བསྐོ་བཞག	false	monlam_alt_spellings.csv	
+VAR-0427	བསྐོལ་འདན	བསྐོལ་ལྡན	false	monlam_alt_spellings.csv	
+VAR-0428	བསྟི་སྟངས	བསྟི་སྟང	false	monlam_alt_spellings.csv	
+VAR-0429	བསྲུན་པོ	སྲུན་པོ	false	alternatives.sqlite	
+VAR-0430	བསླེབས	སླེབས	false	alternatives.sqlite	
+VAR-0431	བུངས	བོངས	false	monlam_alt_spellings.csv	
+VAR-0432	བུབ་ཀ	བུབ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0433	བེ་གེ	བེག་གེ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
+VAR-0434	བེ་ཆོན	བེ་ཅོན	false	monlam_alt_spellings.csv	
+VAR-0435	བེ་ཏ	འབེ་ཏ	false	monlam_alt_spellings.csv	
+VAR-0436	བེའུ་གདང	བེའུ་རྡང	false	alternatives.sqlite	
+VAR-0437	བྱ་བོ་ཙི	བྱ་ཕོ་ཙི	false	alternatives.sqlite	
+VAR-0438	བྱད་ཁ	བྱད་ཀ	false	monlam_alt_spellings.csv	
+VAR-0439	བྱི་ཏང་ག	བྱི་ཏང་ཀ	false	monlam_alt_spellings.csv	
+VAR-0440	བྱི་ཕོ	བྱི་པོ	false	monlam_alt_spellings.csv	
+VAR-0441	བྱི་རིལ	བྱེ་རིལ	false	alternatives.sqlite	
+VAR-0442	བྱི་རུ	བྱུ་རུ	false	monlam_alt_spellings.csv	
+VAR-0443	བྱིའུ་འུར་བ	བྱིའུ་འུར་པ	false	monlam_alt_spellings.csv	
+VAR-0444	བྱུར་པོ	བྱུར་བུ	false	alternatives.sqlite	
+VAR-0445	བྱེ་མ་ཉུ་གུ	བྱེ་མ་མྱུ་གུ	false	monlam_alt_spellings.csv	
+VAR-0446	བྱེའུ	བྱིའུ	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
+VAR-0447	བྲག་ལྷ་ཀླུ་སྒུག	བྲག་ལྷ་ཀླུ་ཕུག	false	alternatives.sqlite	
+VAR-0448	བྲན་པོ	བྲན་ཕོ	false	monlam_alt_spellings.csv	
+VAR-0449	བྲུ་ཞ	བྲུ་ཤ	false	alternatives.sqlite	
+VAR-0450	བྲེལ་ཚུབ	བྲེལ་འཚུབ	false	alternatives.sqlite	
+VAR-0451	བླ་བཅོལ	བླ་ཅོལ	false	alternatives.sqlite	
+VAR-0452	བླ་འཆོལ	བླ་ཅོལ	false	monlam_alt_spellings.csv	
+VAR-0453	བློང་བློང	བློ་བློང	false	monlam_alt_spellings.csv	
+VAR-0454	བྷུ་ལི་སྤྲུལ་སྐུ	བུ་ལི་སྤྲུལ་སྐུ	false	monlam_alt_spellings.csv	
+VAR-0455	མ་གའི་ཡུལ	མ་ཁའི་ཡུལ	false	monlam_alt_spellings.csv	
+VAR-0456	མཁར་སིལ	འཁར་གསིལ	false	monlam_alt_spellings.csv	
+VAR-0457	མཁུ	འཁུ	false	monlam_alt_spellings.csv	
+VAR-0458	མཁུན	འཁུན	false	monlam_alt_spellings.csv	
+VAR-0459	མཁོན	འཁོན	false	monlam_alt_spellings.csv	
+VAR-0460	མཁྲང་ཐེང	མཁྲང་ཐང	false	monlam_alt_spellings.csv	
+VAR-0461	མགལ་པ	མགལ་བ	true	monlam_alt_spellings.csv	also read as མགལ་དུམ (alternatives.sqlite)
+VAR-0462	མང་གཙོ	དམངས་གཙོ	false	monlam_alt_spellings.csv	
+VAR-0463	མངན་པ	དངན་པ	false	alternatives.sqlite	
+VAR-0464	མངས་སྟོན་པ	མང་སྟོན་པ	false	monlam_alt_spellings.csv	
+VAR-0465	མཆད་ཀ	མཆད་པ	false	alternatives.sqlite	
+VAR-0466	མཆིག་གུ	མཆི་གུ	false	monlam_alt_spellings.csv	
+VAR-0467	མཆིན་ཀ	མཆིན་ཁ	false	alternatives.sqlite	
+VAR-0468	མཆིལ་པ	མཆིལ་བ	false	monlam_alt_spellings.csv	
+VAR-0469	མཆིལ་མའ	མཆིལ་མ	false	alternatives.sqlite	
+VAR-0470	མཆིས་འབྲང	མཆིས་བྲང	false	alternatives.sqlite	
+VAR-0471	མཆུ་ཐོ	མཆུ་ཏོ	false	monlam_alt_spellings.csv	
+VAR-0472	མཆུ་ཤཱ	མཆུ་ཤོ	false	alternatives.sqlite	
+VAR-0473	མཆུ་ཤྭ	མཆུ་ཤོ	false	alternatives.sqlite	
+VAR-0474	མཆོགས་མ	མཚོག་མ	false	monlam_alt_spellings.csv	
+VAR-0475	མཆོད་རྐོང	མཆོད་ཀོང	false	monlam_alt_spellings.csv	
+VAR-0476	མཇོར	འཇོར	false	monlam_alt_spellings.csv	
+VAR-0477	མཉེ་ཤིང	ཉེ་ཤིང	false	monlam_alt_spellings.csv	
+VAR-0478	མཉེན་པོ	མཉེན་པ	false	alternatives.sqlite	
+VAR-0479	མཉེལ་པ	མཉེལ་བ	false	monlam_alt_spellings.csv	
+VAR-0480	མཐའ་གྲུ	ཐ་གྲུ	false	alternatives.sqlite	
+VAR-0481	མཐུག་པ	མཐུག་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0482	མཐོ་པོ	མཐོ་བ	false	alternatives.sqlite	
+VAR-0483	མཐོ་ཡོར	ཐོ་ཡོར	false	alternatives.sqlite	
+VAR-0484	མཐོང་ཀ	ཐོང་ག	false	alternatives.sqlite	via མཐོང་ག
+VAR-0485	མཐོང་ཁ	ཐོང་ག	false	monlam_alt_spellings.csv	via མཐོང་ག
+VAR-0486	མཐོང་ག	ཐོང་ག	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0487	མཐོན་ག	མཐོན་ཀ	false	alternatives.sqlite	
+VAR-0488	མདག་པ	མདག་མ	false	alternatives.sqlite	
+VAR-0489	མདའ་གཡབ	མདའ་ཡབ	false	monlam_alt_spellings.csv	
+VAR-0490	མདའ་མོ་ཆེ	མདའ་བོ་ཆེ	false	monlam_alt_spellings.csv	
+VAR-0491	མདོ་སྡེ་བ	མདོ་སྡེ་པ	false	monlam_alt_spellings.csv	
+VAR-0492	མདོང་ངུ	མདོང་མོ	false	alternatives.sqlite	
+VAR-0493	མདོངས་གསོལ	མདོང་གསོལ	false	monlam_alt_spellings.csv	
+VAR-0494	མདོམས	འདོམས	false	monlam_alt_spellings.csv	
+VAR-0495	མནར་སྤྱོད	མནར་གཅོད	false	monlam_alt_spellings.csv	
+VAR-0496	མནོག་ཟན	རྣོག་ཟན	false	alternatives.sqlite	
+VAR-0497	མཚག་པ	འཚག་པ	false	monlam_alt_spellings.csv	
+VAR-0498	མཚགས	མཚག	false	monlam_alt_spellings.csv	
+VAR-0499	མཚལ་ལུ	མཚའ་ལུ	false	monlam_alt_spellings.csv	
+VAR-0500	མཛུ་གུ	མཛུག་གུ	false	alternatives.sqlite	
+VAR-0501	མཛེས་པོ	མཛེས་པ	false	alternatives.sqlite	
+VAR-0502	མཛོ་གདང	མཛོ་རྡང	false	alternatives.sqlite	
+VAR-0503	མི་བྱེད་རྒུ་བྱེད	མི་བྱེད་དགུ་བྱེད	false	alternatives.sqlite	
+VAR-0504	མི་འམ་ཅི	མིའམ་ཅི	false	alternatives.sqlite	
+VAR-0505	མིག་གཡོར	མིག་ཡོར	false	monlam_alt_spellings.csv	
+VAR-0506	མིག་བསླེ་བོ	མིག་སླེ་བོ	false	alternatives.sqlite	
+VAR-0507	མིག་རིག་རིག	མིག་ཧྲིག་ཧྲིག	false	alternatives.sqlite	
+VAR-0508	མིག་རྒྱུ	སྨིག་རྒྱུ	false	monlam_alt_spellings.csv	
+VAR-0509	མུ་ཏོ་བ	མུ་ཏོ་པ	false	alternatives.sqlite	via མུ་ལྟོ་བ
+VAR-0510	མུ་ལྟོ་བ	མུ་ཏོ་པ	false	alternatives.sqlite	
+VAR-0511	མུར་གོང་གཤོང	མུར་གོང་གཤོངས	false	monlam_alt_spellings.csv	
+VAR-0512	མོའུ་དགལ་གྱི་བུ	མོའུ་འགལ་གྱི་བུ	false	monlam_alt_spellings.csv	
+VAR-0513	མོའུ་མགལ་གྱི་བུ	མོའུ་འགལ་གྱི་བུ	false	monlam_alt_spellings.csv	
+VAR-0514	མྱག་ཕྲན	ཉག་ཕྲན	false	monlam_alt_spellings.csv	
+VAR-0515	མྱུར་པོ	མྱུར་བ	false	alternatives.sqlite	
+VAR-0516	ཙ་ར་ཁུང	ཅ་ར་ཁུང	false	monlam_alt_spellings.csv	
+VAR-0517	ཙནྡན་དཀར་པོ	ཙན་དན་དཀར་པོ	false	monlam_alt_spellings.csv	
+VAR-0518	ཙནྡན་དམར་པོ	ཙན་དན་དམར་པོ	false	alternatives.sqlite	
+VAR-0519	ཙབ་ཀྲོལ་ཅན	རྩབ་ཀྲོལ་ཅན	false	monlam_alt_spellings.csv	
+VAR-0520	ཙབ་ཧྲལ	རྩབ་ཧྲལ	false	alternatives.sqlite	
+VAR-0521	ཙབྱཱ	ཙ་བྱཱ	false	monlam_alt_spellings.csv	
+VAR-0522	ཙི་གི	ཙི་གུ	false	monlam_alt_spellings.csv	
+VAR-0523	ཙིག་གུ	ཙི་གུ	false	monlam_alt_spellings.csv	
+VAR-0524	ཚ་ནོན	ཚ་གནོན	false	monlam_alt_spellings.csv	
+VAR-0525	ཚ་ལུམ	ཚ་ལུ་མ	false	monlam_alt_spellings.csv	
+VAR-0526	ཚག་པར	ཚགས་པར	false	alternatives.sqlite	
+VAR-0527	ཚང་ར	མཚང་ར	false	alternatives.sqlite	
+VAR-0528	ཚབ་ཚུབ	འཚབ་འཚུབ	false	alternatives.sqlite	
+VAR-0529	ཚམ་ངམ	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
+VAR-0530	ཚམ་རྔམས	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
+VAR-0531	ཚམས་ངམ	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
+VAR-0532	ཚམས་རྔམས	ཚམ་རྔམ	false	monlam_alt_spellings.csv	
+VAR-0533	ཚིག་གུ	ཚི་གུ	false	alternatives.sqlite	
+VAR-0534	ཚུན་ཆོད	ཚུན་ཆད	false	alternatives.sqlite	
+VAR-0535	ཚུབ་མ	འཚུབ་མ	false	alternatives.sqlite	
+VAR-0536	ཚེམ་སྲུབ	ཚེམ་སྲུབས	false	alternatives.sqlite	
+VAR-0537	ཚེས་མགོ	ཚེས་འགོ	false	alternatives.sqlite	
+VAR-0538	ཚོ་པ	ཚོ་པོ	false	monlam_alt_spellings.csv	via ཚོ་བ
+VAR-0539	ཛར་ཛར	འཛར་འཛར	false	alternatives.sqlite	
+VAR-0540	ཝལ་ལེ	ཝ་ལེ	false	monlam_alt_spellings.csv	
+VAR-0541	ཞག་ཀེག	ཞག་ཀག	false	alternatives.sqlite	
+VAR-0542	ཞག་རྩི	ཞག་ཚི	false	alternatives.sqlite	
+VAR-0543	ཞབས་ཐོག	ཞབས་ཏོག	false	alternatives.sqlite	
+VAR-0544	ཞར	ཞོར	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0545	ཞར་རྒོག	ཞར་གོག	false	alternatives.sqlite	
+VAR-0546	ཞལ་ཏ་བ	ཞལ་ཏ་པ	false	monlam_alt_spellings.csv	
+VAR-0547	ཞལ་སྐྱེམ	ཞལ་སྐྱེམས	false	alternatives.sqlite	
+VAR-0548	ཞིང་ག	ཞིང་ཁ	false	alternatives.sqlite	
+VAR-0549	ཞུ་ངོ	ཞུས་ངོ	false	alternatives.sqlite	
+VAR-0550	ཞེ་ཁམས་ཕའ	ཞེ་ཁམ་པ	false	monlam_alt_spellings.csv	
+VAR-0551	ཞེང་ག	ཞེང་ཁ	false	monlam_alt_spellings.csv	
+VAR-0552	ཞོག་མ	ཞོགས་མ	false	alternatives.sqlite	
+VAR-0553	ཟ་འཕྲུག	ཟ་ཕྲུག	false	alternatives.sqlite	
+VAR-0554	ཟངས་ཐལ	ཟང་ཐལ	false	alternatives.sqlite	
+VAR-0555	ཟབ་པོ	ཟབ་མོ	false	alternatives.sqlite	
+VAR-0556	ཟེ་ཚ	ཟེ་ཚྭ	false	alternatives.sqlite	
+VAR-0557	ཟེ་འབྲུ	ཟེའུ་འབྲུ	false	alternatives.sqlite	
+VAR-0558	ཟོ་ཆུན་རྒྱུད་མོ	ཟོ་ཆུན་འཁྱུད་མོ	false	alternatives.sqlite	
+VAR-0559	ཟོག་རྫུ	ཟོག་རྫུན	false	alternatives.sqlite	
+VAR-0560	འཁན་པ	མཁན་པ	false	alternatives.sqlite	
+VAR-0561	འཁུ་འཁྲིག	འཁུ་འཕྲིག	false	monlam_alt_spellings.csv	
+VAR-0562	འཁེགས	ཁེགས	false	monlam_alt_spellings.csv	
+VAR-0563	འཁེབ	ཁེབས	false	monlam_alt_spellings.csv	via ཁེབ
+VAR-0564	འཁོས་ཁ	འཁོས་ཀ	false	monlam_alt_spellings.csv	
+VAR-0565	འཁྱ་རེ་འཁྱོར་རེ	ཁྱ་རེ་ཁྱོར་རེ	false	alternatives.sqlite	
+VAR-0566	འཁྱམས་པོ་གཟའ་ནད	འཁྱམ་པོ་གཟའ་ནད	false	monlam_alt_spellings.csv	
+VAR-0567	འཁྱུག་ཙམ	ཁྱུག་ཙམ	false	alternatives.sqlite	
+VAR-0568	འཁྲང	མཁྲང	false	monlam_alt_spellings.csv	
+VAR-0569	འཁྲལ་འཁྲུལ	ཁྲལ་ཁྲུལ	false	alternatives.sqlite	
+VAR-0570	འཁྲུན	ཁྲུན	true	monlam_alt_spellings.csv	also read as ཁྲིན (alternatives.sqlite)
+VAR-0571	འཁྲོས	ཁྲོས	false	alternatives.sqlite	
+VAR-0572	འགང	འགངས	true	alternatives.sqlite	direction undecided: conflicts with རྩ་འགངས
+VAR-0573	འགན་ཁུར་པ	འགན་འཁུར་པ	false	monlam_alt_spellings.csv	
+VAR-0574	འགན་རྒྱ	གན་རྒྱ	false	monlam_alt_spellings.csv	
+VAR-0575	འགི་ཝང	གི་ཝཾ	true	alternatives.sqlite	via གི་ཝང; source is also a modern word or Monlam headword
+VAR-0576	འགི་ཧང	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝང (alternatives.sqlite); via འགི་ཝང; via གི་ཝང
+VAR-0577	འགིའུ་ཝང	གི་ཝཾ	true	monlam_alt_spellings.csv	also read as གི་ཝང (alternatives.sqlite); via འགི་ཝང; via གི་ཝང
+VAR-0578	འགུག	འགུགས	true	monlam_alt_spellings.csv	direction undecided: conflicts with བསིལ་འགུགས
+VAR-0579	འགུར་ཞོ	མགུར་ཞོ	false	alternatives.sqlite	
+VAR-0580	འགོ་པ	མགོ་པ	false	monlam_alt_spellings.csv	
+VAR-0581	འགོ་མ	མགོ་མ	false	monlam_alt_spellings.csv	
+VAR-0582	འགོ་མཇུག	མགོ་མཇུག	false	monlam_alt_spellings.csv	
+VAR-0583	འགོ་འདོམས	མགོ་འདོམས	false	monlam_alt_spellings.csv	
+VAR-0584	འགོ་འདྲེན	མགོ་འདྲེན	false	monlam_alt_spellings.csv	
+VAR-0585	འགོ་འཛིན	མགོ་འཛིན	false	monlam_alt_spellings.csv	
+VAR-0586	འགྱེས	གྱེས	false	monlam_alt_spellings.csv	
+VAR-0587	འགྲང་ལྟོགས	འགྲངས་ལྟོགས	false	monlam_alt_spellings.csv	
+VAR-0588	འགྲིགས་པོ	འགྲིག་པོ	false	monlam_alt_spellings.csv	
+VAR-0589	འགྲེད	འདྲེད	false	alternatives.sqlite	
+VAR-0590	འགྲོ་བ་རིས་དྲུག	འགྲོ་བ་རིགས་དྲུག	false	alternatives.sqlite	
+VAR-0591	འགྲོ་བ་རིས་ལྔ	འགྲོ་བ་རིགས་ལྔ	false	alternatives.sqlite	
+VAR-0592	འགྲོན	མགྲོན	false	alternatives.sqlite	
+VAR-0593	འཆང་གཟུང	འཆང་བཟུང	false	monlam_alt_spellings.csv	
+VAR-0594	འཆི་ཀ	འཆི་ཁ	false	alternatives.sqlite	
+VAR-0595	འཆིང་ང་རྩེ་དྲུག	འཕྱིང་བ་རྩེ་དྲུག	false	monlam_alt_spellings.csv	
+VAR-0596	འཆུར་ར	འཆུར་བ	false	monlam_alt_spellings.csv	
+VAR-0597	འཇབ་ཚེ	འཇབ་ཙེ	false	alternatives.sqlite	
+VAR-0598	འཇབ་རྩེ	འཇབ་ཙེ	false	alternatives.sqlite	
+VAR-0599	འཇམ་ཅག་གེ་བ	འཇམ་ཆག་གེ་བ	false	alternatives.sqlite	
+VAR-0600	འཇམ་ཡས	འབྱམས་ཡས	false	monlam_alt_spellings.csv	
+VAR-0601	འཇལ་སྡུམ	འཇལ་དུམ	false	alternatives.sqlite	
+VAR-0602	འཇུངས་པ་ཆན	འཇུངས་པ་ཅན	false	alternatives.sqlite	
+VAR-0603	འཇུར་འགེགས	འཇུར་གེགས	false	alternatives.sqlite	
+VAR-0604	འཇེམ་པོ	འཇེམ་པ	false	monlam_alt_spellings.csv	
+VAR-0605	འཇོང་བོ	འཇོང་མོ	false	monlam_alt_spellings.csv	via འཇོང་པོ
+VAR-0606	འཐང	མཐང	false	monlam_alt_spellings.csv	
+VAR-0607	འཐམ་ལག	ཐམ་ལག	false	alternatives.sqlite	
+VAR-0608	འཐུག་པ	མཐུག་པོ	true	monlam_alt_spellings.csv	also read as མཐུག་པོ (alternatives.sqlite); via མཐུག་པ
+VAR-0609	འཐུར	མཐུར	false	monlam_alt_spellings.csv	
+VAR-0610	འཐོལ	མཐོལ	false	monlam_alt_spellings.csv	
+VAR-0611	འདག་བག	འདམ་བག	false	alternatives.sqlite	
+VAR-0612	འདག་བྱིལ	འདག་བྱེའུ	false	alternatives.sqlite	
+VAR-0613	འདམ་ཀ	འདམ་ག	false	alternatives.sqlite	
+VAR-0614	འདའ་ག	འདའ་ཀ	false	alternatives.sqlite	
+VAR-0615	འདུར་བོན	དུར་བོན	false	alternatives.sqlite	
+VAR-0616	འདེལ་པ	འདེལ་བ	false	monlam_alt_spellings.csv	
+VAR-0617	འདོ་ལི	མདོ་ལི	false	alternatives.sqlite	
+VAR-0618	འདོ་ལེ	མདོ་ལི	false	alternatives.sqlite	
+VAR-0619	འདོད་ཁམས་གནས་རིས་ཉི་ཤུ	འདོད་ཁམས་གནས་ཉི་ཤུ	false	monlam_alt_spellings.csv	
+VAR-0620	འདོད་རྔམས	འདོད་རྔམ	false	monlam_alt_spellings.csv	
+VAR-0621	འདོལ་པོ	འདོལ་བ	false	alternatives.sqlite	
+VAR-0622	འདྲ་ཆགས་པ	འདྲ་ཆགས་པོ	false	alternatives.sqlite	
+VAR-0623	འདྲལ་པ	འདྲལ་བ	false	monlam_alt_spellings.csv	
+VAR-0624	འདྲུ	འབྲུ	true	monlam_alt_spellings.csv	also read as བྲུ (monlam_alt_spellings.csv)
+VAR-0625	འདྲུམ་པ	འདྲུམས་པ	false	alternatives.sqlite	
+VAR-0626	འདྲེ་ལྡོག	འགྲེ་ལྡོག	false	monlam_alt_spellings.csv	
+VAR-0627	འདྲེག	འབྲེག	false	monlam_alt_spellings.csv	
+VAR-0628	འཕག་ཚགས	འཕག་འཚག	false	monlam_alt_spellings.csv	
+VAR-0629	འཕར་འབོབ	འཕར་བོབས	false	alternatives.sqlite	
+VAR-0630	འཕལ་ཀ	འཕལ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0631	འཕལ་ག	འཕལ་ཁ	false	alternatives.sqlite	via འཕལ་ཀ
+VAR-0632	འཕུང་དཀྲུག	ཕུང་དཀྲུག	false	alternatives.sqlite	
+VAR-0633	འཕེལ་ཀ	འཕེལ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0634	འཕེལ་བྲི	འཕེལ་འབྲི	false	monlam_alt_spellings.csv	
+VAR-0635	འཕོང་གི་སྤོང་ས	འཕོང་གི་དཔོང་ས	false	alternatives.sqlite	
+VAR-0636	འཕོད	ཕོད	false	alternatives.sqlite	
+VAR-0637	འཕོན་པོ	ཕོན་པོ	false	alternatives.sqlite	
+VAR-0638	འཕྱང་འཕྲུལ	ཕྱང་ཕྲུལ	false	alternatives.sqlite	
+VAR-0639	འཕྱམ	ཕྱམ	false	alternatives.sqlite	
+VAR-0640	འཕྱར་ཁ	འཕྱར་ཀ	false	monlam_alt_spellings.csv	
+VAR-0641	འཕྱིང་པ	ཕྱིང་བ	false	alternatives.sqlite	
+VAR-0642	འཕྱུར་པོ	འཕྱུར་བུ	false	alternatives.sqlite	
+VAR-0643	འཕྱེན	ཕྱེན	false	monlam_alt_spellings.csv	
+VAR-0644	འཕྲས	ཕྲས	false	alternatives.sqlite	
+VAR-0645	འཕྲེང་ཐག	ཕྲེང་ཐག	false	alternatives.sqlite	
+VAR-0646	འཕྲེང་རྒྱུད	ཕྲེང་རྒྱུད	false	alternatives.sqlite	
+VAR-0647	འཕྲེང་རྡོག	ཕྲེང་རྡོག	false	alternatives.sqlite	
+VAR-0648	འབག་བཙོག	འབགས་བཙོག	false	monlam_alt_spellings.csv	
+VAR-0649	འབའ་ཁུག	སྦ་ཁུག	false	monlam_alt_spellings.csv	
+VAR-0650	འབའ་ཇི	འབའ་ཆི	false	alternatives.sqlite	
+VAR-0651	འབེལ་བ	འབེལ་པོ	false	alternatives.sqlite	
+VAR-0652	འབེལ་བོ	འབེལ་པོ	false	alternatives.sqlite	via འབེལ་བ
+VAR-0653	འབོ་དོ་ཙི	བོ་དེ་ཙི	false	alternatives.sqlite	
+VAR-0654	འབོག་ཏོ	འབོག་ཐོ	false	alternatives.sqlite	
+VAR-0655	འབོལ་བ	འབོལ་པོ	false	alternatives.sqlite	
+VAR-0656	འབྱུང་བོ	འབྱུང་པོ	false	monlam_alt_spellings.csv	
+VAR-0657	འབྲས་མོ་གཞོངས	འབྲས་མོ་གཤོངས	false	alternatives.sqlite	
+VAR-0658	འབྲུ་ཚ	འབྲུ་ཙ	false	alternatives.sqlite	
+VAR-0659	འབྲུལ	བྲུལ	false	alternatives.sqlite	
+VAR-0660	འབྲོས་འབྱོལ	བྲོས་བྱོལ	false	alternatives.sqlite	
+VAR-0661	འཚག	མཚག	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0662	འཚང་ག	འཚང་ཁ	false	monlam_alt_spellings.csv	
+VAR-0663	འཚང་ར	མཚང་ར	false	alternatives.sqlite	
+VAR-0664	འཚམས་པོ	འཚམ་པོ	false	alternatives.sqlite	
+VAR-0665	འཚུལ་བ	མཚུལ་བ	false	alternatives.sqlite	
+VAR-0666	འཚེར་སྣང	མཚེར་སྣང	false	alternatives.sqlite	
+VAR-0667	འཛེར་དུམ	མཛེར་དུམ	false	alternatives.sqlite	
+VAR-0668	འཛོམ་པོ	འཛོམས་པོ	false	alternatives.sqlite	
+VAR-0669	འར་འུར	འ་འུར	false	alternatives.sqlite	
+VAR-0670	འུག་པ་ལག་པ	འུག་པའི་ལག་པ	false	alternatives.sqlite	
+VAR-0671	འུག་སྤུར	འུག་པུར	false	monlam_alt_spellings.csv	
+VAR-0672	འུབས་པ	འུབ་པ	false	alternatives.sqlite	
+VAR-0673	འུར་རུ་རུ	འུ་རུ་རུ	false	alternatives.sqlite	
+VAR-0674	འོག་གཟུར	འོག་གཟུ	false	alternatives.sqlite	
+VAR-0675	འོང་ག	འོང་ཁ	false	alternatives.sqlite	
+VAR-0676	འོན་གསེང	འོན་སེང	false	alternatives.sqlite	
+VAR-0677	འོལ་མདུད	ཨོལ་མདུད	false	alternatives.sqlite	
+VAR-0678	ཡ་དཀན	ཡ་རྐན	false	alternatives.sqlite	
+VAR-0679	ཡ་ཕུབས	ཡ་ཕུབ	false	alternatives.sqlite	
+VAR-0680	ཡ་ཡུས	ཡ་ཡུད	false	alternatives.sqlite	
+VAR-0681	ཡག་མོ	ཡག་པོ	false	alternatives.sqlite	
+VAR-0682	ཡང་ལྗིད	ཡང་ལྕི	false	alternatives.sqlite	
+VAR-0683	ཡས་ཐགས	ཡས་སྟགས	false	alternatives.sqlite	
+VAR-0684	ཡི་འཆུས་པ	ཡི་ག་འཆུ་བ	false	alternatives.sqlite	
+VAR-0685	ཡིད་མུག་པ	ཡིད་རྨུགས་པ	false	alternatives.sqlite	
+VAR-0686	ཡིད་ལ་མནགས་པ	ཡིད་ལ་བརྣགས་པ	false	alternatives.sqlite	
+VAR-0687	ཡུག་ཟ་མོ	ཡུག་ཟ་མ	false	alternatives.sqlite	
+VAR-0688	ཡུགས་ས་མ	ཡུག་ཟ་མ	false	alternatives.sqlite	
+VAR-0689	ཡུང་ང	ཡུང་བ	false	alternatives.sqlite	
+VAR-0690	ཡེ་འབྲོག	ཡེ་འདྲོག	false	monlam_alt_spellings.csv	
+VAR-0691	ཡེལ	གཡེལ	false	monlam_alt_spellings.csv	
+VAR-0692	ཡོ་སྤྱད	ཡོ་བྱད	false	alternatives.sqlite	
+VAR-0693	ཡོས་ཧྲལ	ཡོས་དྲལ	false	monlam_alt_spellings.csv	
+VAR-0694	ར་གདང	ར་རྡང	false	monlam_alt_spellings.csv	
+VAR-0695	རག་ལུས་པ	རག་ལས་པ	false	alternatives.sqlite	
+VAR-0696	རག་ཤ་སེང་གདོང	རཀྵ་སེང་གདོང	false	monlam_alt_spellings.csv	
+VAR-0697	རང་བྱན་ཚུད་པ	རང་བྱན་ཆུད་པ	false	alternatives.sqlite	
+VAR-0698	རད་རུད	རད་རོད	false	alternatives.sqlite	
+VAR-0699	རལ་ལྕོག	རལ་ཅོག	false	alternatives.sqlite	
+VAR-0700	རི་ཡི་རྐང་པ	རི་བོའི་རྐང་པ	false	alternatives.sqlite	
+VAR-0701	རི་ལུ	རིལ་བུ	false	alternatives.sqlite	
+VAR-0702	རི་སྐེགས	རི་སྐྱེགས	false	alternatives.sqlite	
+VAR-0703	རིགས་འཛིན་བཞི	རིག་འཛིན་བཞི	false	monlam_alt_spellings.csv	
+VAR-0704	རིངས་པོ	རིངས་པ	false	alternatives.sqlite	
+VAR-0705	རིས་ཁྲ	རིས་བཀྲ	false	alternatives.sqlite	
+VAR-0706	རུ་མཚན	རུ་མཙན	false	alternatives.sqlite	
+VAR-0707	རེ་སྨ	རེ་རྨ	false	alternatives.sqlite	
+VAR-0708	རེག་ཟིན	རེག་ཟིག	false	alternatives.sqlite	
+VAR-0709	རེས་འགའ	རེ་འགའ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0710	རྐང་འབམ	རྐང་བམ	false	monlam_alt_spellings.csv	
+VAR-0711	རྐང་སྔུན	རྐང་སྔོན	false	alternatives.sqlite	
+VAR-0712	རྐོང་བུ	ཀོང་བུ	false	alternatives.sqlite	
+VAR-0713	རྐོན་བུ	རྐོན་པ	false	alternatives.sqlite	
+VAR-0714	རྐྱ་མ	སྐྱ་མ	false	alternatives.sqlite	
+VAR-0715	རྐྱག་པ	སྐྱག་པ	false	monlam_alt_spellings.csv	
+VAR-0716	རྒས་ཀ	རྒས་ཁ	false	monlam_alt_spellings.csv	
+VAR-0717	རྒུ་ཐུབ	དགུ་ཐུབ	false	monlam_alt_spellings.csv	
+VAR-0718	རྒུད་པོ	གུད་པོ	false	alternatives.sqlite	
+VAR-0719	རྒུར	སྒུར	false	alternatives.sqlite	
+VAR-0720	རྒོ་བ	དགོ་བ	false	monlam_alt_spellings.csv	
+VAR-0721	རྒྱ་ཆང	རྒྱ་ཅང	false	alternatives.sqlite	
+VAR-0722	རྒྱ་ཕུབས	རྒྱ་ཕིབས	false	alternatives.sqlite	
+VAR-0723	རྒྱ་ཟོང	རྒྱ་ཟོག	false	alternatives.sqlite	
+VAR-0724	རྒྱངས་པན	རྒྱང་ཕན	false	monlam_alt_spellings.csv	via རྒྱངས་ཕན
+VAR-0725	རྒྱངས་ཕན	རྒྱང་ཕན	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0726	རྒྱལ་བོ	རྒྱལ་པོ	false	alternatives.sqlite	
+VAR-0727	རྒྱུད་གཞན་གྲུབ་པ	རྒྱུད་གཞན་སྒྲུབ་པ	true	monlam_alt_spellings.csv	direction undecided: form_a -> form_b chosen arbitrarily, needs review
+VAR-0728	རྒྱོབས	རྒྱོབ	false	alternatives.sqlite	
+VAR-0729	རྔན་བསྒྲང་བ	མངན་བགྲང་བ	false	monlam_alt_spellings.csv	
+VAR-0730	རྔོག་སྟན་གྲུམ་ཟེ	རྔོག་སྟན་གྲུམ་རྩེ	false	alternatives.sqlite	
+VAR-0731	རྔོམ་ཉི་ཤུ	རྔམ་ཉི་ཤུ	false	monlam_alt_spellings.csv	
+VAR-0732	རྗེན་ཆེར	རྗེན་གཅེར	false	monlam_alt_spellings.csv	
+VAR-0733	རྙ་ལོ	སྙ་ལོ	false	monlam_alt_spellings.csv	
+VAR-0734	རྙང་བ	གཉང་བ	false	alternatives.sqlite	
+VAR-0735	རྙིང་ཚད	རྙིངས་ཚད	false	alternatives.sqlite	
+VAR-0736	རྙིངས་པ	རྙིང་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0737	རྟ་འོ་ལ	རྟ་འོལ་བ	false	alternatives.sqlite	
+VAR-0738	རྟ་རྨུ་རྒོད	རྟ་དམུ་རྒོད	false	alternatives.sqlite	
+VAR-0739	རྟགས་རིག	རྟགས་རིགས	false	alternatives.sqlite	
+VAR-0740	རྟས་པ	བརྟས་པ	false	alternatives.sqlite	
+VAR-0741	རྟུན་པ	བརྟུན་པ	false	alternatives.sqlite	
+VAR-0742	རྟོག་གེ་བ	རྟོག་གེ་པ	false	monlam_alt_spellings.csv	
+VAR-0743	རྟོག་མེད་ཡིད་ཤེས་འཁྲུལ་བ	རྟོག་མེད་ཡིད་ཤེས་འཁྲུལ་པ	false	monlam_alt_spellings.csv	
+VAR-0744	རྡ་རྡུ་ར	རྡ་དུ་ར	false	monlam_alt_spellings.csv	
+VAR-0745	རྡུམ་པོ	རྡུམ་པ	false	alternatives.sqlite	
+VAR-0746	རྡེག་འཆའ་བ	བརྡེག་འཆའ་བ	false	monlam_alt_spellings.csv	
+VAR-0747	རྡེག་འཆོས་པ	བརྡེག་འཆོས་པ	true	monlam_alt_spellings.csv	also read as རྡེག་འཆའ་བ (alternatives.sqlite)
+VAR-0748	རྡོ་ཧྲུབ	རྡོ་ཧྲུག	false	alternatives.sqlite	
+VAR-0749	རྡོབ་རྡོབ	རྡབ་རྡོབ	false	alternatives.sqlite	
+VAR-0750	རྡོལ་བོན	བརྡོལ་བོན	false	monlam_alt_spellings.csv	
+VAR-0751	རྣ་གཡག	གནའ་གཡག	false	monlam_alt_spellings.csv	
+VAR-0752	རྣ་ཅོག	རྣ་ལྕོག	false	alternatives.sqlite	
+VAR-0753	རྣམ་པར་སྨིན་པ་མིན་པའི་སྐད་ཅིག་མའི་སྦྱོར་བ	རྣམ་པར་སྨིན་པ་མ་ཡིན་པའི་སྐད་ཅིག་མའི་སྦྱོར་བ	false	alternatives.sqlite	
+VAR-0754	རྣམ་ཕྱིང	སྣམ་ཕྱིང	false	alternatives.sqlite	
+VAR-0755	རྣོ་པོ	རྣོ་བ	false	alternatives.sqlite	
+VAR-0756	རྦ་ཀློང	དབའ་ཀློང	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0757	རྦ་བཞེད	སྦ་བཞེད	false	monlam_alt_spellings.csv	
+VAR-0758	རྨངས་ཚེར	རྨང་ཚེར	true	monlam_alt_spellings.csv	also read as སྨང་ཚེར (alternatives.sqlite)
+VAR-0759	རྨར་ཁམས	སྨར་ཁམས	true	monlam_alt_spellings.csv	also read as སྨར་ཁམས་སྒར (monlam_alt_spellings.csv)
+VAR-0760	རྨི་ལི	མུ་ལི	false	monlam_alt_spellings.csv	
+VAR-0761	རྨུན	དམུན	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
+VAR-0762	རྨུན་པ	རྨུན་པོ	false	alternatives.sqlite	
+VAR-0763	རྨོང་འཇབ	རྨངས་འཇབ	false	alternatives.sqlite	
+VAR-0764	རྨོའི་ལགས	རྨོ་ལགས	false	alternatives.sqlite	
+VAR-0765	རྨོའོ་ལགས	རྨོ་ལགས	false	monlam_alt_spellings.csv	
+VAR-0766	རྩ་མཁྲིས་བ་མོ་ཁ	རྩྭ་མཁྲིས་བ་མོ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0767	རྩ་འགངས	རྩ་འགང	false	monlam_alt_spellings.csv	
+VAR-0768	རྩ་སྦུག	རྩ་སྦུབས	false	monlam_alt_spellings.csv	
+VAR-0769	རྩང་པོ	གཙང་པོ	false	monlam_alt_spellings.csv	
+VAR-0770	རྩངས	རྩང	true	alternatives.sqlite	direction undecided: a longer entry's target keeps the source form
+VAR-0771	རྩབས་མོ	རྩབ་མོ	false	alternatives.sqlite	
+VAR-0772	རྩལ་འདོན	རྩལ་བཏོན	false	alternatives.sqlite	
+VAR-0773	རྩི་ཐོག	རྩི་ཏོག	false	monlam_alt_spellings.csv	
+VAR-0774	རྩི་དམར་ཟིལ་བ	རྩི་དམར་ཟིལ་པ	false	monlam_alt_spellings.csv	
+VAR-0775	རྩིང་བ	རྩིང་པོ	false	alternatives.sqlite	
+VAR-0776	རྩུབ་མོ	རྩུབ་པོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0777	རྩྭ་མཁྲིས་མཆོག	རྩ་མཁྲིས་མཆོག	false	monlam_alt_spellings.csv	
+VAR-0778	རྩྭ་རམ་བུ	རྩྭ་རམ་པ	false	alternatives.sqlite	
+VAR-0779	རྫོང་བརྡ	རྫོང་བདའ	false	alternatives.sqlite	
+VAR-0780	རྫོངས་ཏ	རྫོངས་སྟ	false	monlam_alt_spellings.csv	
+VAR-0781	རྭ་ལུང	ར་ལུང	false	monlam_alt_spellings.csv	
+VAR-0782	རླུང་གཡོར	རླུང་ཡོར	true	monlam_alt_spellings.csv	also read as རླུར་ཡོར (alternatives.sqlite)
+VAR-0783	རླུང་ཚུབ	རླུང་འཚུབ	false	alternatives.sqlite	
+VAR-0784	རླུང་ཡབ	རླུང་གཡབ	false	monlam_alt_spellings.csv	
+VAR-0785	རླུང་ལུམས	རླངས་ལུམས	false	alternatives.sqlite	
+VAR-0786	ལག་ཁྱེར	ལག་འཁྱེར	false	monlam_alt_spellings.csv	
+VAR-0787	ལག་གཟུངས	ལག་གཟུང	false	monlam_alt_spellings.csv	
+VAR-0788	ལག་ཅ	ལག་ཆ	false	monlam_alt_spellings.csv	
+VAR-0789	ལག་བརྟེན	ལག་རྟེན	false	monlam_alt_spellings.csv	
+VAR-0790	ལག་སྡོག	ལག་དོག	false	alternatives.sqlite	
+VAR-0791	ལཉཚ	ལཉཛ	false	alternatives.sqlite	
+VAR-0792	ལམ་ཀ	ལམ་ཁ	false	alternatives.sqlite	
+VAR-0793	ལི་ཀ་ར	ལི་ཁ་ར	false	alternatives.sqlite	
+VAR-0794	ལིའུ་ཐོ	ལི་ཐོ	false	alternatives.sqlite	via ལེའུ་ཐོ
+VAR-0795	ལུག་གདང	ལུག་རྡང	false	alternatives.sqlite	
+VAR-0796	ལུགས་ཤུབས	ལུག་ཤུབས	false	alternatives.sqlite	
+VAR-0797	ལུང་ཐང་མིག	ལུང་ཏོང་མིག	false	alternatives.sqlite	
+VAR-0798	ལེ་དབར	ལེ་བར	false	monlam_alt_spellings.csv	
+VAR-0799	ལེབ་པོ	ལེབ་མོ	false	alternatives.sqlite	
+VAR-0800	ལོ་ཀག	ལོ་ཀེག	false	monlam_alt_spellings.csv	
+VAR-0801	ལོ་ཙཚ་བ	ལོ་ཙཱ་བ	false	alternatives.sqlite	
+VAR-0802	ལོ་སར	ལོ་གསར	false	alternatives.sqlite	
+VAR-0803	ལོ་སྐྱེག	ལོ་ཀེག	false	monlam_alt_spellings.csv	
+VAR-0804	ལོང་ཀ	ལོང་ག	false	monlam_alt_spellings.csv	
+VAR-0805	ལོང་ཁ	ལོང་ག	false	monlam_alt_spellings.csv	
+VAR-0806	ལོང་ཁྲིད	ལོང་འཁྲིད	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-0807	ལོད་པ	ལོད་པོ	false	alternatives.sqlite	
+VAR-0808	ལྐུག་པ	ལྐུགས་པ	false	alternatives.sqlite	
+VAR-0809	ལྒང་བ	ལྒང་པ	false	alternatives.sqlite	
+VAR-0810	ལྒང་སྦུག	ལྒང་ཕུག	false	monlam_alt_spellings.csv	
+VAR-0811	ལྕགས་པོད	ལྕགས་ཕོད	false	monlam_alt_spellings.csv	
+VAR-0812	ལྕགས་སེག	ལྕགས་སག	false	alternatives.sqlite	
+VAR-0813	ལྕིད	ལྗིད	false	monlam_alt_spellings.csv	
+VAR-0814	ལྕུང་ཀ	སྐྱུང་ཀ	false	monlam_alt_spellings.csv	
+VAR-0815	ལྕུང་ག	སྐྱུང་ཀ	false	monlam_alt_spellings.csv	
+VAR-0816	ལྕོག་ཁེབས	ཅོག་ཁེབས	false	alternatives.sqlite	
+VAR-0817	ལྕོག་ཅེ	ཅོག་ཙེ	false	alternatives.sqlite	
+VAR-0818	ལྕོག་ཙེ	ཅོག་ཙེ	false	monlam_alt_spellings.csv	
+VAR-0819	ལྗང་དགུན་ཆོས	འཇང་དགུན་ཆོས	false	alternatives.sqlite	
+VAR-0820	ལྗིབས	ལྕིབས	false	monlam_alt_spellings.csv	
+VAR-0821	ལྟང་ཚེ	ལྟང་རྩེ	false	alternatives.sqlite	
+VAR-0822	ལྟབ	ལྟེབ	false	monlam_alt_spellings.csv	
+VAR-0823	ལྟེངས་ཀ	ལྟེང་ཀ	false	monlam_alt_spellings.csv	
+VAR-0824	ལྟོ་གླང	ལྟོ་བརླང	false	monlam_alt_spellings.csv	
+VAR-0825	ལྟོང་ཀ	ལྟོང་ག	false	monlam_alt_spellings.csv	
+VAR-0826	ལྡང་ལ	གདང་ལ	false	alternatives.sqlite	
+VAR-0827	ལྡེབས་མ	ལྡེབ་མ	false	alternatives.sqlite	
+VAR-0828	ལྦོས	སྦོས	false	monlam_alt_spellings.csv	
+VAR-0829	ལྷ་ཅིག	ལྷ་གཅིག	false	alternatives.sqlite	
+VAR-0830	ལྷིང་པོ	ལྷིང་བ	false	alternatives.sqlite	
+VAR-0831	ལྷུགས་ཚིག	ལྷུག་ཚིག	false	alternatives.sqlite	
+VAR-0832	ལྷུགས་ལྷུགས	ལྷུག་ལྷུག	false	alternatives.sqlite	
+VAR-0833	ལྷེབས	ལྷབས	false	monlam_alt_spellings.csv	
+VAR-0834	ཤ་མོང	ཤ་མོ	false	monlam_alt_spellings.csv	
+VAR-0835	ཤ་ཚེ	གཤའ་ཚེ	false	alternatives.sqlite	
+VAR-0836	ཤ་འཛེར	ཤ་མཛེར	false	monlam_alt_spellings.csv	
+VAR-0837	ཤང་དོ	ཤང་ཏོ	false	monlam_alt_spellings.csv	
+VAR-0838	ཤཱ་བ	ཤ་བ	false	alternatives.sqlite	
+VAR-0839	ཤི་བོ	ཤི་པོ	false	alternatives.sqlite	
+VAR-0840	ཤིང་ཁོ	ཤིང་རྐོ	false	alternatives.sqlite	
+VAR-0841	ཤིམ་ལ	སིམ་ལ	false	monlam_alt_spellings.csv	
+VAR-0842	ཤོ་གདན	ཤོ་སྟན	false	alternatives.sqlite	
+VAR-0843	ཤོ་ལི	ཤོ་ཀ་ལི	false	monlam_alt_spellings.csv	
+VAR-0844	ཤོག་ཀ	གཤོག་ཀ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0845	ཤོག་གྲིལ	ཤོག་དྲིལ	false	alternatives.sqlite	
+VAR-0846	ཤོགས་ཀ	གཤོག་ཀ	true	monlam_alt_spellings.csv	also read as གཤོག་ཀ (alternatives.sqlite); via ཤོག་ཀ
+VAR-0847	ཤོས་བུ	བཤོས་བུ	false	alternatives.sqlite	
+VAR-0848	ས་ཚུར	ས་མཚུར	false	alternatives.sqlite	
+VAR-0849	ས་ལྡང	ས་འདང	false	monlam_alt_spellings.csv	
+VAR-0850	ས་སྟན	ས་གདན	false	alternatives.sqlite	
+VAR-0851	སག་རྡར	སེག་རྡར	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
+VAR-0852	སབ་མོ	སབ་མ	false	alternatives.sqlite	
+VAR-0853	སར་པ	གསར་པ	false	alternatives.sqlite	
+VAR-0854	སིངས་པ	སིང་པོ	false	alternatives.sqlite	
+VAR-0855	སིངས་པོ	སིང་པོ	false	monlam_alt_spellings.csv	
+VAR-0856	སིབ་བི	སིབ་བུ	false	monlam_alt_spellings.csv	
+VAR-0857	སིལ་ལི་མ	སི་ལི་མ	false	alternatives.sqlite	
+VAR-0858	སུག་མེལ	སུག་སྨེལ	false	alternatives.sqlite	
+VAR-0859	སུམ་བྲིཏ	སུམ་བིད	false	alternatives.sqlite	
+VAR-0860	སུམ་བྲྀཏ	སུམ་བིད	false	alternatives.sqlite	
+VAR-0861	སུམ་འཕུ་རྒྱག	སུམ་འཕྲུ་རྒྱག	false	alternatives.sqlite	
+VAR-0862	སེ་ཁོལ	སེ་གོལ	false	monlam_alt_spellings.csv	
+VAR-0863	སེ་ཡབ	བསེ་ཡབ	false	alternatives.sqlite	
+VAR-0864	སེ་ར་ཆོས་ལྡིང	སེ་ར་ཆོས་སྡིངས	false	monlam_alt_spellings.csv	
+VAR-0865	སེ་ཤིང	བསེ་ཤིང	false	alternatives.sqlite	
+VAR-0866	སེག་མ	ཟེགས་མ	false	monlam_alt_spellings.csv	
+VAR-0867	སེབ	གསེབ	false	monlam_alt_spellings.csv	
+VAR-0868	སེའུ་བཅུ་པ	སེའུ་བཅུ་བ	false	monlam_alt_spellings.csv	
+VAR-0869	སེར་ཁ	སེར་ཀ	false	monlam_alt_spellings.csv	
+VAR-0870	སེར་ག	སེར་ཀ	false	alternatives.sqlite	
+VAR-0871	སེར་འཕྲེང	སེར་ཕྲེང	false	monlam_alt_spellings.csv	
+VAR-0872	སོ་ཀ	སོས་ཀ	false	monlam_alt_spellings.csv	
+VAR-0873	སོ་ག	སོས་ཀ	false	monlam_alt_spellings.csv	
+VAR-0874	སོ་གསོད་པོ	སོ་གསོད་པ	false	alternatives.sqlite	
+VAR-0875	སོ་ཉུལ	སོ་མྱུལ	false	monlam_alt_spellings.csv	
+VAR-0876	སོ་ཚི	སོ་རྩི	false	alternatives.sqlite	
+VAR-0877	སོག་ཁ་པ	སོག་ཀ་པ	false	alternatives.sqlite	
+VAR-0878	སོག་ག་པ	སོག་ཀ་པ	false	alternatives.sqlite	
+VAR-0879	སོམ་གཞིག	བསམ་གཞིག	false	monlam_alt_spellings.csv	
+VAR-0880	སོས་དལ	སོས་གདལ	false	alternatives.sqlite	
+VAR-0881	སྐ་ཅིག	སྐད་ཅིག	false	monlam_alt_spellings.csv	
+VAR-0882	སྐང་ར	འཁང་ར	false	monlam_alt_spellings.csv	
+VAR-0883	སྐུ་སྙེ	སྐུ་སྙེས	false	alternatives.sqlite	
+VAR-0884	སྐེ་ཙོང	སྐེ་རྩོང	false	alternatives.sqlite	
+VAR-0885	སྐེག	སྐག	false	monlam_alt_spellings.csv	
+VAR-0886	སྐེད་འཆིང	སྐེད་ཆིངས	false	alternatives.sqlite	
+VAR-0887	སྐོབ	སྐོབས	false	alternatives.sqlite	
+VAR-0888	སྐྱ་བསང	སྐྱ་སང	false	alternatives.sqlite	
+VAR-0889	སྐྱ་བསངས	སྐྱ་སང	false	alternatives.sqlite	
+VAR-0890	སྐྱལ་ནུལ	སྐྱང་ནུལ	false	monlam_alt_spellings.csv	
+VAR-0891	སྐྱི་བསེར	སྐྱི་སེར	false	monlam_alt_spellings.csv	
+VAR-0892	སྐྱིགས་པ	སྐྱིག་པ	false	alternatives.sqlite	via སྐྱིགས་བུ
+VAR-0893	སྐྱིན་ཁབ	སྐྱིང་ཁབ	false	alternatives.sqlite	
+VAR-0894	སྐྱིན་ཁེབ	སྐྱིང་ཁབ	false	alternatives.sqlite	
+VAR-0895	སྐྱིན་ཁེབས	སྐྱིང་ཁབ	false	alternatives.sqlite	
+VAR-0896	སྐྱིན་པོ	སྐྱིན་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
+VAR-0897	སྐྱུག་བྲོ་བ	སྐྱུག་བྲོ་པོ	false	alternatives.sqlite	
+VAR-0898	སྐྱུང་བོ	སྐྱུང་བུ	false	monlam_alt_spellings.csv	
+VAR-0899	སྐྱེ་ཚེ	སྐེ་ཚེ	false	monlam_alt_spellings.csv	
+VAR-0900	སྐྱེ་སྐར	སྐྱེས་སྐར	false	monlam_alt_spellings.csv	
+VAR-0901	སྐྱེགས	སྐེགས	true	monlam_alt_spellings.csv	direction undecided: conflicts with རི་སྐེགས
+VAR-0902	སྐྱེད་ཁ	སྐྱེད་ཀ	false	monlam_alt_spellings.csv	
+VAR-0903	སྐྱེན་པོ	སྐྱེན་པ	true	alternatives.sqlite	direction undecided: conflicts with དྲན་སྐྱེན་པ
+VAR-0904	སྐྱེར་པ	སྐྱེར་བ	false	monlam_alt_spellings.csv	
+VAR-0905	སྐྱོ་ངོགས	སྐྱོ་སྔོགས	false	monlam_alt_spellings.csv	
+VAR-0906	སྐྱོ་བསངས	སྐྱོ་སང	false	alternatives.sqlite	
+VAR-0907	སྐྱོ་འདུར	སྐྱོ་ལྡུར	false	alternatives.sqlite	
+VAR-0908	སྐྱོ་སངས	སྐྱོ་བསང	false	monlam_alt_spellings.csv	
+VAR-0909	སྐྲོག	དཀྲོག	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
+VAR-0910	སྒུ་བ	སྒུ་བོ	false	alternatives.sqlite	
+VAR-0911	སྒེ་ཁུང	སྒེའུ་ཁུང	false	alternatives.sqlite	
+VAR-0912	སྒོ་ང་ཕྱེད་ཚལ་པ	སྒོ་ང་ཕྱེད་ཚལ་བ	false	monlam_alt_spellings.csv	
+VAR-0913	སྒྱིད་པུ	སྒྱེད་པུ	false	monlam_alt_spellings.csv	
+VAR-0914	སྒྱིད་ལུག་པའི་ལེ་ལོ	སྒྱིད་ལུག་གི་ལེ་ལོ	false	monlam_alt_spellings.csv	
+VAR-0915	སྒྱུངས	རྒྱུངས	false	monlam_alt_spellings.csv	
+VAR-0916	སྒྲིམ་པོ	གྲིམ་པོ	false	monlam_alt_spellings.csv	
+VAR-0917	སྒྲུན་ཟླ	བསྒྲུན་ཟླ	false	alternatives.sqlite	
+VAR-0918	སྒྲོ་གུ	སྒྲོག་གུ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
+VAR-0919	སྒྲོན་མེ་ཤིང	སྒྲོན་ཤིང	false	alternatives.sqlite	
+VAR-0920	སྔངས་པ	དངངས་པ	false	alternatives.sqlite	
+VAR-0921	སྔོ་བསང	སྔོ་བསངས	false	monlam_alt_spellings.csv	
+VAR-0922	སྙབ་སྙབ	རྙབ་རྙབ	false	monlam_alt_spellings.csv	
+VAR-0923	སྙིང་བོ་མདོ་ལྔ	སྙིང་པོ་མདོ་ལྔ	false	monlam_alt_spellings.csv	
+VAR-0924	སྙུག་ཅུ་གང	སྨྱུག་ཅུ་གང	false	alternatives.sqlite	
+VAR-0925	སྙུག་བྱ	སྨྱུག་བྱ	false	alternatives.sqlite	
+VAR-0926	སྙུག་མ	སྨྱུག་མ	false	alternatives.sqlite	
+VAR-0927	སྙུགས་མ	གཉུག་མ	false	monlam_alt_spellings.csv	
+VAR-0928	སྙེན་སྲིང	བསྙེན་བསྲིང	false	monlam_alt_spellings.csv	
+VAR-0929	སྙོལ	སྙལ	false	monlam_alt_spellings.csv	
+VAR-0930	སྟར་ཁ	སྟར་ཀ	false	monlam_alt_spellings.csv	
+VAR-0931	སྟར་ག	སྟར་ཀ	true	monlam_alt_spellings.csv	also read as སྟར་ཁ (alternatives.sqlite)
+VAR-0932	སྟི་ཀ	སྟི་ག	false	monlam_alt_spellings.csv	
+VAR-0933	སྟོད་སྒག	སྟོད་འགག	false	alternatives.sqlite	
+VAR-0934	སྟོན་ཀ	སྟོན་ཁ	true	alternatives.sqlite	direction undecided: form_a -> form_b chosen arbitrarily, needs review
+VAR-0935	སྟོན་ཏོག	སྟོན་ཐོག	false	monlam_alt_spellings.csv	
+VAR-0936	སྡོང་རོས	ལྡོང་རོས	false	alternatives.sqlite	
+VAR-0937	སྣ་ཐུག	སྣ་རྟུག	false	alternatives.sqlite	
+VAR-0938	སྣ་འཇུ	སྣ་གཅུ	false	monlam_alt_spellings.csv	
+VAR-0939	སྣ་འཛར	སྣེ་འཛར	false	alternatives.sqlite	
+VAR-0940	སྣ་ལེན	སྣེ་ལེན	false	monlam_alt_spellings.csv	
+VAR-0941	སྣེ་རྒོད	སྣེའུ་རྒོད	false	monlam_alt_spellings.csv	
+VAR-0942	སྣེའུ་གདོང	སྣེ་གདོང	false	monlam_alt_spellings.csv	
+VAR-0943	སྣོག་ཟན	རྣོག་ཟན	false	monlam_alt_spellings.csv	
+VAR-0944	སྤ་ཀོང	སྤ་བཀོང	false	monlam_alt_spellings.csv	
+VAR-0945	སྤ་ཅོག	སྤ་ལྕོག	false	alternatives.sqlite	
+VAR-0946	སྤ་འབྲུ	སྤ་འབྲུམ	false	monlam_alt_spellings.csv	
+VAR-0947	སྤང་གཤོངས	སྤང་གཤོང	false	monlam_alt_spellings.csv	
+VAR-0948	སྤམ་བཤད	སྤོམ་བཤད	false	alternatives.sqlite	
+VAR-0949	སྤར་མ	དཔར་མ	false	monlam_alt_spellings.csv	via པར་མ
+VAR-0950	སྤུ་དེ་གུང་རྒྱལ	པུ་དེ་གུང་རྒྱལ	false	alternatives.sqlite	
+VAR-0951	སྤུ་རངས	སྤུ་ཧྲེང	false	monlam_alt_spellings.csv	
+VAR-0952	སྤུ་རེངས	སྤུ་ཧྲེང	false	monlam_alt_spellings.csv	
+VAR-0953	སྤུས་དག་པ	སྤུས་དག་པོ	false	alternatives.sqlite	
+VAR-0954	སྤེན་ཐོག	སྤེན་ཏོག	false	monlam_alt_spellings.csv	
+VAR-0955	སྤོ་ཐོ	པོ་ཐོ	true	monlam_alt_spellings.csv	also read as སྤོ་ཏོ (alternatives.sqlite)
+VAR-0956	སྤོ་ཕོ	སྤོ་བོ	false	monlam_alt_spellings.csv	
+VAR-0957	སྤོས་སྤོག	སྤོས་སྤྲོག	false	monlam_alt_spellings.csv	
+VAR-0958	སྤྱང་ཐག	དཔྱང་ཐག	false	monlam_alt_spellings.csv	
+VAR-0959	སྤྱི་གཅེར	སྤྱི་ཅེར	false	monlam_alt_spellings.csv	
+VAR-0960	སྤྱི་ཆེར	སྤྱི་ཅེར	false	monlam_alt_spellings.csv	
+VAR-0961	སྤྱི་བཏང	སྤྱིར་བཏང	false	monlam_alt_spellings.csv	
+VAR-0962	སྤྱི་ཚུགས	སྤྱིའུ་ཚུགས	false	monlam_alt_spellings.csv	
+VAR-0963	སྤྱིའུ་བླུགས	སྤྱི་བླུགས	false	monlam_alt_spellings.csv	
+VAR-0964	སྤྲེ	སྤྲེའུ	false	monlam_alt_spellings.csv	
+VAR-0965	སྤྲེའུ་ལད	སྤྲེལ་ལད	false	alternatives.sqlite	
+VAR-0966	སྦ་བྱི	རྦ་བྱི	false	monlam_alt_spellings.csv	
+VAR-0967	སྦབ་ཅ	སྦབ་ཆ	false	monlam_alt_spellings.csv	
+VAR-0968	སྦར་མོ	སྤར་མོ	false	monlam_alt_spellings.csv	
+VAR-0969	སྦིད་པ	སྦུད་པ	false	monlam_alt_spellings.csv	
+VAR-0970	སྦུག་ཆོལ	སྦུག་ཆལ	false	monlam_alt_spellings.csv	
+VAR-0971	སྦུགས	སྦུག	false	monlam_alt_spellings.csv	
+VAR-0972	སྦུབ་ཆ	སྦུབ་ཆལ	true	monlam_alt_spellings.csv	also read as སྦུག་ཆལ (alternatives.sqlite)
+VAR-0973	སྦུབ་ཆོལ	སྦུབ་ཆལ	false	monlam_alt_spellings.csv	
+VAR-0974	སྦུར་བ	སྦུར་མ	false	monlam_alt_spellings.csv	
+VAR-0975	སྦྱར་ཀ	སྦྱར་ཁ	false	monlam_alt_spellings.csv	
+VAR-0976	སྦྱོང་ཐར	སྦྱོང་བརྡར	false	alternatives.sqlite	
+VAR-0977	སྦྲང་ཡབ	སྦྲང་གཡབ	false	alternatives.sqlite	
+VAR-0978	སྦྲང་ལྷག	སྦྲང་ལྷད	false	alternatives.sqlite	
+VAR-0979	སྦྲེང་ཚར	སྦྲེངས་ཚར	false	monlam_alt_spellings.csv	
+VAR-0980	སྨ་འབེབས	དམའ་འབེབས	false	monlam_alt_spellings.csv	
+VAR-0981	སྨན་ཤར	དམན་ཤར	false	alternatives.sqlite	
+VAR-0982	སྨུགས་པ	སྨུག་པ	false	monlam_alt_spellings.csv	
+VAR-0983	སྨེལ	རྨེལ	true	monlam_alt_spellings.csv	direction undecided: a longer entry's target keeps the source form
+VAR-0984	སྨྱག་ཤད	སྨག་ཤད	false	alternatives.sqlite	
+VAR-0985	སྨྱང	རྨྱང	false	monlam_alt_spellings.csv	
+VAR-0986	སྨྱུག་གུ	སྨྱུ་གུ	false	monlam_alt_spellings.csv	
+VAR-0987	སྨྲིག་རྒྱུ	སྨིག་རྒྱུ	false	monlam_alt_spellings.csv	
+VAR-0988	སྲ་རྩི་པོག	སྲ་རྩི་སྤོག	false	alternatives.sqlite	
+VAR-0989	སྲབ་གོར	སྲབ་སྒོར	false	alternatives.sqlite	
+VAR-0990	སྲབ་མོ	སྲབ་པོ	false	alternatives.sqlite	
+VAR-0991	སྲབ་སྐྱོག	སྲབ་སྐྱོགས	false	monlam_alt_spellings.csv	
+VAR-0992	སྲི་ཁྲི་བཙན་པོ	སྲིབ་ཁྲི་བཙན་པོ	false	alternatives.sqlite	
+VAR-0993	སྲིན་འབུ	སྲིན་བུ	false	alternatives.sqlite	
+VAR-0994	སྲུབས་དབར	སྲུབས་དབྲག	false	alternatives.sqlite	
+VAR-0995	སྲོ་ཁང	བསྲོ་ཁང	false	monlam_alt_spellings.csv	
+VAR-0996	སྲོ་གང	བསྲོ་ཁང	false	monlam_alt_spellings.csv	
+VAR-0997	སྲོལ་ཀ	སྲོལ་ཁ	false	monlam_alt_spellings.csv	
+VAR-0998	སླ་ཆོས	སླ་བཅོས	false	alternatives.sqlite	
+VAR-0999	སླག་པ	སློག་པ	false	monlam_alt_spellings.csv	
+VAR-1000	སླད་ཙ	སླད་ཚ	false	alternatives.sqlite	
+VAR-1001	སླུ་འབྲིད	སླུ་འདྲིད	false	alternatives.sqlite	
+VAR-1002	སླེ་བོ	སླེ་བ	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+VAR-1003	ཧབ་ཤང་ཙེའུ	ཧབ་ཤང་མཚེའུ	false	alternatives.sqlite	
+VAR-1004	ཧབ་ཤང་ཚེའུ	ཧབ་ཤང་མཚེའུ	false	alternatives.sqlite	
+VAR-1005	ཧུ་ཐུག་ཐུ	ཧོ་ཐོག་ཐུ	false	alternatives.sqlite	
+VAR-1006	ཧོར་ཀོང	ཧོར་ཁོང	false	alternatives.sqlite	
+VAR-1007	ཧོལ་རྒྱུགས	ཧོལ་རྒྱུག	false	alternatives.sqlite	
+VAR-1008	ཧྲག་པ	ཧྲག་པོ	false	alternatives.sqlite	
+VAR-1009	ཧྲག་བསྡུས	ཧྲགས་བསྡུས	false	alternatives.sqlite	
+VAR-1010	ཧྲབ་ཧྲབ	ཧྲབ་ཧྲིབ	false	alternatives.sqlite	
+VAR-1011	ཧྲལ་བ	ཧྲལ་པོ	false	alternatives.sqlite	
+VAR-1012	ཧྲིལ་བ	ཧྲིལ་པོ	false	alternatives.sqlite	
+VAR-1013	ཧྲིལ་མོ	ཧྲིལ་པོ	false	alternatives.sqlite	
+VAR-1014	ཧྲུག་པ	ཧྲུག་པོ	false	alternatives.sqlite	
+VAR-1015	ཧྲུད་པོ	ཧྲུད་པ	false	alternatives.sqlite	
+VAR-1016	ཧྲུལ་བུ	ཧྲུལ་པོ	false	alternatives.sqlite	
+VAR-1017	ཧྲེང་བ	ཧྲང་བ	false	alternatives.sqlite	
+VAR-1018	ཧྲེངས	ཧྲེང	false	alternatives.sqlite	
+VAR-1019	ཧྲོག་པོ	ཧྲོག་པ	false	alternatives.sqlite	
+VAR-1020	ཧྲོབ་པོ	ཧྲོབ་པ	false	alternatives.sqlite	
+VAR-1021	ཨ་ཀ་རུ	ཨ་ག་རུ	false	alternatives.sqlite	
+VAR-1022	ཨ་ཆི་ཐོ	ཨ་ཆི་ཐུ	false	alternatives.sqlite	
+VAR-1023	ཨ་ཆོར	ཨ་ཅོར	false	monlam_alt_spellings.csv	
+VAR-1024	ཨ་ཕོ་ཧོར	ཨ་པོ་ཧོར	false	alternatives.sqlite	
+VAR-1025	ཨ་ཙ་ཙ	ཨ་ཚ་ཚ	false	alternatives.sqlite	
+VAR-1026	ཨ་ཙི་ཙི	ཨ་ཙི	false	alternatives.sqlite	
+VAR-1027	ཨ་ཙེ	ཨ་ཙི	false	alternatives.sqlite	
+VAR-1028	ཨ་འུ་ཙི	ཨཱུ་ཙི	false	alternatives.sqlite	
+VAR-1029	ཨ་ལུང	ཨ་ལོང	false	alternatives.sqlite	
+VAR-1030	ཨ་ལྕོག	ཨ་མཆོག	false	monlam_alt_spellings.csv	
+VAR-1031	ཨ་ཤྭ་ཀ	ཨ་ཤོ་ཀ	false	alternatives.sqlite	
+VAR-1032	ཨ་ཧོ་ཡེ	ཨ་ཧོ	false	alternatives.sqlite	
+VAR-1033	ཨག་ཚོམ	ཨོག་ཚོམ	false	alternatives.sqlite	
+VAR-1034	ཨང་ཀ	ཨང་ཀི	false	alternatives.sqlite	
+VAR-1035	ཨང་གསར	ཨང་བསར	false	monlam_alt_spellings.csv	
+VAR-1036	ཨང་གསར་སྦེ་ལེན	ཨང་བསར་པེ་ལེན	false	monlam_alt_spellings.csv	
+VAR-1037	ཨན་ཏར	ཨན་རྡར	false	monlam_alt_spellings.csv	
+VAR-1038	ཨན་དར	ཨན་རྡར	false	monlam_alt_spellings.csv	
+VAR-1039	ཨམ་མཆོག	ཨམ་ཆོག	false	alternatives.sqlite	
+VAR-1040	ཨར་ག	ཨར་ཀ	false	monlam_alt_spellings.csv	
+VAR-1041	ཨར་མོ་ནིག	ཨ་མོ་ནིག	false	alternatives.sqlite	
+VAR-1042	ཨི་ས་ལེམ	ཨི་ཟི་ལམ	false	monlam_alt_spellings.csv	
+VAR-1043	ཨིམ་ཆི	ཨེམ་ཆི	false	alternatives.sqlite	
+VAR-1044	ཨུ་ཐུག་པ	འུ་ཐུག་པ	false	alternatives.sqlite	
+VAR-1045	ཨུར་ཆ	འུར་ཆ	false	monlam_alt_spellings.csv
+VAR-1046	ཨེ་ཁུང	ཨི་ཁུང	false	alternatives.sqlite	
+VAR-1047	ཨེ་ཉ་ཡ	ཨེ་ན་ཡ	false	alternatives.sqlite	
+VAR-1048	ཨེ་ཉ་ཡ་ན	ཨེ་ན་ཡ	false	alternatives.sqlite	
+VAR-1049	ཨོ་མུ་སུ	ཨཽ་མུ་སུ	false	alternatives.sqlite	
+VAR-1050	ཨོ་མོ་སུ་ལུ	ཨཽ་མུ་སུ	false	alternatives.sqlite	
+VAR-1051	ཨོ་རྒྱན	ཨུ་རྒྱན	true	monlam_alt_spellings.csv	also read as ཨཽ་རྒྱན (alternatives.sqlite)
+VAR-1052	ཨོག་སྐོར	ཨོག་ཀོར	false	monlam_alt_spellings.csv	
+VAR-1053	ཨོར་བ	དབོར་བ	false	alternatives.sqlite	
+VAR-1054	ཨོལ་རྔམས	འོལ་རྔམས	false	monlam_alt_spellings.csv	
+VAR-1055	ཨཽ་ཐུག་པ	འུ་ཐུག་པ	false	alternatives.sqlite	

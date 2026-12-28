@@ -37,7 +37,8 @@ def test_applied_record_fields_and_original_span():
     assert rec.replacement_type == "particle"
     assert (rec.source, rec.target) == ("ཅེས", "ཞེས")
     assert QUOTE[rec.start:rec.end] == "ཅེས"
-    assert rec.entry == RuleRef("quote")
+    assert rec.entry == RuleRef("quote", "PAR-QUO-ZHES")
+    assert rec.rule_id == "PAR-QUO-ZHES"
     assert rec.builds_on is None and rec.id == 1
 
 
@@ -59,7 +60,7 @@ def test_no_particle_change_gives_empty_log():
 
 def test_group_reference_per_group():
     [rec] = run(INCLUSIVE).change_log
-    assert rec.entry == RuleRef("inclusive")
+    assert rec.entry == RuleRef("inclusive", "PAR-INC-YANG")
     assert (rec.source, rec.target) == ("ཀྱང", "ཡང")
 
 
@@ -105,7 +106,7 @@ def test_change_log_serializes_to_json():
     [rec] = run(QUOTE).change_log
     data = json.loads(json.dumps(dataclasses.asdict(rec), ensure_ascii=False))
     assert data["replacement_type"] == "particle"
-    assert data["entry"] == {"group": "quote"}
+    assert data["entry"] == {"group": "quote", "id": "PAR-QUO-ZHES"}
 
 
 def test_segmenter_without_tokens_is_type_error():
@@ -113,14 +114,17 @@ def test_segmenter_without_tokens_is_type_error():
         fix_particles(QUOTE, PerSyllableSegmenter())
 
 
-def test_lexicon_behavior_unchanged():
-    assert REPLACEMENT_TYPES == ("abbreviation", "archaic", "variant-spelling")
+def test_the_particle_pass_only_runs_when_asked_for():
     assert "particle" not in REPLACEMENT_TYPES
-    with pytest.raises(ValueError):
-        normalize(PROSE, types=["particle"], segmenter=PerSyllableSegmenter())
     result = normalize(PROSE, segmenter=PerSyllableSegmenter())
     assert all(isinstance(r.entry, EntryRef) for r in result.change_log)
     assert all(r.replacement_type in REPLACEMENT_TYPES for r in result.change_log)
+
+
+def test_it_is_the_particle_pass_of_normalize():
+    assert normalize(PROSE, types="particle", segmenter=SEG) == fix_particles(PROSE, SEG)
+    with pytest.raises(TypeError):
+        normalize(PROSE, types=["particle"], segmenter=PerSyllableSegmenter())
 
 
 def test_exported():

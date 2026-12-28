@@ -38,7 +38,7 @@ def _marked_syllables(clause):
 
 
 def _merge(spans):
-    out = []
+    out: list[Span] = []
     for s in sorted(spans, key=lambda s: (s.start, s.end)):
         if out and s.start <= out[-1].end:
             last = out[-1]

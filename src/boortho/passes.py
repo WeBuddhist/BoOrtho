@@ -1,12 +1,17 @@
-"""One normalization pass: one replacement type over one text."""
+"""What one pass does to one text.
+
+A pass reads a text and proposes changes to it. Every pass, whatever its rules
+look like, answers with the same `Proposal`s, so one piece of code applies them
+and logs them (see `boortho.normalizer`).
+"""
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from boortho.canonical import CanonicalText
-from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord
+from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef, RuleRef
 from boortho.lexicon import Entry
 from boortho.matching import Matcher, gate
 from boortho.origins import Edit, Origin
@@ -14,84 +19,109 @@ from boortho.segment import Segmenter
 
 
 @dataclass(frozen=True)
-class PassMatch:
-    """A match as one pass recorded it, in the pass's own input text.
+class Proposal:
+    """One change a pass proposes, in the pass's own input text.
 
     [start, end) are offsets into the pass's input text (the previous pass's
-    output), `source` is the text found there and `status` says whether the
-    entry was applied or only suggested. `normalize` turns each into an `Edit`
-    for the origin map and a change-log record.
+    output), `source` is the text found there and `target` what the rule wants
+    instead. A SUGGESTED proposal is logged and the text is left as it is.
     """
 
     start: int
     end: int
     source: str
-    entry: Entry
+    target: str
     status: str
+    rule: EntryRef | RuleRef
 
     def edit(self, record_id: int) -> Edit:
-        """This match as an edit of the pass's input text."""
-        written_length = len(self.entry.target) if self.status == APPLIED else None
+        """This proposal as an edit of the pass's input text."""
+        written_length = len(self.target) if self.status == APPLIED else None
         return Edit(self.start, self.end, written_length, record_id)
 
     def change_record(
         self, record_id: int, origin: Origin, replacement_type: str
     ) -> ChangeRecord:
-        """This match's change-log record, at its `origin` in the original text."""
+        """This proposal's change-log record, at its `origin` in the original text."""
         return ChangeRecord(
             id=record_id,
             start=origin.start,
             end=origin.end,
             source=self.source,
-            target=self.entry.target,
+            target=self.target,
             replacement_type=replacement_type,
-            entry=self.entry.ref,
+            entry=self.rule,
             status=self.status,
             builds_on=origin.builds_on,
         )
 
 
+# A pass, ready to run: the text in, its proposals out, in text order.
+Pass = Callable[[str], list[Proposal]]
+
+
 @dataclass(frozen=True)
-class PassResult:
-    text: str
-    matches: list[PassMatch]
+class EntryMatch:
+    """A lexicon entry found in a text, and whether it may be acted on there."""
+
+    start: int
+    end: int
+    source: str
+    entry: Entry
+    applicable: bool = True
 
 
-def run_pass(
+def find_entries(
     text: str, matcher: Matcher, segmenter: Callable[[], Segmenter]
-) -> PassResult:
-    """Match `text` against one type's lexicon and rewrite the matches.
+) -> list[EntryMatch]:
+    """Every entry of one lexicon found in `text`, in text order.
 
-    Everything outside an applied match is copied unchanged. The target is
-    inserted as written in the lexicon. A match of an ambiguous entry is
-    recorded as suggested and its span is left as it is.
-
-    The single-syllable gate runs over the matches before any is applied: a
-    single-syllable match that is not a whole segmented word is dropped
-    entirely -- it is neither applied nor returned, so it leaves no change-log
-    record. `segmenter` is consulted only when this matcher holds a
-    single-syllable entry (see `boortho.matching.gate`).
+    Matching is done in the canonical form and mapped back, so the spans index
+    `text` itself. `applicable` is decided by the single-syllable gate, which
+    consults `segmenter` only when this matcher holds a single-syllable entry.
     """
     canonical = CanonicalText.of(text)
-    candidates = []
+    matches = []
     for match in matcher.find(canonical.text):
         start, end = canonical.original_span(match.start, match.end)
-        # An ambiguous entry is only suggested: the text keeps its source form.
-        status = SUGGESTED if match.entry.ambiguous else APPLIED
-        candidates.append(PassMatch(start, end, text[start:end], match.entry, status))
-    flags = gate(candidates, text, matcher.has_single_syllable, segmenter)
+        matches.append(EntryMatch(start, end, text[start:end], match.entry))
+    flags = gate(matches, text, matcher.has_single_syllable, segmenter)
+    return [
+        m if ok else EntryMatch(m.start, m.end, m.source, m.entry, applicable=False)
+        for m, ok in zip(matches, flags)
+    ]
 
-    matches = []
+
+def lexicon_proposals(
+    text: str, matcher: Matcher, segmenter: Callable[[], Segmenter]
+) -> list[Proposal]:
+    """A lexicon pass: what one type's lexicon proposes on `text`.
+
+    The target is proposed as written in the lexicon. An ambiguous entry is
+    only suggested. A match the gate rules out is dropped entirely, so it
+    leaves no change-log record.
+    """
+    return [
+        Proposal(
+            m.start,
+            m.end,
+            m.source,
+            m.entry.target,
+            SUGGESTED if m.entry.ambiguous else APPLIED,
+            m.entry.ref,
+        )
+        for m in find_entries(text, matcher, segmenter)
+        if m.applicable
+    ]
+
+
+def rewrite(text: str, proposals: Iterable[Proposal]) -> str:
+    """`text` with the applied proposals written in; the rest is unchanged."""
     pieces = []
     copied_to = 0
-    for candidate, applicable in zip(candidates, flags):
-        if not applicable:
-            continue
-        matches.append(candidate)
-        if candidate.status == APPLIED:
-            start, end = candidate.start, candidate.end
-            pieces.append(text[copied_to:start])
-            pieces.append(candidate.entry.target)
-            copied_to = end
+    for proposal in proposals:
+        if proposal.status == APPLIED:
+            pieces += [text[copied_to : proposal.start], proposal.target]
+            copied_to = proposal.end
     pieces.append(text[copied_to:])
-    return PassResult("".join(pieces), matches)
+    return "".join(pieces)

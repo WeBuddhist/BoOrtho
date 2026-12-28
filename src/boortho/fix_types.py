@@ -4,14 +4,14 @@ Each function is a thin wrapper over `normalize` with a single enabled type, so
 its text and change log are exactly `normalize(types=[<that type>])`, including
 the single-syllable gate and user lexicons.
 
-Ordering is the caller's decision: each function runs one type on its own and
-nothing here enforces or checks an order. As guidance only, the suggested order
-is the lexicon passes first, then the model, and `fix_particles` last.
+Each function runs one type on its own. To run several, give `normalize` their
+types and it runs them in `boortho.PASS_ORDER`; calling these one after another
+in some other order can miss changes.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable
 
 from boortho.lexicon import LexiconPath
 from boortho.normalize import NormalizationResult, normalize
@@ -21,13 +21,11 @@ from boortho.segment import Segmenter
 def _fix_type(
     replacement_type: str,
     text: str,
-    lexicon: LexiconPath | None,
+    lexicon: LexiconPath | Iterable[LexiconPath] | None,
     replace: bool,
     segmenter: Segmenter | None,
 ) -> NormalizationResult:
-    lexicons: Mapping[str, LexiconPath] | None = (
-        {replacement_type: lexicon} if lexicon is not None else None
-    )
+    lexicons = {replacement_type: lexicon} if lexicon is not None else None
     return normalize(
         text,
         types=[replacement_type],
@@ -39,22 +37,21 @@ def _fix_type(
 
 def fix_abbreviations(
     text: str,
-    lexicon: LexiconPath | None = None,
+    lexicon: LexiconPath | Iterable[LexiconPath] | None = None,
     replace: bool = False,
     segmenter: Segmenter | None = None,
 ) -> NormalizationResult:
     """Expand abbreviations; equal to `normalize(text, types=["abbreviation"])`.
 
-    `lexicon` is an optional user lexicon file extending the bundled one (or
-    used alone when `replace` is set). Ordering relative to other fixes is the
-    caller's decision; nothing enforces one.
+    `lexicon` is an optional user lexicon file, or several, extending the
+    bundled one (or used alone when `replace` is set).
     """
     return _fix_type("abbreviation", text, lexicon, replace, segmenter)
 
 
 def fix_variants(
     text: str,
-    lexicon: LexiconPath | None = None,
+    lexicon: LexiconPath | Iterable[LexiconPath] | None = None,
     replace: bool = False,
     segmenter: Segmenter | None = None,
 ) -> NormalizationResult:
@@ -67,7 +64,7 @@ def fix_variants(
 
 def fix_archaic(
     text: str,
-    lexicon: LexiconPath | None = None,
+    lexicon: LexiconPath | Iterable[LexiconPath] | None = None,
     replace: bool = False,
     segmenter: Segmenter | None = None,
 ) -> NormalizationResult:
@@ -76,3 +73,16 @@ def fix_archaic(
     Arguments as for `fix_abbreviations`.
     """
     return _fix_type("archaic", text, lexicon, replace, segmenter)
+
+
+def fix_old_tibetan(
+    text: str,
+    lexicon: LexiconPath | Iterable[LexiconPath] | None = None,
+    replace: bool = False,
+    segmenter: Segmenter | None = None,
+) -> NormalizationResult:
+    """Rewrite Old Tibetan spellings; equal to `normalize(text, types=["old-tibetan"])`.
+
+    Arguments as for `fix_abbreviations`.
+    """
+    return _fix_type("old-tibetan", text, lexicon, replace, segmenter)

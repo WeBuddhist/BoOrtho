@@ -40,7 +40,7 @@ def test_writes_output_file_and_change_log(tmp_path):
     [record] = records
     assert record["source"] == "གྱི" and record["target"] == "ཀྱི"
     assert record["replacement_type"] == "particle"
-    assert record["entry"] == {"group": "genitive"}
+    assert record["entry"] == {"group": "genitive", "id": "PAR-GEN-KYI"}
     assert record["status"] == "applied"
 
 
@@ -54,7 +54,7 @@ def test_protect_logs_suggested_and_leaves_text(tmp_path):
     assert out.read_bytes().decode("utf-8") == MANTRA_BAD
     [record] = [json.loads(l) for l in changes.read_text(encoding="utf-8").splitlines()]
     assert record["status"] == "suggested"
-    assert record["entry"] == {"group": "genitive"}
+    assert record["entry"] == {"group": "genitive", "id": "PAR-GEN-KYI"}
 
 
 def test_without_protect_the_mantra_is_fixed(tmp_path, capfd):
@@ -68,14 +68,14 @@ def test_preview_shows_swaps_and_writes_no_text(tmp_path, capfd):
     assert status == 0
     start = PROSE.index("གྱི")
     assert capfd.readouterr().out == (
-        f"{start}\t{start + 3}\tགྱི\tཀྱི\tgenitive\tapplied\n"
+        f"{start}\t{start + 3}\tགྱི\tཀྱི\tgenitive\tapplied\tPAR-GEN-KYI\n"
     )
     assert source.read_bytes().decode("utf-8") == PROSE
 
 
 def test_preview_with_protect_reports_suggested(tmp_path, capfd):
     main(["particles", str(write_input(tmp_path, MANTRA_BAD)), "--preview", "--protect"])
-    assert capfd.readouterr().out.endswith("\tgenitive\tsuggested\n")
+    assert capfd.readouterr().out.endswith("\tgenitive\tsuggested\tPAR-GEN-KYI\n")
 
 
 def test_preview_rejects_changes(tmp_path, capsys):

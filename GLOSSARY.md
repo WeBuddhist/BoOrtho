@@ -9,8 +9,28 @@ Rewriting a Tibetan text so each matched form is replaced by its target form, pr
 _Avoid_: Cleaning, correction, standardization
 
 **Replacement type**:
-One of the three kinds of rewrite BoOrtho performs: `archaic`, `abbreviation` or `variant-spelling`. Each can be enabled or disabled independently.
-_Avoid_: Rule, mode, category
+One of the kinds of rewrite BoOrtho performs: `abbreviation`, `old-tibetan`, `archaic`, `variant-spelling` or `particle`. Each can be enabled or disabled independently.
+_Avoid_: Mode, category
+
+**Pass**:
+One replacement type run over the whole text. Passes run in one fixed order, each on the text the pass before it wrote.
+_Avoid_: Step, stage, phase
+
+**Rule**:
+The smallest thing that can change a text and be switched off: a lexicon entry, or a piece of code such as "after ད, write ཀྱི". Every rule belongs to one replacement type.
+_Avoid_: Check, heuristic
+
+**Rule id**:
+The persistent name of a rule (`ABB-0090`, `PAR-GEN-KYI`). It is never given to another rule, even after the first is retired.
+_Avoid_: Row, key, code
+
+**Retired rule**:
+A rule that no longer runs. It stays listed with the reason, so that its id can still be explained.
+_Avoid_: Deleted, deprecated
+
+**Old Tibetan spelling**:
+A spelling that differs from the classical one by a regular habit of Old Tibetan writing (མྱི for མི, a merged དུསུ for དུས་སུ), so that a rule can undo it. An archaic form, by contrast, is a word that has to be listed.
+_Avoid_: Archaic form
 
 **Archaic form**:
 A spelling that older orthography used and that has a modern equivalent (for example forms replaced by the *brda gsar rnying* reforms).
@@ -29,8 +49,8 @@ The curated list of entries for one replacement type. There is one lexicon per r
 _Avoid_: Dictionary, mapping, word list
 
 **Entry**:
-One row of a lexicon: a source form, its target form, and whether it is ambiguous.
-_Avoid_: Rule, pair
+One row of a lexicon: a source form, its target form, and whether it is ambiguous. An entry is a rule.
+_Avoid_: Pair
 
 **Source form** / **Target form**:
 The form found in the text and the form it is replaced with.
@@ -40,8 +60,12 @@ _Avoid_: From/to, original/modern
 An entry that is reported as a suggestion rather than replaced by default, because its source form is also a valid word in another sense, because its source form has more than one possible target, or because the direction of its variant-spelling pair is undecided.
 _Avoid_: Unsafe entry, context-dependent rule
 
+**Word list**:
+A list of words without targets that a rule consults, such as the ད་དྲག syllables.
+_Avoid_: Lexicon
+
 **Change log**:
-The record of every replacement (and suggestion) made during a normalization: position, source form, target form, replacement type and entry.
+The record of every replacement (and suggestion) made during a normalization: position, source form, target form, replacement type and rule.
 _Avoid_: Diff, report, audit trail
 
 **Segmentation**:

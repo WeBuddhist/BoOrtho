@@ -9,7 +9,7 @@ the tsheg between the syllables of a multi-syllable entry must be there.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -49,7 +49,7 @@ class CanonicalMatch:
     """An entry matched in the canonical text.
 
     [start, end) are offsets into the canonical text the matcher scanned, not
-    into the text being normalized; a pass maps them back (see `PassMatch`).
+    into the text being normalized; a pass maps them back (see `boortho.passes`).
     """
 
     start: int
@@ -61,13 +61,18 @@ class Matcher:
     """Entries keyed by their canonical source tokens.
 
     Entries are given lowest precedence first: on a clash of canonical
-    source, the later entry wins.
+    source, the later entry wins. An entry whose id is in `disabled` is left
+    out, as if its lexicon did not have it.
     """
 
-    def __init__(self, entries: Iterable[Entry]) -> None:
+    def __init__(
+        self, entries: Iterable[Entry], disabled: Collection[str] = ()
+    ) -> None:
         self._entries: dict[tuple[str, ...], Entry] = {}
         self._has_single_syllable = False
         for entry in entries:
+            if entry.id in disabled:
+                continue
             form = canonicalize(entry.source)
             spans = tokenize(form)
             key = tuple(form[s:e] for s, e in spans)
@@ -147,8 +152,8 @@ def segmenter_provider(
 class GatedMatch(Protocol):
     """What the gate needs of a match: where it sits and what was found there.
 
-    The members are read-only, so a frozen dataclass (`PassMatch`, `TextMatch`)
-    satisfies the protocol.
+    The members are read-only, so a frozen dataclass (`EntryMatch`) satisfies
+    the protocol.
     """
 
     @property
@@ -195,9 +200,11 @@ def gate(
     # match is the bare syllable (དགུང), so compare spans without that tsheg.
     words = {_without_trailing_tsheg(text, span) for span in backend.word_spans(text)}
     return [
-        (_without_trailing_tsheg(text, (match.start, match.end)) in words)
-        if is_single
-        else True
+        (
+            (_without_trailing_tsheg(text, (match.start, match.end)) in words)
+            if is_single
+            else True
+        )
         for match, is_single in zip(matches, single)
     ]
 

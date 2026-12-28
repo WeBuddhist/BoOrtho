@@ -159,3 +159,21 @@ def test_a_source_in_more_than_one_lexicon_is_a_warning(tmp_path):
     assert finding.severity == WARNING
     assert (finding.lexicon, finding.row) == (str(second), 3)
     assert str(first) in finding.message
+
+
+def test_ids_must_be_given_and_unique_when_there_is_an_id_column(tmp_path):
+    lexicon = tmp_path / "ids.tsv"
+    lexicon.write_text(
+        "id\tsource\ttarget\tambiguous\n"
+        "X-1\tཐཾད\tཐམས་ཅད\tfalse\n"
+        "X-1\tཀོར་ཙེ\tཀོར་ཚེ\tfalse\n"
+        "\tསྐད་ཅ\tསྐད་ཆ\tfalse\n",
+        encoding="utf-8",
+    )
+
+    findings = errors(check_lexicons([lexicon]))
+
+    assert [(f.row, f.message.split(" (")[0]) for f in findings] == [
+        (3, "duplicate id 'X-1'"),
+        (4, "id is empty"),
+    ]

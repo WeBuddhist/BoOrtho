@@ -8,7 +8,7 @@ from boortho import (
     load_bundled_lexicon,
 )
 
-HEADER = ["source", "target", "ambiguous", "reference", "note"]
+HEADER = ["id", "source", "target", "ambiguous", "reference", "note"]
 
 
 @pytest.mark.parametrize(

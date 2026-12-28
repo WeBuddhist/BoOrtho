@@ -78,6 +78,7 @@ def _check_one(
         return findings
 
     rows = list(row_iter)
+    ids: dict[str, int] = {}
     sources: dict[str, int] = {}
     for row, fields in rows:
         key = _form_key(fields.get("source", ""))
@@ -87,6 +88,12 @@ def _check_one(
         source = fields.get("source", "")
         target = fields.get("target", "")
         ambiguous = fields.get("ambiguous", "")
+        if "id" in header:
+            rule_id = fields.get("id", "")
+            if not rule_id:
+                error(row, "id is empty")
+            elif ids.setdefault(rule_id, row) != row:
+                error(row, f"duplicate id {rule_id!r} (first at row {ids[rule_id]})")
         if ambiguous not in ("true", "false"):
             error(row, f"ambiguous must be 'true' or 'false', got {ambiguous!r}")
         for column, form in (("source", source), ("target", target)):

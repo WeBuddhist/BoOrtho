@@ -1,7 +1,7 @@
 """Particle fixing: the apply engine. Replacement only.
 
 A particle is swapped for the form the final letter of the syllable before it calls for. The rules
-are in `rules.py`; this module applies them.
+are in `rules.py`, each with a persistent id; this module applies them.
 
     genitive   ཀྱི གྱི གི and ཀྱིས གྱིས གིས    ག ང -> གི;  ད བ ས -> ཀྱི;  ན མ ར ལ -> གྱི
     quote      ཅེས ཞེས                         ག ད -> ཅེས;  ང ན མ ར ས -> ཞེས
@@ -18,7 +18,7 @@ Guarantees:
     and nothing else in the text changes.
   * Ambiguous particles (ལ དུ ཏུ ར, single letters) are left to the model.
   * A syllable of one letter ("ང་", "ག་", "མ་") has no suffix, so it never decides the form.
-  * Anything overlapping SAFE_WHITELIST is left alone.
+  * Anything overlapping a fixed expression (the `fixed-expressions` word list) is left alone.
 
 A particle is only touched when the segmenter tags it as a standalone particle (pos PART) that
 directly follows a word token in the same chunk, so a syllable that belongs to a longer word (a
@@ -39,17 +39,40 @@ from __future__ import annotations
 import json
 import re
 from collections import namedtuple
+from collections.abc import Collection
+from dataclasses import dataclass, replace
 from importlib import resources
 from typing import Iterable
 
+from boortho.changelog import APPLIED, SUGGESTED, RuleRef
 from boortho.protect import protected_spans
-from boortho.rules import (AGENTIVE, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, SAFE_WHITELIST)  # noqa: F401
+from boortho.rules import AGENTIVE, DA_DRAG, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, SAFE_WHITELIST
 from boortho.segment import Segmenter, TaggedSegmenter, Token, default_segmenter
 
 TSHEG = "་"
 
 Edit = namedtuple("Edit", "start end found expected")
 Report = namedtuple("Report", "text applied skipped")
+
+
+@dataclass(frozen=True)
+class ParticleLists:
+    """The word lists the particle rules consult (see `boortho.word_lists`)."""
+
+    da_drag: Collection[str] = DA_DRAG
+    fixed_expressions: Collection[str] = SAFE_WHITELIST
+
+
+@dataclass(frozen=True)
+class Swap:
+    """One swap a rule wants: `text[start:end]` reads `found`, the rule wants `expected`."""
+
+    start: int
+    end: int
+    found: str
+    expected: str
+    rule: RuleRef
+    status: str = APPLIED
 
 
 def _load_ambiguous():
@@ -78,22 +101,22 @@ def _unsafe(text, group, found, prev_syllable, end):
     varies in the corpus, the imperative གྱིས ཤིག, and ཡང་དག ("genuine"), where ཡང is not a particle."""
     if prev_syllable in AMBIGUOUS.get(_family(group, found), ()):
         return True
-    nxt = re.match("་([^་།\\s]+)", text[end:])
-    nxt = nxt.group(1) if nxt else ""
+    following = re.match("་([^་།\\s]+)", text[end:])
+    nxt = following.group(1) if following else ""
     if found in AGENTIVE and (nxt in IMPERATIVE_NEXT or nxt == ""):    # an agentive never ends a clause: ཤེས་གྱིས། is imperative
         return True
     return found in ("ཡང", "ཀྱང") and nxt == "དག"
 
 
-def _protected_spans(text):
-    return [m.span() for w in SAFE_WHITELIST for m in re.finditer(re.escape(w), text)]
+def _fixed_spans(text, expressions):
+    return [m.span() for w in expressions for m in re.finditer(re.escape(w), text)]
 
 
 def _overlaps(start, end, spans):
     return any(start < e and s < end for s, e in spans)
 
 
-def _resolve_groups(groups: Iterable[str] | None) -> tuple[str, ...]:
+def resolve_groups(groups: Iterable[str] | None) -> tuple[str, ...]:
     """The groups to run. No `groups` means every rule."""
     if groups is None:
         return DEFAULT_GROUPS
@@ -112,8 +135,8 @@ def _tokens(text: str, segmenter: Segmenter | None) -> list[Token]:
     return seg.tokens(text)
 
 
-def _token_edits(text, toks, group):
-    protected = _protected_spans(text)
+def _group_swaps(text, toks, group, lists):
+    protected = _fixed_spans(text, lists.fixed_expressions)
     out = []
     for i in range(1, len(toks)):
         tok, prev = toks[i], toks[i - 1]
@@ -140,26 +163,34 @@ def _token_edits(text, toks, group):
             continue
         if base in AGENTIVE and prev.pos in NOT_AN_AGENT:
             continue
-        if base not in variant.accepted(last, last[-1]) \
+        if base not in variant.accepted(last, last[-1], lists.da_drag) \
                 and not _unsafe(text, group.name, base, last, tok.start + len(base)):
-            out.append(Edit(tok.start, tok.start + len(base), base, expected))
+            rule = RuleRef(group.name, variant.rule_id(expected))
+            out.append(Swap(tok.start, tok.start + len(base), base, expected, rule))
     return out
 
 
-def _grouped_edits(text, segmenter, groups):
-    """Like `particle_edits`, but each edit comes with the name of the group whose rule made it."""
-    names = _resolve_groups(groups)
+def find_swaps(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None,
+               protect: bool = False, lists: ParticleLists = ParticleLists(),
+               disabled: Collection[str] = ()) -> list[Swap]:
+    """Every swap the rules want in `text`, in text order.
+
+    segmenter: a TaggedSegmenter; None = BoOrtho's default backend (raises SegmenterUnavailableError
+    when none is importable). groups: names from GROUPS to run; default is every rule. disabled: ids of
+    rules to leave out. With protect=True, a swap inside a protected span (mantra clause or bracket
+    quote, see protect.py) is SUGGESTED; every other one is APPLIED."""
+    names = resolve_groups(groups)
     toks = _tokens(text, segmenter)
-    out = [(name, e) for name in names for e in _token_edits(text, toks, GROUP_SPECS[name])]
-    return sorted(out, key=lambda ge: ge[1].start)
+    swaps = [s for name in names for s in _group_swaps(text, toks, GROUP_SPECS[name], lists)
+             if s.rule.id not in disabled]
+    swaps.sort(key=lambda s: s.start)
+    spans = [(s.start, s.end) for s in protected_spans(text)] if protect and swaps else []
+    return [replace(s, status=SUGGESTED) if _overlaps(s.start, s.end, spans) else s for s in swaps]
 
 
 def particle_edits(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None) -> list[Edit]:
-    """The swaps the engine would make, as Edit(start, end, found, expected), in text order.
-
-    segmenter: a TaggedSegmenter; None = BoOrtho's default backend (raises SegmenterUnavailableError
-    when none is importable). groups: names from GROUPS to run; default is every rule."""
-    return [e for _, e in _grouped_edits(text, segmenter, groups)]
+    """The swaps the engine would make, as Edit(start, end, found, expected), in text order."""
+    return [Edit(s.start, s.end, s.found, s.expected) for s in find_swaps(text, segmenter, groups)]
 
 
 def apply_particles(text: str, segmenter: Segmenter | None = None, groups: Iterable[str] | None = None,
@@ -167,13 +198,10 @@ def apply_particles(text: str, segmenter: Segmenter | None = None, groups: Itera
     """Fix particles in `text` and say what was done: Report(text, applied, skipped).
 
     applied: the Edit swaps made. Offsets are into the input `text`.
-    skipped: swaps the rule wanted but did not make because they fall inside a protected
-             span (mantra clause or bracket quote, see protect.py). Empty unless protect=True.
-    With protect=False the returned text holds every edit `particle_edits` reports."""
-    edits = particle_edits(text, segmenter, groups)
-    spans = [(s.start, s.end) for s in protected_spans(text)] if protect and edits else []
-    applied = [e for e in edits if not _overlaps(e.start, e.end, spans)]
-    skipped = [e for e in edits if e not in applied]
-    for e in sorted(applied, key=lambda e: -e.start):
+    skipped: swaps the rules wanted but that are only suggested (see `find_swaps`)."""
+    swaps = find_swaps(text, segmenter, groups, protect)
+    applied = [Edit(s.start, s.end, s.found, s.expected) for s in swaps if s.status == APPLIED]
+    skipped = [Edit(s.start, s.end, s.found, s.expected) for s in swaps if s.status == SUGGESTED]
+    for e in reversed(applied):
         text = text[:e.start] + e.expected + text[e.end:]
     return Report(text, applied, skipped)

@@ -1,0 +1,23 @@
+# Syllables with an invisible second suffix ད (ད་དྲག). They take the particle for either the
+# written final letter (ཀུན་གྱི) or the ད་དྲག column of the particle table (ཀུན་ཀྱི, ཡུན་ཏུ).
+# Non-verbs only; verbs are too inconsistent.
+# https://github.com/eroux/tibetan-spellchecker/blob/master/doc/second-suffix-da.md
+ཀུན
+ཤིན
+འོན
+དཀྱིལ
+མགུར
+རྒྱལ
+ངན
+མཇལ
+དལ
+དོན
+གདོན
+པར
+པུར
+དབྱར
+བཙན
+རྩལ
+ཟན
+ཡུན
+ལན

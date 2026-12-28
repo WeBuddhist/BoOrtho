@@ -1,0 +1,11 @@
+# Set expressions the particle pass never touches, whatever their particle looks like.
+ཤིན་ཏུ
+ཀུན་ཏུ
+རྟག་ཏུ
+ཡོངས་སུ
+རབ་ཏུ
+མངོན་སུམ
+ཕ་རོལ་ཏུ
+ཅིག་གེར
+ཞིག་གེར
+ཤིག་གེར

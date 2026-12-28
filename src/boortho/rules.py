@@ -14,26 +14,60 @@ import re
 from dataclasses import dataclass
 from typing import Dict, FrozenSet, Optional, Tuple
 
-SAFE_WHITELIST = frozenset({"ཤིན་ཏུ", "ཀུན་ཏུ", "རྟག་ཏུ", "ཡོངས་སུ", "རབ་ཏུ", "མངོན་སུམ", "ཕ་རོལ་ཏུ", "ཅིག་གེར", "ཞིག་གེར", "ཤིག་གེར"})
+from boortho.word_lists import DA_DRAG as DA_DRAG_LIST
+from boortho.word_lists import FIXED_EXPRESSIONS, bundled_word_list
+
+# The bundled word lists the rules consult (see `boortho.word_lists`).
+SAFE_WHITELIST = bundled_word_list(FIXED_EXPRESSIONS)
+DA_DRAG = bundled_word_list(DA_DRAG_LIST)
+
+# How each form is written in a rule id. Ids are persistent: never change one.
+FORM_NAMES = {
+    "གི": "GI", "ཀྱི": "KYI", "གྱི": "GYI", "གིས": "GIS", "ཀྱིས": "KYIS", "གྱིས": "GYIS",
+    "ཅེས": "CES", "ཞེས": "ZHES", "ཀྱང": "KYANG", "ཡང": "YANG",
+    "གོ": "GO", "ངོ": "NGO", "དོ": "DO", "ནོ": "NO", "བོ": "BO", "མོ": "MO", "རོ": "RO", "ལོ": "LO", "སོ": "SO",
+    "ནམ": "NAM", "དམ": "DAM", "སམ": "SAM", "དུ": "DU", "ཏུ": "TU", "སུ": "SU",
+    "ཏེ": "TE", "སྟེ": "STE", "ཅིང": "CING", "ཤིང": "SHING", "ཅིག": "CIG", "ཞིག": "ZHIG",
+}
 
 
-# Syllables with an invisible second suffix ད (ད་དྲག), so they take the particle for either the
-# written final letter (ཀུན་གྱི) or the ད་དྲག column of Elie Roux's particle table (ཀུན་ཀྱི, ཡུན་ཏུ). Non-verbs only; verbs are too inconsistent.
-# https://github.com/eroux/tibetan-spellchecker/blob/master/doc/second-suffix-da.md
-DA_DRAG = frozenset("""ཀུན ཤིན འོན དཀྱིལ མགུར རྒྱལ ངན མཇལ དལ དོན གདོན པར པུར དབྱར བཙན རྩལ ཟན ཡུན ལན""".split())
+@dataclass(frozen=True)
+class ParticleRule:
+    """One rule: after a syllable that ends in one of `letters`, write `form`.
+
+    `name` is what a grammar calls the particle; it is the group's name, except that the genitive
+    group also holds the agentive."""
+
+    id: str
+    name: str
+    letters: str
+    form: str
+    found: Tuple[str, ...]   # the forms it replaces
 
 
 @dataclass(frozen=True)
 class Variant:
+    code: str                      # the middle of its rules' ids: PAR-<code>-<form>
     forms: FrozenSet[str]          # forms of the particle this variant looks for
     table: Dict[str, str]          # final letter of the syllable before -> the form it calls for
     da_drag: Optional[str] = None  # the form after a ད་དྲག syllable, when it is not the form for ད
 
-    def accepted(self, syllable, letter):
+    def rule_id(self, form):
+        """The persistent id of the rule that writes `form`."""
+        return f"PAR-{self.code}-{FORM_NAMES[form]}"
+
+    def rules(self, group):
+        """This variant as rules, one for each form it can write."""
+        name = "agentive" if self.forms == AGENTIVE else group
+        for form in dict.fromkeys(self.table.values()):
+            letters = "".join(l for l, f in self.table.items() if f == form)
+            yield ParticleRule(self.rule_id(form), name, letters, form, tuple(sorted(self.forms - {form})))
+
+    def accepted(self, syllable, letter, da_drag=DA_DRAG):
         """The forms that are right after `syllable` (final letter `letter`). A ད་དྲག syllable also
         accepts the form for ད, so neither is rewritten into the other."""
         forms = {self.table[letter]}
-        if syllable in DA_DRAG:
+        if syllable in da_drag:
             forms.add(self.da_drag or self.table.get("ད") or self.table[letter])
         return forms
 
@@ -65,36 +99,39 @@ AGENTIVE = frozenset({"ཀྱིས", "གྱིས", "གིས"})
 
 GROUP_SPECS = {g.name: g for g in (
     Group("genitive", (
-        Variant(GENITIVE, dict(GENITIVE_FORM), da_drag="ཀྱི"),                                       # ཀྱི གྱི གི
-        Variant(AGENTIVE, {k: v + "ས" for k, v in GENITIVE_FORM.items()}, da_drag="ཀྱིས"),            # ཀྱིས གྱིས གིས
+        Variant("GEN", GENITIVE, dict(GENITIVE_FORM), da_drag="ཀྱི"),                                       # ཀྱི གྱི གི
+        Variant("AGT", AGENTIVE, {k: v + "ས" for k, v in GENITIVE_FORM.items()}, da_drag="ཀྱིས"),            # ཀྱིས གྱིས གིས
     )),
     Group("quote", (
-        Variant(frozenset({"ཅེས", "ཞེས"}), _by_letters(("གད", "ཅེས"), ("ངནམརས", "ཞེས")), da_drag="ཅེས"),
+        Variant("QUO", frozenset({"ཅེས", "ཞེས"}), _by_letters(("གད", "ཅེས"), ("ངནམརས", "ཞེས")), da_drag="ཅེས"),
     )),
     Group("inclusive", (
-        Variant(frozenset({"ཀྱང", "ཡང"}), _by_letters(("ག", "ཀྱང"), ("ངམ", "ཡང")), da_drag="ཀྱང"),
+        Variant("INC", frozenset({"ཀྱང", "ཡང"}), _by_letters(("ག", "ཀྱང"), ("ངམ", "ཡང")), da_drag="ཀྱང"),
     )),
     Group("ending", (
-        Variant(frozenset({"གོ", "ངོ", "དོ", "ནོ", "བོ", "མོ", "རོ", "ལོ", "སོ"}),
+        Variant("END", frozenset({"གོ", "ངོ", "དོ", "ནོ", "བོ", "མོ", "རོ", "ལོ", "སོ"}),
                 _by_letters(("ག", "གོ"), ("ང", "ངོ"), ("ད", "དོ"), ("ན", "ནོ"), ("བ", "བོ"),
                             ("མ", "མོ"), ("ར", "རོ"), ("ལ", "ལོ"), ("ས", "སོ")), da_drag="ཏོ"),
     ), clause_final=True),
     Group("question", (
-        Variant(frozenset({"ནམ", "འམ", "གམ", "ཏམ"}), _by_letters(("ན", "ནམ"), ("ད", "དམ"), ("ས", "སམ")), da_drag="ཏམ"),
+        Variant("QUE", frozenset({"ནམ", "འམ", "གམ", "ཏམ"}), _by_letters(("ན", "ནམ"), ("ད", "དམ"), ("ས", "སམ")), da_drag="ཏམ"),
     )),
     Group("ladon", (                                   # དུ ཏུ become སུ after ས; ལ ར སུ are never rewritten
-        Variant(frozenset({"དུ", "ཏུ"}), _LADON, da_drag="ཏུ"),      # (སུ is also the word "who" and is tagged as an adposition)
+        Variant("LAD", frozenset({"དུ", "ཏུ"}), _LADON, da_drag="ཏུ"),      # (སུ is also the word "who" and is tagged as an adposition)
     )),
     Group("connective", (
-        Variant(frozenset({"ཏེ", "དེ", "སྟེ"}), _by_letters(("སནརལ", "ཏེ"), ("ངགབ", "སྟེ")), da_drag="ཏེ"),
+        Variant("CON", frozenset({"ཏེ", "དེ", "སྟེ"}), _by_letters(("སནརལ", "ཏེ"), ("ངགབ", "སྟེ")), da_drag="ཏེ"),
     )),
     Group("converb", (                                 # ཞིང is tagged as a conjunction, so it is never touched; ན has no rule (ཅིང and ཞིང both occur)
-        Variant(frozenset({"ཅིང", "ཤིང", "ཞིང"}), _by_letters(("ས", "ཤིང"), ("དགབ", "ཅིང")), da_drag="ཅིང"),
+        Variant("CNV", frozenset({"ཅིང", "ཤིང", "ཞིང"}), _by_letters(("ས", "ཤིང"), ("དགབ", "ཅིང")), da_drag="ཅིང"),
     )),
     Group("indefinite", (                              # ཅིག ཞིག ཤིག; only the letters where 95% of the corpus agrees (ད མ)
-        Variant(frozenset({"ཅིག", "ཞིག", "ཤིག"}), _by_letters(("ད", "ཅིག"), ("མ", "ཞིག")), da_drag="ཅིག"),
+        Variant("IND", frozenset({"ཅིག", "ཞིག", "ཤིག"}), _by_letters(("ད", "ཅིག"), ("མ", "ཞིག")), da_drag="ཅིག"),
     )),
 )}
 
 GROUPS = tuple(GROUP_SPECS)                                   # names, in the order they run
 DEFAULT_GROUPS = GROUPS                                       # every rule
+
+
+PARTICLE_RULES = tuple(rule for g in GROUP_SPECS.values() for v in g.variants for rule in v.rules(g.name))
