@@ -32,7 +32,10 @@ WORD_LISTS = {
         "Syllables with an unwritten second suffix ད (ད་དྲག), which also accept "
         "the particles for ད."
     ),
-    FIXED_EXPRESSIONS: "Set expressions the particle pass never touches.",
+    FIXED_EXPRESSIONS: (
+        "Set expressions the particle pass never touches, and that a lexicon entry "
+        "never cuts in two."
+    ),
     FINAL_SA: (
         "Forms that end in ས, so that a merged སྟེ after one is ས་ཏེ. The "
         "old-tibetan pass uses it."

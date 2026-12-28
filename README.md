@@ -75,7 +75,8 @@ never reused. To find out what one means, use `explain(id)`,
 
 A rule is either applied or only *suggested*: when a form could also be
 something else, the change log reports it with the status `suggested` and the
-text is left alone.
+text is left alone. [docs/corpus.md](docs/corpus.md) shows how the rules do on 600
+million characters, and why some are only suggested.
 
 ## Configuration
 
@@ -114,6 +115,7 @@ A lexicon is a tab-separated UTF-8 file with a header:
 | `target` | yes | the form that replaces it |
 | `ambiguous` | yes | `true` to suggest the change instead of applying it |
 | `id` | no | the rule's id; without one, an entry is called `file:row` |
+| `corpus` | no | how often [BoCorpus](docs/corpus.md) writes the source and the target (`12:340`) |
 | `reference`, `note` | no | where the entry comes from, and comments |
 
 An entry that ends in a vowel also matches with a particle attached: ཕུང་བོ →
@@ -125,7 +127,8 @@ A word list has one word per line; lines starting with `#` are comments. The
 lists are:
 
 - `da-drag`: syllables with an unwritten second suffix ད;
-- `fixed-expressions`: expressions the particle pass never touches;
+- `fixed-expressions`: expressions the particle pass never touches, and that a
+  lexicon entry never cuts in two;
 - `final-sa`: forms that end in ས, to split a merged སྟེ correctly
   (དྲངསྟེ → དྲངས་ཏེ, but བྱུངསྟེ → བྱུང་སྟེ).
 

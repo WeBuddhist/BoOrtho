@@ -10,6 +10,6 @@ under it.
 
 What changed in the absorb: upstream `segment.py`, its string-rule (regex) path and its CLI are dropped.
 The engine uses BoOrtho's segmenter; the tagged tokens it needs come from `TaggedSegmenter.tokens`
-(`boortho.segment`). `protect.py` and `ambiguous.json` are unchanged apart from removing the now-meaningless
-`needs_botok` flag. `rules.py` has since gained rule ids, rules after a vowel sign, rules for གྱང, and
-rules that are only suggested; [rules.md](rules.md) lists them all. To bring later upstream fixes across, diff against that commit.
+(`boortho.segment`). `ambiguous.json` is unchanged; `protect.py` has gained
+`near_sanskrit`. `rules.py` has since gained rule ids, rules after a vowel sign, rules for གྱང, and
+rules that are only suggested, and `particles.py` skips more words that only look like particles ([corpus.md](corpus.md)); [rules.md](rules.md) lists them all. To bring later upstream fixes across, diff against that commit.

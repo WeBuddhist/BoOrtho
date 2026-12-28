@@ -40,7 +40,8 @@ class Rule:
     RETIRED (no longer run). `source` and `target` are a lexicon entry's forms;
     for any other rule they are an example of what it does. `description` says
     it in words. `reference` is where the rule comes from and `note` whatever
-    else is known about it.
+    else is known about it. `corpus` is how often BoCorpus writes the source and
+    the target of a lexicon entry ("12:340").
     """
 
     id: str
@@ -51,6 +52,7 @@ class Rule:
     description: str
     reference: str = ""
     note: str = ""
+    corpus: str = ""
 
 
 def _lexicon_rules(replacement_type: str) -> list[Rule]:
@@ -64,6 +66,7 @@ def _lexicon_rules(replacement_type: str) -> list[Rule]:
             description=f"{entry.source} → {entry.target}",
             reference=entry.reference,
             note=entry.note,
+            corpus=entry.corpus,
         )
         for entry in load_bundled_lexicon(replacement_type).entries
     ]

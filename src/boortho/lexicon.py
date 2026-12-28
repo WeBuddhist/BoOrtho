@@ -30,7 +30,8 @@ from boortho.order import REPLACEMENT_TYPES
 class Entry:
     """One row of a lexicon. `row` is the line number in the file (header is 1).
 
-    `id` is the entry's persistent rule id (see `EntryRef`).
+    `id` is the entry's persistent rule id (see `EntryRef`). `corpus` is how
+    often BoCorpus writes the source and the target, as "12:340".
     """
 
     source: str
@@ -41,6 +42,7 @@ class Entry:
     id: str
     reference: str = ""
     note: str = ""
+    corpus: str = ""
 
     @property
     def ref(self) -> EntryRef:
@@ -70,6 +72,7 @@ def parse_lexicon(text: str, name: str) -> Lexicon:
             id=fields.get("id") or f"{name}:{row}",
             reference=fields.get("reference", ""),
             note=fields.get("note", ""),
+            corpus=fields.get("corpus", ""),
         )
         for row, fields in rows
     )

@@ -1,156 +1,276 @@
-id	source	target	ambiguous	reference	note
-ARC-0001	ཀོར་ཙེ	ཀོར་ཚེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0002	ཀྱོ་ཏང	ཀྱོ་བ་ཏང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0003	ཀྱོ་རང	ཀྱོ	false	alternatives.sqlite	
-ARC-0004	ཀླལ	གླལ	false	alternatives.sqlite	
-ARC-0005	ཁ་མྱེད	ཁ་མེད	false	alternatives.sqlite	
-ARC-0006	ཁ་འཛིནད	ཁ་འཛིན་པ	false	alternatives.sqlite	
-ARC-0007	ཁུམས	འཁུམས	false	monlam_alt_spellings.csv	
-ARC-0008	ཁྲལད་སྩང	ཁྲལ་སྩལ	false	alternatives.sqlite	
-ARC-0009	ཁྲི་མོན	ཁྲི་མུན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0010	ག་དག	ག་ཐག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0011	ག་ཕུར	ག་པུར	false	alternatives.sqlite	
-ARC-0012	གཉའ་བོ	གཉའ་པོ	false	monlam_alt_spellings.csv	
-ARC-0013	གཏི་ལུམ	གཏུ་ལུམ	false	monlam_alt_spellings.csv	
-ARC-0014	གཏུ་ལུམ་པ	གཏུ་ལུམ	false	alternatives.sqlite	
-ARC-0015	གཐང་བ	གཐང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0016	གཐོགས་པ	གཐོགས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0017	གཞབས་པ	བཞགས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0018	གཡུང་པོ	གཡུང་བ	false	alternatives.sqlite	
-ARC-0019	གསག	གསེག	false	monlam_alt_spellings.csv	
-ARC-0020	ཅི་ཀ	ཅི་ག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0021	ཅི་ཆིབ	ཅི་ཆབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0022	ཅོང་ཞུ	ཅོང་ཞི	false	monlam_alt_spellings.csv	
-ARC-0023	ཆག་ཙེ	ཆག་ཚེ	false	alternatives.sqlite	
-ARC-0024	ཐེན་ཅེར	ཐེན་ཆེར	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0025	ཐོ་འཚམ་པ	མཐོ་འཚམ་པ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ARC-0026	ཐོན་བུ	ཐོམ་བུ	false	alternatives.sqlite	
-ARC-0027	དགུན་གདུང	དགུན་དུང	false	alternatives.sqlite	
-ARC-0028	དངོའ	དངོ	false	alternatives.sqlite	
-ARC-0029	དཔུང་དམྱྀག་བྱུང	དཔུང་དམིག་བྱུང	false	monlam_alt_spellings.csv	target corrected
-ARC-0030	དབའ་སྒལ	དབའ་རྒལ	false	monlam_alt_spellings.csv	
-ARC-0031	དབུ་རྨོག་བརྩན་བ	དབུ་རྨོག་བཙན་པ	false	monlam_alt_spellings.csv	
-ARC-0032	དབྱིག་པ	དབྱུག་པ	false	alternatives.sqlite	
-ARC-0033	དམིག་གུ	དམིག་བུ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0034	དམེའ	དམེ	false	alternatives.sqlite	
-ARC-0035	ནེའུ་ལྡངས	ནེའུ་ལྡང	false	monlam_alt_spellings.csv	
-ARC-0036	པ་ཆར	པ་ཅར	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0037	པན་ཆད	པན་ཅད	false	alternatives.sqlite	
-ARC-0038	ཕམ་འབབས	ཕམ་ཕབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0039	ཕེབ་རྡོབ	ཕེག་རྡོབ	false	alternatives.sqlite	
-ARC-0040	ཕྱམ་ཆད	ཕྱམ་ཕྱད	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0041	ཕྱི་མ་འཕྲེད	ཕྱི་མ་བྲེད	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0042	ཕྱུགས་ཕྱུང	ཕྱུགས་ཆུང	false	monlam_alt_spellings.csv	
-ARC-0043	བཀའ་འཆིད	བཀའ་མཆིད	false	monlam_alt_spellings.csv	
-ARC-0044	བཀའ་འཕྲིང	བཀའ་ཕྲིན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0045	བཀྱིས་པ	བཀྱིལ་བ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0046	བཀྲེས་སྔབ	བཀྲེས་རྔབ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0047	བཞམས	གཞམས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0048	བསྐྱོས་པ	སྐྱོས་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0049	བསྩགས	བསགས	false	alternatives.sqlite	
-ARC-0050	བླ་སྐྱེལ་བ	བླ་བསྐྱལ་བ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0051	མཁར་ལེན	མཁར་ལན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0052	མཚམས་བསྐུམས་པ	མཚམས་བསྐུམ་པ	false	monlam_alt_spellings.csv	
-ARC-0053	མོ་ཤམ	མོ་གཤམ	false	monlam_alt_spellings.csv	
-ARC-0054	མོང་རྟུལ	མོང་བརྟུལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0055	མྱེས་ཕོ	མེས་པོ	false	alternatives.sqlite	target corrected
-ARC-0056	ཙི་ཚུག	ཅི་ཙུག	false	alternatives.sqlite	
-ARC-0057	ཙུམ་པན	ཙུན་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0058	ཚད་མྱེད་པ	ཚད་མེད་པ	false	alternatives.sqlite	target corrected
-ARC-0059	ཚུན་ཚད	ཚུན་ཅད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0060	ཚེ་གུ	ཙི་གུ	false	alternatives.sqlite	
-ARC-0061	ཚེ་འདའས	ཚེ་འདའ	false	alternatives.sqlite	
-ARC-0062	ཝང་ལོང	ཝ་ལོང	false	alternatives.sqlite	
-ARC-0063	ཞང་ལོན་ཆེད་ཕོ	ཞང་བློན་ཆེན་པོ	false	alternatives.sqlite	target corrected
-ARC-0064	ཞང་སློ	ཞང་ལོན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0065	ཞལ་འཚུས	ཞལ་ཚུས	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0066	ཟད་མྱི་ཤེས་ཕའ	ཟད་མི་ཤེས་པ	false	alternatives.sqlite	target corrected
-ARC-0067	ཟའ་བོག	ཟ་འོག	false	alternatives.sqlite	
-ARC-0068	ཟས་བརྣོགས་པ	ཟས་རྣོག་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0069	འཁོར་ཟུག	ཁོར་ཟུག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0070	འགོག་ནན	མགོ་ནན	false	alternatives.sqlite	
-ARC-0071	འགྲོངས་གརྡངས་པ	འགྲོངས་གདངས་པ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0072	འཆུར་བ	འཇུར	true	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
-ARC-0073	འཇིག་རྟེནད	འཇིག་རྟེན	false	alternatives.sqlite	
-ARC-0074	འཇིང	མཇིང	true	monlam_alt_spellings.csv	also read as འཇིངས (alternatives.sqlite)
-ARC-0075	འཇུར་བ	འཇུར་མ	false	alternatives.sqlite	
-ARC-0076	འཐམས་མྱེད་པའ	འཐམས་མེད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0077	འཐེམས	ཐེམས	false	alternatives.sqlite	
-ARC-0078	འདའས་པ	འདས་པ	false	alternatives.sqlite	target corrected
-ARC-0079	འདུ་འཛིའ	འདུ་འཛི	false	alternatives.sqlite	
-ARC-0080	འདུན་ཙ	འདུན་ཁང	false	alternatives.sqlite	
-ARC-0081	འདྲའ་བ	འདྲ་བ	false	alternatives.sqlite	
-ARC-0082	འདྲོན་ཕོ	འདྲོན་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0083	འཔེལ་བ	འཕེལ་བ	false	alternatives.sqlite	target corrected
-ARC-0084	འཕྱད་པ	ཕྱད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0085	འཕྱེན་བཏང་བ	ཕྱེན་བཏང་བ	false	alternatives.sqlite	
-ARC-0086	འབྲུ་འབྲེལ	འབྲུ་འགྲེལ	false	alternatives.sqlite	
-ARC-0087	འབྲེང་པ	འབྲེང་བུ	false	alternatives.sqlite	
-ARC-0088	འཙལད	འཚལ	false	alternatives.sqlite	target corrected
-ARC-0089	འཚལད་མའ་འཚལ	འཚལ་མ་འཚལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0090	འཛུར་ཕ	འཛུར	false	alternatives.sqlite	
-ARC-0091	འཛེན་པོ	མཛན་པོ	false	alternatives.sqlite	
-ARC-0092	འཛེར	མཛེར	false	monlam_alt_spellings.csv	
-ARC-0093	འུང་ཏེང	འུང་ཏེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0094	འུང་སྟེ	འུང་ཏེ	true	alternatives.sqlite	source is also a modern word or Monlam headword; target is itself listed in archaic_words.yml
-ARC-0095	འུང་སྟེང	འུང་ཏེ	false	monlam_alt_spellings.csv	via འུང་སྟེ; target is itself listed in archaic_words.yml
-ARC-0096	འོ་བཟེ་པ	འོ་བཟེ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0097	འོ་བརྒྱལ་པ	འོ་རྒྱལ་པ	false	alternatives.sqlite	
-ARC-0098	འོག་པགས	འོག་པག	false	monlam_alt_spellings.csv	
-ARC-0099	ཡ་བོ	ཡ་པོ	false	alternatives.sqlite	
-ARC-0100	ཡ་ཟ་མ་ལུགས	ཡ་ཟ་མ་ལུག	false	alternatives.sqlite	
-ARC-0101	ཡི་ག་འཆུས་པ	ཡི་ག་འཆུ་བ	false	alternatives.sqlite	
-ARC-0102	ཡུལ་བཟུང	ཡུལ་གཟུང	true	alternatives.sqlite	also 'having seized the place'
-ARC-0103	ཡོལ་སྒོ	ཡོལ་གོ	false	alternatives.sqlite	
-ARC-0104	རལ་ག	རལ་གུ	false	alternatives.sqlite	
-ARC-0105	རལ་ཚོགས	རལ་ཅོག	false	alternatives.sqlite	
-ARC-0106	རེག་གཟིགས	རེག་ཟིག	false	alternatives.sqlite	
-ARC-0107	རྔན་ཅན	རྔན་ཆེན	true	monlam_alt_spellings.csv	also read as རྔན་ཆན (alternatives.sqlite)
-ARC-0108	རྔན་ཆན	རྔན་ཆེན	false	monlam_alt_spellings.csv	
-ARC-0109	རྔེ་ཆེན	རྔེ་ཅན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0110	རྣ་རུ	ན་རོ	false	monlam_alt_spellings.csv	
-ARC-0111	རྣིལ	རྙིལ	false	alternatives.sqlite	
-ARC-0112	རྨག་ཆད	རྨ་ག་ཆད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0113	རྨད་ཆད	རྨ་ག་ཆད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0114	རྨེག་གཏའ	རྨེག་བཏའ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0115	རྨེའུ	སྨེའུ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0116	རྨེའུ་ཟན	སྨེའུ་ཟན	false	alternatives.sqlite	
-ARC-0117	རྩེལ	སྩེལ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0119	ལྐུག	ལྐུགས	false	alternatives.sqlite	
-ARC-0120	ལྡང་ཀ་སྐ	ལྡང་སྐོ་སྐ	false	alternatives.sqlite	
-ARC-0121	སྐད་ཅ	སྐད་ཆ	false	alternatives.sqlite	
-ARC-0122	སྐུན་ཁར	སྐུན་མཁར	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0123	སྐུན་བུ	སྐུན་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0124	སྐྱ་བ	སྐྱ་བོ	true	alternatives.sqlite	source is also a modern word or Monlam headword
-ARC-0125	སྐྱི་བུངས	སྐྱི་བུང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0126	སྐྱོར་འབྱིན	དཀྱོར་འབྱིན	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0127	སྔོ་རྔད	སྔོ་ངད	false	alternatives.sqlite	
-ARC-0128	སྙེས་འབོལ	སྙེ་འབོལ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0129	སྟོངས་གཅོད	སྟོང་གཅོད	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0130	སྡུག་གུ	སྡུ་གུ	false	alternatives.sqlite	
-ARC-0131	སྣམ་ཕྱིས	སྣམ་ཕྱིང	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0132	སྤྱིལ་པོ	སྤྱིལ་བུ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0133	སྤྲལ་རིས	དཔྲལ་རིས	false	alternatives.sqlite	
-ARC-0134	སྦུན་མ	སྦུན་པ	false	alternatives.sqlite	
-ARC-0135	སྦེ་ཁ	སྦེ་ཀ	true	monlam_alt_spellings.csv	also read as སྦེ་ག (alternatives.sqlite); target is itself listed in archaic_words.yml
-ARC-0136	སྦེ་ག	སྦེ་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0137	སྨང་ཚེར	སྨང་ཙེར	false	alternatives.sqlite	
-ARC-0138	སྨིག་མ	སྨྱུག་མ	false	alternatives.sqlite	
-ARC-0139	སྨེག་པ	སྨྲེག་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0140	སྨེད་པ	རྨེད་པ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0141	སྨོད་འདྲིན	སྨོན་འདྲིན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0142	སྨོན་འགྲིན	སྨོན་འདྲིན	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0143	སྨྱག་ཀ	སྨྱན་ཀ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0144	སྨྱན་ཁ	སྨྱན་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0145	སྨྱན་ག	སྨྱན་ཀ	false	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
-ARC-0146	སྨྱི་གུ	སྨྱུ་གུ	true	monlam_alt_spellings.csv	also read as སྨྱུག་གུ (alternatives.sqlite)
-ARC-0147	སྨྱིག	སྨྱུག	true	monlam_alt_spellings.csv	also read as སྨྱུག་མ (monlam_alt_spellings.csv)
-ARC-0148	སྨྱིག་མ	སྨྱུག་མ	false	monlam_alt_spellings.csv	
-ARC-0149	སྨྱིན་མ	སྨིན་མ	false	alternatives.sqlite	
-ARC-0150	སྲེ་བོ	བསྲེ་བོ	false	alternatives.sqlite	
-ARC-0151	སྲེ་མོ	སྲེ་མོང	false	monlam_alt_spellings.csv	
-ARC-0152	སླ་ཙ	སླད་ཚ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0153	སླགས་པ	སླག་པ	false	alternatives.sqlite	
-ARC-0154	སློས	སླེས	false	monlam_alt_spellings.csv	
-ARC-0155	ཧྲུལ་བ	ཧྲུལ་པོ	false	alternatives.sqlite	target is itself listed in archaic_words.yml
-ARC-0156	ཨང་རས	ཨང་རག	false	alternatives.sqlite	target is itself listed in archaic_words.yml
+id	source	target	ambiguous	corpus	reference	note
+ARC-0001	ཀོར་ཙེ	ཀོར་ཚེ	true	12:10	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0002	ཀྱོ་ཏང	ཀྱོ་བ་ཏང	false	0:65	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0003	ཀྱོ་རང	ཀྱོ	false	0:545	alternatives.sqlite	
+ARC-0004	ཀླལ	གླལ	false	1:395	alternatives.sqlite	
+ARC-0005	ཁ་མྱེད	ཁ་མེད	false	0:344	alternatives.sqlite	
+ARC-0006	ཁ་འཛིནད	ཁ་འཛིན་པ	false	0:16	alternatives.sqlite	
+ARC-0007	ཁུམས	འཁུམས	false	140:526	monlam_alt_spellings.csv	
+ARC-0008	ཁྲལད་སྩང	ཁྲལ་སྩལ	false	0:0	alternatives.sqlite	
+ARC-0009	ཁྲི་མོན	ཁྲི་མུན	true	63:118	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0011	ག་ཕུར	ག་པུར	false	155:1552	alternatives.sqlite	
+ARC-0012	གཉའ་བོ	གཉའ་པོ	false	5:1	monlam_alt_spellings.csv	
+ARC-0013	གཏི་ལུམ	གཏུ་ལུམ	false	0:5	monlam_alt_spellings.csv	
+ARC-0014	གཏུ་ལུམ་པ	གཏུ་ལུམ	false	0:5	alternatives.sqlite	
+ARC-0015	གཐང་བ	གཐང	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0016	གཐོགས་པ	གཐོགས	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0017	གཞབས་པ	བཞགས་པ	false	0:31	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0018	གཡུང་པོ	གཡུང་བ	true	58:3	alternatives.sqlite	
+ARC-0020	ཅི་ཀ	ཅི་ག	false	6:555	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0021	ཅི་ཆིབ	ཅི་ཆབ	false	5:1	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0022	ཅོང་ཞུ	ཅོང་ཞི	false	0:236	monlam_alt_spellings.csv	
+ARC-0023	ཆག་ཙེ	ཆག་ཚེ	false	2:19	alternatives.sqlite	
+ARC-0024	ཐེན་ཅེར	ཐེན་ཆེར	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0025	ཐོ་འཚམ་པ	མཐོ་འཚམ་པ	true	39:28	alternatives.sqlite	source is also a modern word or Monlam headword
+ARC-0026	ཐོན་བུ	ཐོམ་བུ	true	14:1	alternatives.sqlite	
+ARC-0027	དགུན་གདུང	དགུན་དུང	false	0:1	alternatives.sqlite	
+ARC-0028	དངོའ	དངོ	false	0:223	alternatives.sqlite	
+ARC-0029	དཔུང་དམྱྀག་བྱུང	དཔུང་དམིག་བྱུང	false	0:0	monlam_alt_spellings.csv	target corrected
+ARC-0030	དབའ་སྒལ	དབའ་རྒལ	false	0:72	monlam_alt_spellings.csv	
+ARC-0031	དབུ་རྨོག་བརྩན་བ	དབུ་རྨོག་བཙན་པ	false	0:4	monlam_alt_spellings.csv	
+ARC-0032	དབྱིག་པ	དབྱུག་པ	false	670:3124	alternatives.sqlite	
+ARC-0033	དམིག་གུ	དམིག་བུ	false	1:8	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0034	དམེའ	དམེ	false	9:856	alternatives.sqlite	
+ARC-0035	ནེའུ་ལྡངས	ནེའུ་ལྡང	true	63:0	monlam_alt_spellings.csv	
+ARC-0036	པ་ཆར	པ་ཅར	true	298:7	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0037	པན་ཆད	ཕན་ཆད	false	2:2013	alternatives.sqlite	
+ARC-0038	ཕམ་འབབས	ཕམ་ཕབ	false	3:77	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0039	ཕེབ་རྡོབ	ཕེག་རྡོབ	false	10:194	alternatives.sqlite	
+ARC-0040	ཕྱམ་ཆད	ཕྱམ་ཕྱད	false	3:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0041	ཕྱི་མ་འཕྲེད	ཕྱི་མ་བྲེད	false	0:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0042	ཕྱུགས་ཕྱུང	ཕྱུགས་ཆུང	false	2:19	monlam_alt_spellings.csv	
+ARC-0043	བཀའ་འཆིད	བཀའ་མཆིད	false	2:408	monlam_alt_spellings.csv	
+ARC-0044	བཀའ་འཕྲིང	བཀའ་ཕྲིན	false	0:20	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0045	བཀྱིས་པ	བཀྱིལ་བ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0046	བཀྲེས་སྔབ	བཀྲེས་རྔབ	false	0:7	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0047	བཞམས	གཞམས	true	652:7	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0048	བསྐྱོས་པ	སྐྱོས་པ	true	13:3	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0049	བསྩགས	བསགས	false	496:20619	alternatives.sqlite	
+ARC-0050	བླ་སྐྱེལ་བ	བླ་བསྐྱལ་བ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0051	མཁར་ལེན	མཁར་ལན	true	108:73	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0052	མཚམས་བསྐུམས་པ	མཚམས་བསྐུམ་པ	false	0:0	monlam_alt_spellings.csv	
+ARC-0053	མོ་ཤམ	མོ་གཤམ	false	139:1107	monlam_alt_spellings.csv	
+ARC-0054	མོང་རྟུལ	མོང་བརྟུལ	true	22:4	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0055	མྱེས་ཕོ	མེས་པོ	false	0:444	alternatives.sqlite	target corrected
+ARC-0056	ཙི་ཚུག	ཅི་ཙུག	false	0:104	alternatives.sqlite	
+ARC-0057	ཙུམ་པན	ཙུན་པ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0058	ཚད་མྱེད་པ	ཚད་མེད་པ	false	1639:13403	alternatives.sqlite	target corrected
+ARC-0059	ཚུན་ཚད	ཚུན་ཆད	false	12:2865	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0060	ཚེ་གུ	ཙི་གུ	true	59:8	alternatives.sqlite	
+ARC-0061	ཚེ་འདའས	ཚེ་འདའ	false	0:21	alternatives.sqlite	
+ARC-0062	ཝང་ལོང	ཝ་ལོང	true	104:1	alternatives.sqlite	
+ARC-0063	ཞང་ལོན་ཆེད་ཕོ	ཞང་བློན་ཆེན་པོ	false	0:23	alternatives.sqlite	target corrected
+ARC-0064	ཞང་སློ	ཞང་ལོན	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0065	ཞལ་འཚུས	ཞལ་ཚུས	false	0:25	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0066	ཟད་མྱི་ཤེས་ཕའ	ཟད་མི་ཤེས་པ	false	0:437	alternatives.sqlite	target corrected
+ARC-0067	ཟའ་བོག	ཟ་འོག	false	0:964	alternatives.sqlite	
+ARC-0068	ཟས་བརྣོགས་པ	ཟས་རྣོག་པ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0069	འཁོར་ཟུག	ཁོར་ཟུག	false	1:33	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0070	འགོག་ནན	མགོ་ནན	false	0:9	alternatives.sqlite	
+ARC-0071	འགྲོངས་གརྡངས་པ	འགྲོངས་གདངས་པ	false	0:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0072	འཆུར་བ	འཇུར	true	3:547	monlam_alt_spellings.csv	source is also a modern word or Monlam headword
+ARC-0073	འཇིག་རྟེནད	འཇིག་རྟེན	false	0:141898	alternatives.sqlite	
+ARC-0074	འཇིང	མཇིང	true	227:305	monlam_alt_spellings.csv	also read as འཇིངས (alternatives.sqlite)
+ARC-0075	འཇུར་བ	འཇུར་མ	true	7:4	alternatives.sqlite	
+ARC-0076	འཐམས་མྱེད་པའ	འཐམས་མེད་པ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0077	འཐེམས	ཐེམས	false	23:1014	alternatives.sqlite	
+ARC-0078	འདའས་པ	འདས་པ	false	0:47362	alternatives.sqlite	target corrected
+ARC-0079	འདུ་འཛིའ	འདུ་འཛི	false	0:2110	alternatives.sqlite	
+ARC-0080	འདུན་ཙ	འདུན་ཁང	false	0:132	alternatives.sqlite	
+ARC-0081	འདྲའ་བ	འདྲ་བ	false	0:31345	alternatives.sqlite	
+ARC-0082	འདྲོན་ཕོ	འདྲོན་པོ	false	0:58	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0083	འཔེལ་བ	འཕེལ་བ	false	0:7261	alternatives.sqlite	target corrected
+ARC-0084	འཕྱད་པ	ཕྱད་པ	false	2:20	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0085	འཕྱེན་བཏང་བ	ཕྱེན་བཏང་བ	false	0:1	alternatives.sqlite	
+ARC-0086	འབྲུ་འབྲེལ	འབྲུ་འགྲེལ	false	8:53	alternatives.sqlite	
+ARC-0087	འབྲེང་པ	འབྲེང་བུ	true	23:25	alternatives.sqlite	
+ARC-0088	འཙལད	འཚལ	false	0:126428	alternatives.sqlite	target corrected
+ARC-0089	འཚལད་མའ་འཚལ	འཚལ་མ་འཚལ	false	0:39	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0090	འཛུར་ཕ	འཛུར	false	0:36	alternatives.sqlite	
+ARC-0091	འཛེན་པོ	མཛན་པོ	false	0:0	alternatives.sqlite	
+ARC-0092	འཛེར	མཛེར	true	736:365	monlam_alt_spellings.csv	
+ARC-0093	འུང་ཏེང	འུང་ཏེ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0094	འུང་སྟེ	འུང་ཏེ	true	0:0	alternatives.sqlite	source is also a modern word or Monlam headword; target is itself listed in archaic_words.yml
+ARC-0095	འུང་སྟེང	འུང་ཏེ	false	0:0	monlam_alt_spellings.csv	via འུང་སྟེ; target is itself listed in archaic_words.yml
+ARC-0096	འོ་བཟེ་པ	འོ་བཟེ	false	0:2	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0097	འོ་བརྒྱལ་པ	འོ་རྒྱལ་པ	false	0:0	alternatives.sqlite	
+ARC-0098	འོག་པགས	འོག་པག	false	15:184	monlam_alt_spellings.csv	
+ARC-0099	ཡ་བོ	ཡ་པོ	true	305:20	alternatives.sqlite	
+ARC-0100	ཡ་ཟ་མ་ལུགས	ཡ་ཟ་མ་ལུག	false	0:16	alternatives.sqlite	
+ARC-0101	ཡི་ག་འཆུས་པ	ཡི་ག་འཆུ་བ	true	169:1	alternatives.sqlite	
+ARC-0102	ཡུལ་བཟུང	ཡུལ་གཟུང	true	71:68	alternatives.sqlite	also 'having seized the place'
+ARC-0103	ཡོལ་སྒོ	ཡོལ་གོ	false	1:92	alternatives.sqlite	
+ARC-0104	རལ་ག	རལ་གུ	true	156:60	alternatives.sqlite	
+ARC-0105	རལ་ཚོགས	རལ་ཅོག	false	5:2	alternatives.sqlite	
+ARC-0106	རེག་གཟིགས	རེག་ཟིག	false	0:42	alternatives.sqlite	
+ARC-0107	རྔན་ཅན	རྔན་ཆེན	true	26:14	monlam_alt_spellings.csv	also read as རྔན་ཆན (alternatives.sqlite)
+ARC-0108	རྔན་ཆན	རྔན་ཆེན	false	3:14	monlam_alt_spellings.csv	
+ARC-0109	རྔེ་ཆེན	རྔེ་ཅན	false	0:2	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0111	རྣིལ	རྙིལ	false	24:356	alternatives.sqlite	
+ARC-0112	རྨག་ཆད	རྨ་ག་ཆད	false	2:6	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0113	རྨད་ཆད	རྨ་ག་ཆད	false	1:6	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0114	རྨེག་གཏའ	རྨེག་བཏའ	false	0:1	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0115	རྨེའུ	སྨེའུ	true	60:2	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0116	རྨེའུ་ཟན	སྨེའུ་ཟན	false	0:0	alternatives.sqlite	
+ARC-0117	རྩེལ	སྩེལ	false	7:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0119	ལྐུག	ལྐུགས	false	301:2825	alternatives.sqlite	
+ARC-0120	ལྡང་ཀ་སྐ	ལྡང་སྐོ་སྐ	false	0:4	alternatives.sqlite	
+ARC-0121	སྐད་ཅ	སྐད་ཆ	false	3:1193	alternatives.sqlite	
+ARC-0122	སྐུན་ཁར	སྐུན་མཁར	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0123	སྐུན་བུ	སྐུན་པོ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0124	སྐྱ་བ	སྐྱ་བོ	true	359:535	alternatives.sqlite	source is also a modern word or Monlam headword
+ARC-0125	སྐྱི་བུངས	སྐྱི་བུང	false	0:87	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0126	སྐྱོར་འབྱིན	དཀྱོར་འབྱིན	true	22:2	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0127	སྔོ་རྔད	སྔོ་ངད	true	30:24	alternatives.sqlite	
+ARC-0128	སྙེས་འབོལ	སྙེ་འབོལ	false	1:1	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0129	སྟོངས་གཅོད	སྟོང་གཅོད	false	0:1	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0130	སྡུག་གུ	སྡུ་གུ	true	130:118	alternatives.sqlite	
+ARC-0131	སྣམ་ཕྱིས	སྣམ་ཕྱིང	true	17:8	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0132	སྤྱིལ་པོ	སྤྱིལ་བུ	true	196:217	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0133	སྤྲལ་རིས	དཔྲལ་རིས	false	0:12	alternatives.sqlite	
+ARC-0134	སྦུན་མ	སྦུན་པ	false	11:139	alternatives.sqlite	
+ARC-0135	སྦེ་ཁ	སྦེ་ཀ	true	0:0	monlam_alt_spellings.csv	also read as སྦེ་ག (alternatives.sqlite); target is itself listed in archaic_words.yml
+ARC-0136	སྦེ་ག	སྦེ་ཀ	false	1:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0137	སྨང་ཚེར	སྨང་ཙེར	true	16:4	alternatives.sqlite	
+ARC-0138	སྨིག་མ	སྨྱུག་མ	false	30:333	alternatives.sqlite	
+ARC-0139	སྨེག་པ	སྨྲེག་པ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0140	སྨེད་པ	རྨེད་པ	false	1:156	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0141	སྨོད་འདྲིན	སྨོན་འདྲིན	false	1:6	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0142	སྨོན་འགྲིན	སྨོན་འདྲིན	true	7:6	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0143	སྨྱག་ཀ	སྨྱན་ཀ	false	0:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0144	སྨྱན་ཁ	སྨྱན་ཀ	false	2:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0145	སྨྱན་ག	སྨྱན་ཀ	false	0:0	monlam_alt_spellings.csv	target is itself listed in archaic_words.yml
+ARC-0146	སྨྱི་གུ	སྨྱུ་གུ	true	1:175	monlam_alt_spellings.csv	also read as སྨྱུག་གུ (alternatives.sqlite)
+ARC-0147	སྨྱིག	སྨྱུག	true	1005:1172	monlam_alt_spellings.csv	also read as སྨྱུག་མ (monlam_alt_spellings.csv)
+ARC-0148	སྨྱིག་མ	སྨྱུག་མ	true	198:333	monlam_alt_spellings.csv	
+ARC-0149	སྨྱིན་མ	སྨིན་མ	false	5:1814	alternatives.sqlite	
+ARC-0150	སྲེ་བོ	བསྲེ་བོ	true	37:1	alternatives.sqlite	
+ARC-0151	སྲེ་མོ	སྲེ་མོང	true	103:182	monlam_alt_spellings.csv	
+ARC-0152	སླ་ཙ	སླད་ཚ	false	2:0	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0153	སླགས་པ	སླག་པ	false	1:162	alternatives.sqlite	
+ARC-0154	སློས	སླེས	true	68:18	monlam_alt_spellings.csv	
+ARC-0155	ཧྲུལ་བ	ཧྲུལ་པོ	false	4:51	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0156	ཨང་རས	ཨང་རག	false	0:76	alternatives.sqlite	target is itself listed in archaic_words.yml
+ARC-0157	སོས་གདལ	སོས་དལ	false	0:156	Monlam dictionary, བརྡ་རྙིང	
+ARC-0158	ཀུ་དོག	གུ་དོག	false	0:37	Monlam dictionary, བརྡ་རྙིང	
+ARC-0159	ཀུགས་པ	ཁུགས་པ	false	0:85	Monlam dictionary, བརྡ་རྙིང	
+ARC-0160	ཀེའུ་ཙང	ཀེའུ་ཚང	false	0:213	Monlam dictionary, བརྡ་རྙིང	
+ARC-0161	ཀོར་ཀོར་པོར	འཁོར་འཁོར་པོར	true	8:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0162	ཁ་སྦོན	ཁ་སྤོན	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0163	ཁར་པོར	འཁར་ཕོར	false	0:13	Monlam dictionary, བརྡ་རྙིང	
+ARC-0164	གཆན་ཟན	གཅན་གཟན	false	0:2191	Monlam dictionary, བརྡ་རྙིང	
+ARC-0165	གཆམ་པུ	གཅམ་བུ	false	0:78	Monlam dictionary, བརྡ་རྙིང	
+ARC-0166	གཆིག་གྱང	གཅིག་རྐྱང	false	0:23	Monlam dictionary, བརྡ་རྙིང	
+ARC-0167	གཆོད་དབྱོང་གི་རྀང་ལུགས	གཅོད་དཔྱོང་གི་རིང་ལུགས	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0168	གཉི་གཟེར	ཉི་ཟེར	false	0:1335	Monlam dictionary, བརྡ་རྙིང	
+ARC-0169	གཉི་མ	ཉི་མ	true	2:34902	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0170	གཉི་ཟེར	ཉི་ཟེར	false	0:1335	Monlam dictionary, བརྡ་རྙིང	
+ARC-0171	གཐུམ	འཐུམ	false	0:128	Monlam dictionary, བརྡ་རྙིང	
+ARC-0172	གཐོས	ཐོས	false	0:85231	Monlam dictionary, བརྡ་རྙིང	
+ARC-0173	གྱ་དོ	གྱ་ཐོ	true	3:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0174	གླག་པ	ལྟག་པ	true	10:336	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0175	ཆོ་བོ	ཇོ་བོ	true	1:3107	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0176	ཆོག་རོ	ཅོག་རོ	false	0:144	Monlam dictionary, བརྡ་རྙིང	
+ARC-0177	ཆོད་པན	ཅོད་པན	false	0:7015	Monlam dictionary, བརྡ་རྙིང	
+ARC-0178	ཉི་གཟེར	ཉི་ཟེར	false	0:1335	Monlam dictionary, བརྡ་རྙིང	
+ARC-0179	ཐེ་ཙོམ	ཐེ་ཚོམ	false	1345:19804	Monlam dictionary, བརྡ་རྙིང	
+ARC-0180	དཀོན་ཅོག་འབྱུང་གནས	དཀོན་མཆོག་འབྱུང་གནས	false	1:180	Monlam dictionary, བརྡ་རྙིང	
+ARC-0181	དགུན་སླ་ཐ་ཅུངས	དགུན་ཟླ་ཐ་ཆུང	false	0:39	Monlam dictionary, བརྡ་རྙིང	
+ARC-0182	དགུན་སླ་འབྲིང་པོ	དགུན་ཟླ་འབྲིང་པོ	false	0:71	Monlam dictionary, བརྡ་རྙིང	
+ARC-0183	དགུན་སླ་ར་བའ	དགུན་ཟླ་ར་བ	false	0:68	Monlam dictionary, བརྡ་རྙིང	
+ARC-0184	དངན་པ	ངན་པ	true	1:11206	Monlam dictionary, བརྡ་རྙིང	
+ARC-0185	དཔུང་པོ	ཕུང་པོ	true	1:53527	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0186	དཔུང་པོན	དཔུང་དཔོན	false	0:2	Monlam dictionary, བརྡ་རྙིང	
+ARC-0187	དཔེ་ཅ	དཔེ་ཆ	false	0:875	Monlam dictionary, བརྡ་རྙིང	
+ARC-0188	དཔྱ་བ	འཕྱ་བ	true	12:573	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0189	དཔྱས་པ	འཕྱས་པ	true	123:16	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0190	དབྱར་སླ	དབྱར་ཟླ	false	0:872	Monlam dictionary, བརྡ་རྙིང	
+ARC-0191	དབྱར་སླ་ཐ་ཅུངས	དབྱར་ཟླ་ཐ་ཆུང	false	0:33	Monlam dictionary, བརྡ་རྙིང	
+ARC-0192	ནམ་ཀ	ནམ་མཁའ	false	7525:67995	Monlam dictionary, བརྡ་རྙིང	
+ARC-0193	པངས	ཕངས	true	1:1267	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0194	པད་ཚེ	ཕད་ཚེ	true	3:5	Monlam dictionary, བརྡ་རྙིང	
+ARC-0195	པན་ཙུན	ཕན་ཚུན	false	0:14647	Monlam dictionary, བརྡ་རྙིང	
+ARC-0196	ཕར་ཆེར་ཚུར་ཆེར	ཕར་ཅེར་ཚུར་ཅེར	false	0:4	Monlam dictionary, བརྡ་རྙིང	
+ARC-0197	བཀའ་ཅད	བཀའ་ཆད	false	0:374	Monlam dictionary, བརྡ་རྙིང	
+ARC-0198	བཀའ་ཏང	བཀའ་ཐང	false	0:135	Monlam dictionary, བརྡ་རྙིང	
+ARC-0199	བཏོལ	བརྟོལ	false	11:1040	Monlam dictionary, བརྡ་རྙིང	
+ARC-0200	བརྩོག་པ	བཙོག་པ	true	0:164	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0201	མཁར་གསིལ	འཁར་གསིལ	false	38:287	Monlam dictionary, བརྡ་རྙིང	
+ARC-0202	མཇལད་སྩོངས	མཇལ་ཚོང	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0203	ཙ་བོ	ཚ་བོ	true	3:658	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0204	ཙ་བོ་ཚོ	ཚ་བོ་ཚོ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0205	ཙ་མོ	ཚ་མོ	true	8:232	Monlam dictionary, བརྡ་རྙིང	
+ARC-0206	ཙངས	ཚངས	true	3:38481	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0207	ཙིག་མ	ཚིག་མ	true	6:1247	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0208	ཙིག་རྩུབ	ཚིག་རྩུབ	false	1:2324	Monlam dictionary, བརྡ་རྙིང	
+ARC-0209	ཙིས	རྩིས	true	22:11278	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0210	ཙུགས	ཚུགས	false	125:10914	Monlam dictionary, བརྡ་རྙིང	
+ARC-0211	ཙུལ་ཁྲིམས	ཚུལ་ཁྲིམས	false	0:52223	Monlam dictionary, བརྡ་རྙིང	
+ARC-0212	ཙུལ་བཞིན	ཚུལ་བཞིན	false	0:10763	Monlam dictionary, བརྡ་རྙིང	
+ARC-0213	ཙེ་ཏར	ཚེ་ཐར	false	0:246	Monlam dictionary, བརྡ་རྙིང	
+ARC-0214	ཙོད	ཚོད	true	11:14789	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0215	ཚ་བོ་ཙོ	ཚ་བོ་ཚོ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0216	ཚབ་སྲིད་མཛད་པ	ཆབ་སྲིད་མཛད་པ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0217	ཚམ་ན	ཙམ་ན	true	2:5857	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0218	ཚམ་ཞིག	ཙམ་ཞིག	false	0:6992	Monlam dictionary, བརྡ་རྙིང	
+ARC-0219	ཚལ་བརྒྱགས	འཚལ་བརྒྱགས	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0220	ཚས་མ	བཙས་མ	true	7:271	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0221	ཚུན་ཅད	ཚུན་ཆད	false	77:2865	Monlam dictionary, བརྡ་རྙིང	
+ARC-0222	ཚུལ་ཀྲིམས	ཚུལ་ཁྲིམས	false	0:52223	Monlam dictionary, བརྡ་རྙིང	
+ARC-0223	ཚེ་གུར	ཙེ་གུར	true	24:1	Monlam dictionary, བརྡ་རྙིང	
+ARC-0224	ཚེར་གཟུང	ཚེར་ཟུངས	true	1:7	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0225	ཚེར་ས	འཚེར་ས	true	2:14	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0226	ཞག་ཙི	ཞག་ཚི	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0227	ཞལ་ཅེ་པོ	ཞལ་ཆེ་པོ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0228	ཞལ་ཙུས	ཞལ་ཚུས	false	0:25	Monlam dictionary, བརྡ་རྙིང	
+ARC-0229	ཞུག	བཞུགས	true	331:95742	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0230	ཞུབ་ཅེན	ཞུབ་ཆེན	false	1:39	Monlam dictionary, བརྡ་རྙིང	
+ARC-0231	ཟ་གུར་གྱུར་པ	ཟ་ཁུར་གྱུར་པ	true	3:1	Monlam dictionary, བརྡ་རྙིང	
+ARC-0232	ཟུབས་པ	སུབས་པ	false	0:10	Monlam dictionary, བརྡ་རྙིང	
+ARC-0233	འཀོརད་ཕ	འཁོར་པ	false	0:1738	Monlam dictionary, བརྡ་རྙིང	
+ARC-0234	འཁོརད་ཕ	འཁོར་པ	false	0:1738	Monlam dictionary, བརྡ་རྙིང	
+ARC-0235	འཅིག་ཆར	ཅིག་ཅར	false	0:5886	Monlam dictionary, བརྡ་རྙིང	
+ARC-0236	འཇལ་ལྡུམ	འཇལ་དུམ	false	0:9	Monlam dictionary, བརྡ་རྙིང	
+ARC-0237	འཇིག་ཏེན	འཇིག་རྟེན	false	1:141898	Monlam dictionary, བརྡ་རྙིང	
+ARC-0238	འཇེ	མཇེ	true	2:33	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0239	འཏུལ་མང	འདུལ་མང	false	0:2	Monlam dictionary, བརྡ་རྙིང	
+ARC-0240	འདུ་ཕོ་ཆེ	འདུ་པོ་ཆེ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0241	འདོད་ཅགས	འདོད་ཆགས	false	0:43931	Monlam dictionary, བརྡ་རྙིང	
+ARC-0242	འཔུལ	ཕུལ	false	0:40758	Monlam dictionary, བརྡ་རྙིང	
+ARC-0243	འཔྱི	ཕྱི	false	0:143049	Monlam dictionary, བརྡ་རྙིང	
+ARC-0244	འཔྲུལད་ཕ	འཕྲུལ་པ	false	0:1963	Monlam dictionary, བརྡ་རྙིང	
+ARC-0245	འཕར་ཕྱོགས	ཕར་ཕྱོགས	false	1:32	Monlam dictionary, བརྡ་རྙིང	
+ARC-0246	འཕོན་གཡོག	དཔོན་གཡོག	false	0:419	Monlam dictionary, བརྡ་རྙིང	
+ARC-0247	འབབ་ཕ	འབབ་པ	false	0:3760	Monlam dictionary, བརྡ་རྙིང	
+ARC-0248	འབོནད་རྒྱལ	དབོན་རྒྱལ	false	0:5	Monlam dictionary, བརྡ་རྙིང	
+ARC-0249	འབྱིས་པ	བྱིས་པ	false	0:9435	Monlam dictionary, བརྡ་རྙིང	
+ARC-0250	འཛའ་པོ	མཛའ་བོ	false	0:1156	Monlam dictionary, བརྡ་རྙིང	
+ARC-0251	འཛའ་མོ	མཛའ་མོ	false	3:174	Monlam dictionary, བརྡ་རྙིང	
+ARC-0252	འརུམ	རུམ	false	0:2985	Monlam dictionary, བརྡ་རྙིང	
+ARC-0253	འལུག	ལུག	false	0:7324	Monlam dictionary, བརྡ་རྙིང	
+ARC-0254	འསྤྲུལད	འཕྲུལ	false	0:66380	Monlam dictionary, བརྡ་རྙིང	
+ARC-0255	འསྤྲུལད་བའ	འཕྲུལ་བ	false	0:422	Monlam dictionary, བརྡ་རྙིང	
+ARC-0256	འོག་ཐུ	འོག་ཏུ	true	0:21812	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0257	འོད་གཟེར	འོད་ཟེར	false	232:54869	Monlam dictionary, བརྡ་རྙིང	
+ARC-0258	འོད་མའི་ཙལ	འོད་མའི་ཚལ	false	0:708	Monlam dictionary, བརྡ་རྙིང	
+ARC-0259	ཡ་བཙན་ཅན	ཡ་མཚན་ཅན	false	0:351	Monlam dictionary, བརྡ་རྙིང	
+ARC-0260	ཡན་ཅད	ཡན་ཆད	false	75:7018	Monlam dictionary, བརྡ་རྙིང	
+ARC-0261	ཡན་ཅད་དུ	ཡན་ཆད་དུ	false	4:856	Monlam dictionary, བརྡ་རྙིང	
+ARC-0262	ཡན་འཇད	ཡན་ཆད	false	0:7018	Monlam dictionary, བརྡ་རྙིང	
+ARC-0263	ཡིག་ཙང	ཡིག་ཚང	true	1:110	Monlam dictionary, བརྡ་རྙིང	
+ARC-0264	ཡིག་ཙང་པ	ཡིག་ཚང་པ	true	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0265	ཡུལ་པོན	ཡུལ་དཔོན	false	0:49	Monlam dictionary, བརྡ་རྙིང	
+ARC-0266	ཡུལ་ཙན	ཡུལ་བཙན	false	0:13	Monlam dictionary, བརྡ་རྙིང	
+ARC-0267	ཡོན་ཏུ་དབུལ་བ	ཡོན་ཏུ་འབུལ་བ	false	0:0	Monlam dictionary, བརྡ་རྙིང	
+ARC-0268	ར་ཉེ	ར་མཉེ	true	16:83	Monlam dictionary, བརྡ་རྙིང	also other words in BoCorpus
+ARC-0269	རིན་ཅེན	རིན་ཆེན	false	164:58688	Monlam dictionary, བརྡ་རྙིང	
+ARC-0270	རིན་ཅེན་ཏོག	རིན་ཆེན་ཏོག	false	1:327	Monlam dictionary, བརྡ་རྙིང	
+ARC-0271	རིན་པོ་ཅེ	རིན་པོ་ཆེ	false	7:59809	Monlam dictionary, བརྡ་རྙིང	
+ARC-0272	རུ་ཅུང	རུ་ཆུང	true	12:16	Monlam dictionary, བརྡ་རྙིང	
+ARC-0273	རུ་པོན	རུ་དཔོན	false	0:29	Monlam dictionary, བརྡ་རྙིང	
+ARC-0274	རུ་ཙོགས	རུ་ཚོགས	false	0:50	Monlam dictionary, བརྡ་རྙིང	
+ARC-0275	རྐང་ཕའ	རྐང་པ	false	0:20881	Monlam dictionary, བརྡ་རྙིང	
+ARC-0276	རྒོངས་མོ	དགོང་མོ	false	0:392	Monlam dictionary, བརྡ་རྙིང	
+ARC-0277	ཤ་ཀོན	ཤ་ཁོན	false	0:78	Monlam dictionary, བརྡ་རྙིང	
+ARC-0278	སྙན་དངགས	སྙན་ངག	true	592:647	Monlam dictionary, བརྡ་རྙིང	
+ARC-0279	སྙོན་མོངས	ཉོན་མོངས	true	2:90015	Monlam dictionary, བརྡ་རྙིང	

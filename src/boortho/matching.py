@@ -71,7 +71,7 @@ class Matcher:
     source, the later entry wins. An entry whose id is in `disabled` is left
     out, as if its lexicon did not have it.
 
-    An entry whose source and target both end in a vowel is also recognized with
+    An entry whose source and target both end in a vowel (or in a silent འ) is also recognized with
     a particle attached (ཕུང་བོ → ཕུང་པོ, so ཕུང་བོའི → ཕུང་པོའི), unless an entry
     for that very form says otherwise.
     """
@@ -95,7 +95,7 @@ class Matcher:
                 attached = replace(
                     entry,
                     source=entry.source + particle,
-                    target=entry.target + particle,
+                    target=_open_form(entry.target) + particle,
                 )
                 self._entries.setdefault((*key[:-1], key[-1] + particle), attached)
         lengths: dict[str, set[int]] = {}
@@ -155,9 +155,15 @@ def _attachable(key: tuple[str, ...], entry: Entry) -> tuple[str, ...]:
     """The particles `entry` is also recognized with."""
     target = canonicalize(entry.target)
     start, end = tokenize(target)[-1]
-    if not is_open(key[-1]) or not is_open(target[start:end]):
+    if not is_open(key[-1]) or not is_open(_open_form(target[start:end])):
         return ()
     return ATTACHED if len(key) == 1 else ATTACHED + ATTACHED_TO_LONG_FORMS
+
+
+def _open_form(form: str) -> str:
+    """`form` as a particle is attached to it: without the final འ that only marks
+    where its vowel is (ནམ་མཁའ, ནམ་མཁའི)."""
+    return form.removesuffix("འ")
 
 
 def segmenter_provider(

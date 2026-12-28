@@ -1,4 +1,5 @@
-# Set expressions the particle pass never touches, whatever their particle looks like.
+# Set expressions the particle pass never touches, whatever their particle looks like,
+# and that a lexicon entry never cuts in two (ཆེན་ཕོ in སྨན་ཆེན་ཕོ་བྲང).
 ཤིན་ཏུ
 ཀུན་ཏུ
 རྟག་ཏུ
@@ -9,3 +10,9 @@
 ཅིག་གེར
 ཞིག་གེར
 ཤིག་གེར
+བར་དོ
+ཕོ་བྲང
+ཕོ་མོ
+ཕོ་ཉ
+རོལ་ཏུ་ཕྱིན
+བརླབས་ཏུ་གསོལ

@@ -24,14 +24,16 @@ it finds them. That breaks correct words:
 can start with and the endings it takes (`boortho/syllables.py`). It is about
 form only: it does not say that a syllable is a word.
 
-Run over the Derge Kangyur, 25 million syllables of classical text, the rules
-make about 400 changes. Many are real corrections (གསོལད → གསོལ).
+Sanskrit is the exception: it has syllables that classical Tibetan cannot write,
+and that must stay. So most rules also keep out of a passage in Sanskrit, that is,
+within three syllables of a sign or stack that no Tibetan word has (བཛྲ་དུནྟེ).
+On BoCorpus this removed most of the wrong changes: [corpus.md](../corpus.md).
 
 ## Consequences
 
 - A wrong spelling that is also a possible syllable is left alone. Such words go
   in `lexicons/old_tibetan.tsv` (སྩོགས → སོགས).
 - When Sanskrit is as likely as Old Tibetan (ཀྲྀ, སྠ), the change is only
-  suggested.
+  suggested, and ྀ after ར or ལ only in a text that also writes a plain i that way.
 - Merged སྟེ needs to know if the word ends in ས. The word list `final-sa` says so.
 - Each habit is a change of its own: མྱྀང → མྱིང → མིང is two records.

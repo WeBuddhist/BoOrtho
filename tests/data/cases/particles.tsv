@@ -3,16 +3,32 @@ particle	འོག་དུ་	འོག་ཏུ་	works	ladon after ག
 particle	བྱས་ཅིང་	བྱས་ཤིང་	works	converb after ས
 particle	བདག་གྱི་	བདག་གི་	works	genitive after ག
 particle	སངས་རྒྱས་གྱི་	སངས་རྒྱས་ཀྱི་	works	genitive after ས
-particle	རྒྱལ་པོ་ཀྱི་	རྒྱལ་པོ་ཡི་	works	genitive after a vowel
-particle	དེ་གི་	དེ་ཡི་	works	genitive after a vowel
-particle	རྒྱལ་པོ་ཀྱིས་བྱས་	རྒྱལ་པོ་ཡིས་བྱས་	works	agentive after a vowel
+particle	རྒྱལ་པོ་ཀྱི་	རྒྱལ་པོ་ཀྱི་	works	genitive after a vowel: only suggested
+particle	དེ་གི་	དེ་གི་	works	genitive after a vowel: only suggested
+particle	རྒྱལ་པོ་ཀྱིས་བྱས་	རྒྱལ་པོ་ཀྱིས་བྱས་	works	agentive after a vowel: only suggested
 particle	བྱས་གྱང་	བྱས་ཀྱང་	works	གྱང after ས
 particle	ཡིན་གྱང་	ཡིན་ཡང་	works	གྱང after ན
 particle	གྱང་ལ་	གྱང་ལ་	works	གྱང 'wall' is a noun
 particle	བྱེད་ཏེ་	བྱེད་ཏེ་	works	དེ is only suggested: below 95% agreement in the corpus
 particle	ཐུབ་ཞེས་	ཐུབ་ཞེས་	works	ཅེས is only suggested: below 95% agreement in the corpus
-particle	ཁྱི་གི་ཁང་པ།	ཁྱི་ཡི་ཁང་པ།	works	genitive after a vowel sign
+particle	ཁྱི་གི་ཁང་པ།	ཁྱི་གི་ཁང་པ།	works	genitive after a vowel sign: only suggested
 particle	བླ་མ་གི་	བླ་མ་གི་	works	no rule after an open syllable with no vowel sign
 particle	དེ་གྱང་	དེ་ཡང་	works	གྱང after a demonstrative
 particle	རྡོ་གྱང་	རྡོ་གྱང་	works	གྱང 'wall' after a noun
 particle	དཔེ་དེབ་དེ་ལེགས་	དཔེ་དེབ་དེ་ལེགས་	works	དེ 'that' after a noun, tagged as a particle
+particle	འཛིན་ཏམ།	འཛིན་ཏམ།	works	ཏམ after ན is the trace of a da-drag
+particle	ཕྱིན་ནས་དུ་༄༅། །མ་	ཕྱིན་ནས་དུ་༄༅། །མ་	works	a page is turned in the middle of དུ་མ
+particle	ཆོས་དུ་དང་ལྡན་	ཆོས་དུ་དང་ལྡན་	works	དུ "how many"
+particle	ཡུམ་ཅིག་མ་	ཡུམ་ཅིག་མ་	works	ཅིག "one"
+particle	སྐྱེད་ཤིང་གི་	སྐྱེད་ཤིང་གི་	works	ཤིང "tree"
+particle	སྙིང་ཏིག་ཡང་ཟབ་	སྙིང་ཏིག་ཡང་ཟབ་	works	ཡང "again"
+particle	ཐམས་ཅད་ཞིག་ཅིང་	ཐམས་ཅད་ཞིག་ཅིང་	works	ཞིག "destroyed"
+particle	ཟེར་ནའང་གྱིས་ལ་ཐོང་	ཟེར་ནའང་གྱིས་ལ་ཐོང་	works	གྱིས "do!"
+particle	བར་དོ།	བར་དོ།	works	a word, not བར and a final particle
+particle	བསམ་སྟེ་	བསམ་སྟེ་	works	connective after མ
+particle	བསམ་ཏེ་	བསམ་སྟེ་	works	connective after མ
+particle	༄༅། །རོལ་ཏུ་ཕྱིན་པ་	༄༅། །རོལ་ཏུ་ཕྱིན་པ་	works	the end of ཕ་རོལ་ཏུ་ཕྱིན་པ on a new page
+particle	གཅིག་དུ་བྲལ་	གཅིག་དུ་བྲལ་	works	"free of one and many"
+particle	བྱིན་གྱིས་བརླབས་ཏུ་གསོལ།	བྱིན་གྱིས་བརླབས་ཏུ་གསོལ།	works	a set expression
+particle	ཆོས་སྐྱོང་གྱིས་ཤིག༔	ཆོས་སྐྱོང་གྱིས་ཤིག༔	works	གྱིས "do!", before a terma shad
+particle	སྐྱེད་ཤིང་ལྕང་མ་	སྐྱེད་ཤིང་ལྕང་མ་	works	ཤིང "tree"

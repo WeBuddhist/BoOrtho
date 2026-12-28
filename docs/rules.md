@@ -28,7 +28,7 @@ a persistent id. `record.rule_id` in the change log gives the id;
 
 Write abbreviations (bskungs yig) out in full.
 
-Lexicon: [`abbreviation.tsv`](../src/boortho/lexicons/abbreviation.tsv), 337 entries, 8 of them only suggestions. The file gives each entry's id, forms, source and notes.
+Lexicon: [`abbreviation.tsv`](../src/boortho/lexicons/abbreviation.tsv), 337 entries, 16 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
 
 ## `old-tibetan`
 
@@ -36,8 +36,8 @@ Write Old Tibetan spellings the classical way.
 
 | Id | Rule | Example | Status | Source | Note |
 | --- | --- | --- | --- | --- | --- |
+| `OLD-GIGU-VOCALIC` | reversed gigu after a lone ར or ལ, or a lone stack with one: ྀ → ི | རྀ → རི | suggestion |  | It may be the Sanskrit vowel r or l, as in ཀྲྀ་ཏ. Only in a text that has a ྀ which can only be an i. |
 | `OLD-GIGU` | reversed gigu ྀ → ི | པའྀ → པའི | active | botok, normalize_old_tib | Not in a syllable with Sanskrit letters. |
-| `OLD-GIGU-VOCALIC` | reversed gigu after a lone ར or ལ, or a lone stack with one: ྀ → ི | རྀ → རི | suggestion |  | It may be the Sanskrit vowel r or l, as in ཀྲྀ་ཏ. |
 | `OLD-MYA` | མྱ before ི or ེ → མ | མྱི → མི | active | botok, normalize_old_tib |  |
 | `OLD-PYA` | པྱ at the start of a syllable → ཕྱ | པྱག → ཕྱག | active | botok, normalize_old_tib | དཔྱིད is classical and stays. |
 | `OLD-ASP-PREFIX` | aspirated letter after མ or འ, unaspirated after ད, ག or བ | འཙལ → འཚལ | active | botok, normalize_old_tib |  |
@@ -51,25 +51,34 @@ Write Old Tibetan spellings the classical way.
 | `OLD-SPLIT-SU` | merged སུ | དུསུ → དུས་སུ | active | botok, normalize_old_tib |  |
 | `OLD-SPLIT-O` | merged final particle | བཀུམོ → བཀུམ་མོ | active | botok, normalize_old_tib |  |
 
-Lexicon: [`old_tibetan.tsv`](../src/boortho/lexicons/old_tibetan.tsv), 37 entries, 9 of them only suggestions. The file gives each entry's id, forms, source and notes.
+Lexicon: [`old_tibetan.tsv`](../src/boortho/lexicons/old_tibetan.tsv), 37 entries, 9 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
 
 ## `archaic`
 
 Replace archaic words by their modern form.
 
-Lexicon: [`archaic.tsv`](../src/boortho/lexicons/archaic.tsv), 155 entries, 10 of them only suggestions. The file gives each entry's id, forms, source and notes.
+Lexicon: [`archaic.tsv`](../src/boortho/lexicons/archaic.tsv), 275 entries, 73 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
 
 Retired:
 
 | Id | Rule | Why |
 | --- | --- | --- |
 | `ARC-0118` | ལོ་ཐོ → ལི་ཐོ | ལོ་ཐོ 'calendar' is a word of its own |
+| `ARC-0010` | ག་དག → ག་ཐག | ག་དག is a word of its own |
+| `ARC-0019` | གསག → གསེག | གསག "to accumulate" is a word of its own |
+| `ARC-0110` | རྣ་རུ → ན་རོ | རྣ་རུ "horn" is a word of its own |
 
 ## `variant-spelling`
 
 Replace a variant spelling by the familiar one.
 
-Lexicon: [`variant_spelling.tsv`](../src/boortho/lexicons/variant_spelling.tsv), 1055 entries, 65 of them only suggestions. The file gives each entry's id, forms, source and notes.
+Lexicon: [`variant_spelling.tsv`](../src/boortho/lexicons/variant_spelling.tsv), 1054 entries, 325 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
+
+Retired:
+
+| Id | Rule | Why |
+| --- | --- | --- |
+| `VAR-0880` | སོས་དལ → སོས་གདལ | backwards: སོས་གདལ is the archaic form (Monlam) and never occurs in BoCorpus; see ARC-0157 |
 
 ## `particle`
 
@@ -80,16 +89,18 @@ Give a particle the form the syllable before it calls for.
 | `PAR-GEN-GI` | genitive: after ག ང, ཀྱི གྱི → གི | -ག་ཀྱི → -ག་གི | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-GEN-KYI` | genitive: after ས ད བ, གི གྱི → ཀྱི | -ས་གི → -ས་ཀྱི | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-GEN-GYI` | genitive: after ན མ ར ལ, ཀྱི གི → གྱི | -ན་ཀྱི → -ན་གྱི | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-GEN-YI` | genitive: after a vowel sign, ཀྱི གི གྱི → ཡི | -པི་ཀྱི → -པི་ཡི | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-GEN-ATTACHED` | genitive: after a vowel sign, ཀྱི གི གྱི → འི | -པི་ཀྱི → -པི་འི | suggestion | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-GEN-YI` | genitive: after a vowel sign, ཀྱི གི གྱི → ཡི | -པི་ཀྱི → -པི་ཡི | suggestion | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-AGT-GIS` | agentive: after ག ང, ཀྱིས གྱིས → གིས | -ག་ཀྱིས → -ག་གིས | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-AGT-KYIS` | agentive: after ས ད བ, གིས གྱིས → ཀྱིས | -ས་གིས → -ས་ཀྱིས | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-AGT-GYIS` | agentive: after ན མ ར ལ, ཀྱིས གིས → གྱིས | -ན་ཀྱིས → -ན་གྱིས | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-AGT-YIS` | agentive: after a vowel sign, ཀྱིས གིས གྱིས → ཡིས | -པི་ཀྱིས → -པི་ཡིས | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-AGT-ATTACHED` | agentive: after a vowel sign, ཀྱིས གིས གྱིས → ས | -པི་ཀྱིས → -པི་ས | suggestion | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-AGT-YIS` | agentive: after a vowel sign, ཀྱིས གིས གྱིས → ཡིས | -པི་ཀྱིས → -པི་ཡིས | suggestion | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-QUO-CES` | quote: after ག ད, ཞེས → ཅེས | -ག་ཞེས → -ག་ཅེས | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-QUO-ZHES` | quote: after ང ན མ ར ས, ཅེས → ཞེས | -ང་ཅེས → -ང་ཞེས | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-QUO-CES-MAYBE` | quote: after བ, ཞེས → ཅེས | -བ་ཞེས → -བ་ཅེས | suggestion | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-INC-KYANG` | inclusive: after ག, ཡང → ཀྱང | -ག་ཡང → -ག་ཀྱང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-INC-YANG` | inclusive: after ང མ, ཀྱང → ཡང | -ང་ཀྱང → -ང་ཡང | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-INC-KYANG` | inclusive: after ག, ཡང → ཀྱང | -ག་ཡང → -ག་ཀྱང | suggestion | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-GYANG-KYANG` | inclusive: after ག ད བ ས, གྱང → ཀྱང | -ག་གྱང → -ག་ཀྱང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-GYANG-YANG` | inclusive: after ང ན མ ར ལ or a vowel sign, གྱང → ཡང | -ང་གྱང → -ང་ཡང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-END-GO` | ending: after ག, ངོ དོ ནོ བོ མོ རོ ལོ སོ → གོ | -ག་ངོ → -ག་གོ | active | buda-base/BoSpell, tibetan-particles |  |
@@ -101,16 +112,16 @@ Give a particle the form the syllable before it calls for.
 | `PAR-END-RO` | ending: after ར, གོ ངོ དོ ནོ བོ མོ ལོ སོ → རོ | -ར་གོ → -ར་རོ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-END-LO` | ending: after ལ, གོ ངོ དོ ནོ བོ མོ རོ སོ → ལོ | -ལ་གོ → -ལ་ལོ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-END-SO` | ending: after ས, གོ ངོ དོ ནོ བོ མོ རོ ལོ → སོ | -ས་གོ → -ས་སོ | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-QUE-NAM` | question: after ན, གམ ཏམ འམ → ནམ | -ན་གམ → -ན་ནམ | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-QUE-DAM` | question: after ད, གམ ཏམ ནམ འམ → དམ | -ད་གམ → -ད་དམ | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-QUE-SAM` | question: after ས, གམ ཏམ ནམ འམ → སམ | -ས་གམ → -ས་སམ | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-QUE-NAM` | question: after ན, འམ → ནམ | -ན་འམ → -ན་ནམ | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-QUE-DAM` | question: after ད, ནམ འམ → དམ | -ད་ནམ → -ད་དམ | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-QUE-SAM` | question: after ས, ནམ འམ → སམ | -ས་ནམ → -ས་སམ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-LAD-TU` | ladon: after ག བ, དུ → ཏུ | -ག་དུ → -ག་ཏུ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-LAD-DU` | ladon: after ང ད ན ར ལ མ, ཏུ → དུ | -ང་ཏུ → -ང་དུ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-LAD-SU` | ladon: after ས, ཏུ དུ → སུ | -ས་ཏུ → -ས་སུ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CON-TE` | connective: after ས ན ར ལ, དེ སྟེ → ཏེ | -ས་དེ → -ས་ཏེ | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-CON-STE` | connective: after ང ག བ, ཏེ དེ → སྟེ | -ང་ཏེ → -ང་སྟེ | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-CON-STE` | connective: after ང ག བ མ, ཏེ དེ → སྟེ | -ང་ཏེ → -ང་སྟེ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CON-DE-MAYBE` | connective: after ད, ཏེ སྟེ → དེ | -ད་ཏེ → -ད་དེ | suggestion | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CNV-SHING` | converb: after ས, ཅིང ཞིང → ཤིང | -ས་ཅིང → -ས་ཤིང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CNV-CING` | converb: after ད ག བ, ཞིང ཤིང → ཅིང | -ད་ཞིང → -ད་ཅིང | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-IND-CIG` | indefinite: after ད, ཞིག ཤིག → ཅིག | -ད་ཞིག → -ད་ཅིག | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-IND-ZHIG` | indefinite: after མ, ཅིག ཤིག → ཞིག | -མ་ཅིག → -མ་ཞིག | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-IND-CIG` | indefinite: after ད, ཞིག → ཅིག | -ད་ཞིག → -ད་ཅིག | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-IND-ZHIG` | indefinite: after མ, ཅིག → ཞིག | -མ་ཅིག → -མ་ཞིག | suggestion | buda-base/BoSpell, tibetan-particles |  |

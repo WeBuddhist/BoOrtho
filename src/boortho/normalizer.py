@@ -155,6 +155,7 @@ class Normalizer:
             matcher=self._matchers[name],
             segmenter=segmenter_provider(self._segmenter),
             gated=name != OLD_TIBETAN,
+            fixed=self._particle_lists.fixed_expressions,
         )
         return [*rounds, lexicon]
 
@@ -214,7 +215,13 @@ class Normalizer:
                 applicable=match.applicable,
             )
             for name, matcher in self._matchers.items()
-            for match in find_entries(text, matcher, provider, name != OLD_TIBETAN)
+            for match in find_entries(
+                text,
+                matcher,
+                provider,
+                name != OLD_TIBETAN,
+                self._particle_lists.fixed_expressions,
+            )
         ]
         order = {name: i for i, name in enumerate(self._matchers)}
         return sorted(matches, key=lambda m: (m.start, order[m.replacement_type]))

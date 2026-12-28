@@ -44,12 +44,15 @@ def test_each_habit_is_a_change_of_its_own():
 
 
 def test_a_doubtful_change_is_only_suggested():
-    result = fix_old_tibetan("ཀྲྀ་ཏ་")
+    result = fix_old_tibetan("ཀྲྀ་ཏ་པའྀ་")
 
-    assert result.text == "ཀྲྀ་ཏ་"
+    assert result.text == "ཀྲྀ་ཏ་པའི་"
     assert [(r.rule_id, r.status) for r in result.change_log] == [
-        ("OLD-GIGU-VOCALIC", "suggested")
+        ("OLD-GIGU-VOCALIC", "suggested"),
+        ("OLD-GIGU", "applied"),
     ]
+    # No other ྀ in the text says that it writes i that way.
+    assert fix_old_tibetan("ཀྲྀ་ཏ་").change_log == []
 
 
 def test_a_rule_can_be_switched_off():

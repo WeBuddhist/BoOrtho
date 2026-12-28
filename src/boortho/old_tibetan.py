@@ -8,7 +8,9 @@ runs after them.
 
 Apart from the two that rewrite a sign classical Tibetan does not have, a rule
 only acts on a syllable that classical Tibetan cannot write, and only when the
-result is one it can. That is what keeps བསྟེན, གནད and དགའ safe.
+result is one it can. That is what keeps བསྟེན, གནད and དགའ safe. Sanskrit has
+syllables of its own that classical Tibetan cannot write, so most rules also keep
+out of a passage in Sanskrit (`OldTibetanRule.in_sanskrit`).
 
 The habits come from `normalize_old_tib` in botok
 (utils/lenient_normalization.py, Apache License 2.0), itself based on the
@@ -18,6 +20,7 @@ new.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from functools import lru_cache
@@ -38,6 +41,10 @@ _SANSKRIT = frozenset("ྺྻྼཊཋཌཎཥཱཾཿྃྂྚྛྜྞྵྷ
 _ASPIRATED = str.maketrans("ཀཅཏཔཙ", "ཁཆཐཕཚ")
 _UNASPIRATED = str.maketrans("ཁཆཐཕཚྑྖྠྥྪ", "ཀཅཏཔཙྐྕྟྤྩ")
 
+_ENDING = re.compile("(འི|འོ|འིའོ|འིའི|ར|ས)$")
+_OTHER_VOWELS = frozenset("ིེོཻཽུ")
+_WITH_REVERSED_GIGU = re.compile("[ཀ-\u0fbc]*ྀ[ཀ-\u0fbc]*")
+
 # A rule's rewrite: a canonical syllable in, the new spelling out, or None.
 Rewrite = Callable[[str, Collection[str]], "str | None"]
 
@@ -54,6 +61,10 @@ class OldTibetanRule:
     status: str = APPLIED
     reference: str = BOTOK
     note: str = ""
+    # Whether the rule may act next to a Sanskrit syllable (see `near_sanskrit`).
+    in_sanskrit: bool = False
+    # What the whole text must show for the rule to run at all.
+    condition: Callable[[str], bool] | None = None
 
     @property
     def ref(self) -> RuleRef:
@@ -81,15 +92,34 @@ def _readable(syllable: str) -> bool:
 
 
 def _reversed_gigu(syllable: str) -> str | None:
-    if REVERSED_GIGU not in syllable or _is_sanskrit(syllable):
+    if syllable.find(REVERSED_GIGU) < 1 or syllable.count(REVERSED_GIGU) > 1:
         return None
+    if _is_sanskrit(syllable):
+        return None
+    if syllable[syllable.index(REVERSED_GIGU) - 1] in _OTHER_VOWELS:
+        return None  # two vowel signs on one letter: ཨྠིྀ
     return syllable.replace(REVERSED_GIGU, GIGU)
 
 
 def _may_be_vocalic(syllable: str) -> bool:
-    """Whether ྀ may be the Sanskrit vowel r or l here (ཀྲྀ, རྀ), rather than i."""
-    before = syllable[syllable.index(REVERSED_GIGU) - 1]
-    return before in "ྲླརལ" and (_is_one_stack(syllable) or syllable[0] == "ཧ")
+    """Whether ྀ may be the Sanskrit vowel r or l here (ཀྲྀ, རྀ), rather than i.
+
+    Sanskrit words are written with Tibetan endings too: རྀའི, ཀྲྀད, བྲྀང."""
+    at = syllable.index(REVERSED_GIGU)
+    stem = syllable[: at + 1]
+    ending = syllable[at + 1 :]
+    return syllable[at - 1] in "ྲླརལ" and (
+        syllable[0] == "ཧ"
+        or (_is_one_stack(stem) and ending in ("", "འི", "འོ", "ང", "ད", "ཏ"))
+    )
+
+
+def _writes_i_reversed(text: str) -> bool:
+    """Whether `text` has a ྀ that can only be an i."""
+    return any(
+        _gigu(syllable, ()) is not None
+        for syllable in _WITH_REVERSED_GIGU.findall(text)
+    )
 
 
 def _gigu(syllable: str, _: Collection[str]) -> str | None:
@@ -116,6 +146,8 @@ def _mya(syllable: str, _: Collection[str]) -> str | None:
 
 
 def _pya(syllable: str, _: Collection[str]) -> str | None:
+    if syllable == "པྱ":  # in Sanskrit, and in lists of letters
+        return None
     result = "ཕ" + syllable[1:]
     return result if syllable.startswith("པྱ") and _readable(result) else None
 
@@ -137,7 +169,8 @@ def _aspiration_stack(syllable: str) -> str | None:
 
 
 def _may_be_sanskrit_stack(syllable: str) -> bool:
-    return _is_one_stack(syllable) and syllable[0] in "སར"
+    """སྠ, and the same with a Tibetan ending: སྠའི, སྠིར."""
+    return _is_one_stack(_ENDING.sub("", syllable)) and syllable[0] in "སར"
 
 
 def _aspiration_super(syllable: str, _: Collection[str]) -> str | None:
@@ -152,7 +185,10 @@ def _aspiration_bare(syllable: str, _: Collection[str]) -> str | None:
 
 
 def _da_drag(syllable: str, _: Collection[str]) -> str | None:
+    # ཧྥ writes the f of a loanword: ཧྥོརད (Ford).
     if syllable[-2:] not in ("ནད", "རད", "ལད") or is_classical(syllable):
+        return None
+    if syllable.startswith("ཧྥ"):
         return None
     return syllable[:-1] if is_classical(syllable[:-1]) else None
 
@@ -209,6 +245,9 @@ def _split_su(syllable: str, _: Collection[str]) -> str | None:
 
 
 def _split_o(syllable: str, _: Collection[str]) -> str | None:
+    # སོམོ, རོརོ and ཇོམོ are two open syllables written together, not སོམ་མོ.
+    if len(syllable) == 4 and syllable[1] == "ོ":
+        return None
     return _split_after(syllable, "གངདནབམརལས", "ོ", 3)
 
 
@@ -225,14 +264,6 @@ _LATER: tuple[Rewrite, ...] = (
 # The rules, in the order they run. Ids are persistent: never change one.
 OLD_TIBETAN_RULES = (
     OldTibetanRule(
-        "OLD-GIGU",
-        "reversed gigu ྀ → ི",
-        "པའྀ",
-        "པའི",
-        _gigu,
-        note="Not in a syllable with Sanskrit letters.",
-    ),
-    OldTibetanRule(
         "OLD-GIGU-VOCALIC",
         "reversed gigu after a lone ར or ལ, or a lone stack with one: ྀ → ི",
         "རྀ",
@@ -240,7 +271,17 @@ OLD_TIBETAN_RULES = (
         _gigu_vocalic,
         status=SUGGESTED,
         reference="",
-        note="It may be the Sanskrit vowel r or l, as in ཀྲྀ་ཏ.",
+        note="It may be the Sanskrit vowel r or l, as in ཀྲྀ་ཏ. Only in a text that "
+        "has a ྀ which can only be an i.",
+        condition=_writes_i_reversed,
+    ),
+    OldTibetanRule(
+        "OLD-GIGU",
+        "reversed gigu ྀ → ི",
+        "པའྀ",
+        "པའི",
+        _gigu,
+        note="Not in a syllable with Sanskrit letters.",
     ),
     OldTibetanRule("OLD-MYA", "མྱ before ི or ེ → མ", "མྱི", "མི", _mya),
     OldTibetanRule(
@@ -281,6 +322,7 @@ OLD_TIBETAN_RULES = (
         "གྱུརད",
         "གྱུར",
         _da_drag,
+        in_sanskrit=True,
         reference=CLASSICAL,
     ),
     OldTibetanRule(
@@ -291,6 +333,7 @@ OLD_TIBETAN_RULES = (
         _final_a,
         reference=CLASSICAL,
         note="དགའ and མཁའ need theirs and keep it.",
+        in_sanskrit=True,
     ),
     OldTibetanRule(
         "OLD-SPLIT-STE",
@@ -307,10 +350,29 @@ OLD_TIBETAN_RULES = (
         "གཅལ་ཏོ",
         _split_te,
     ),
-    OldTibetanRule("OLD-SPLIT-GI", "merged གི or གིས", "སྟགི", "སྟག་གི", _split_gi),
-    OldTibetanRule("OLD-SPLIT-SU", "merged སུ", "དུསུ", "དུས་སུ", _split_su),
     OldTibetanRule(
-        "OLD-SPLIT-O", "merged final particle", "བཀུམོ", "བཀུམ་མོ", _split_o
+        "OLD-SPLIT-GI",
+        "merged གི or གིས",
+        "སྟགི",
+        "སྟག་གི",
+        _split_gi,
+        in_sanskrit=True,
+    ),
+    OldTibetanRule(
+        "OLD-SPLIT-SU",
+        "merged སུ",
+        "དུསུ",
+        "དུས་སུ",
+        _split_su,
+        in_sanskrit=True,
+    ),
+    OldTibetanRule(
+        "OLD-SPLIT-O",
+        "merged final particle",
+        "བཀུམོ",
+        "བཀུམ་མོ",
+        _split_o,
+        in_sanskrit=True,
     ),
 )
 

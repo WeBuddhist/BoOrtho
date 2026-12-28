@@ -156,9 +156,7 @@ def test_botok_rs_word_spans_translate_byte_offsets_to_char_offsets():
     assert len(text.encode("utf-8")) == 24
 
     segmenter = BotokRsSegmenter()
-    segmenter._tokenizer = _FakeRsTokenizer(
-        [_FakeRsToken(0, 12), _FakeRsToken(12, 12)]
-    )
+    segmenter._tokenizer = _FakeRsTokenizer([_FakeRsToken(0, 12), _FakeRsToken(12, 12)])
 
     spans = segmenter.word_spans(text)
 
@@ -207,3 +205,14 @@ def test_botok_backend_returns_valid_word_spans():
         assert start >= previous_end  # in text order, non-overlapping
         previous_end = end
         assert text[start:end]  # the span names a non-empty slice of the text
+
+
+def test_botok_tokens_cover_a_text_with_lone_emphasis_marks():
+    # botok loses the syllable after them; its token then has the wrong length.
+    pytest.importorskip("botok")
+    text = " ༵ ༵ སྦྱར་བ་དང་"
+
+    tokens = BotokSegmenter().tokens(text)
+
+    assert "".join(token.text for token in tokens) == text
+    assert BotokSegmenter().word_spans(text)[-1][1] == len(text)

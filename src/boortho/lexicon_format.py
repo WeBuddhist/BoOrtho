@@ -1,7 +1,7 @@
 """The lexicon file format: an unquoted UTF-8 TSV with a header row.
 
 Required columns are `source`, `target` and `ambiguous` (`true` / `false`);
-`id`, `reference` and `note` are optional. `id` is the entry's persistent rule
+`id`, `corpus`, `reference` and `note` are optional. `id` is the entry's persistent rule
 id (see `boortho.catalogue`); every bundled entry has one. A trailing tsheg (U+0F0B, or the
 non-breaking U+0F0C) on `source` or `target` is not significant.
 """

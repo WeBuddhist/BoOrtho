@@ -93,7 +93,8 @@ def render() -> str:
             parts.append(
                 f"\nLexicon: [`{name}`]({LEXICONS}/{name}), {len(current)} entries, "
                 f"{suggested} of them only suggestions. The file gives each entry's "
-                "id, forms, source and notes."
+                "id, forms, source and notes, and how often BoCorpus writes the two "
+                "forms (see [the corpus page](corpus.md))."
             )
         retired = [r for r in entries if r.status == RETIRED]
         if retired:

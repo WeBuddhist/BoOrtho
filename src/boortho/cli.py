@@ -346,6 +346,7 @@ def _run_explain(args: argparse.Namespace) -> int:
             f"  {label}{value}"
             for label, value in (
                 ("", rule.description),
+                ("source:target in BoCorpus: ", rule.corpus),
                 ("reference: ", rule.reference),
                 ("note: ", rule.note),
             )
