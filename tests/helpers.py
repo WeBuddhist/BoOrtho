@@ -220,6 +220,37 @@ class RecordedTokenSegmenter:
         return [(0, len(text))] if text else []
 
 
+class RecordedSegmenter(RecordedTokenSegmenter):
+    """`RecordedTokenSegmenter`, with botok's real word spans as well.
+
+    A real backend splits an attached particle off for `word_spans` but not for
+    `tokens`, so the two are recorded separately, both keyed by text.
+    """
+
+    WORDS_PATH = Path(__file__).parent / "data" / "word_spans.json"
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._words: dict = json.loads(self.WORDS_PATH.read_text(encoding="utf-8"))
+
+    def word_spans(self, text: str) -> list[Span]:
+        if text not in self._words:
+            if not os.environ.get("BOORTHO_RECORD_TOKENS"):
+                raise KeyError(
+                    f"no recorded words for {text!r}; "
+                    "run with BOORTHO_RECORD_TOKENS=1 and botok installed"
+                )
+            from boortho.segment import resolve_segmenter
+
+            self._words[text] = resolve_segmenter().word_spans(text)
+            self.WORDS_PATH.write_text(
+                json.dumps(self._words, ensure_ascii=False, indent=0, sort_keys=True)
+                + "\n",
+                encoding="utf-8",
+            )
+        return [(start, end) for start, end in self._words[text]]
+
+
 def fix(text: str, groups=None, protect: bool = False):
     """Run the particle engine on `text` with the recorded-token segmenter."""
     from boortho.particles import apply_particles

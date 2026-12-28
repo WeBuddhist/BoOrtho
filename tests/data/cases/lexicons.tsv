@@ -1,0 +1,17 @@
+types	text	expected	status	note
+abbreviation	ཐཾད་	ཐམས་ཅད་	works	entry
+abbreviation	ཡེེས་	ཡེ་ཤེས་	works	entry
+abbreviation	མོེག་	མེ་ཏོག་	works	entry
+abbreviation	རྡོེའི་	རྡོ་རྗེའི་	todo	entry with a particle attached
+abbreviation	བྱོགས་བཅུ་	བྱོགས་བཅུ་	todo	བྱོགས can also be a slip for ཕྱོགས: suggest only
+archaic	བསྩགས་	བསགས་	works	entry
+archaic	འདའས་པ་	འདས་པ་	todo	the target still had the archaic འ
+archaic	འཔེལ་བ་	འཕེལ་བ་	todo	the target still had the unaspirated པ
+archaic	ཚད་མྱེད་པ་	ཚད་མེད་པ་	todo	the target still had མྱ
+variant-spelling	ཕུང་བོ་	ཕུང་པོ་	works	entry
+variant-spelling	ཕུང་བོའི་	ཕུང་པོའི་	todo	entry with a particle attached
+variant-spelling	ཕུང་བོར་	ཕུང་པོར་	todo	entry with a particle attached
+variant-spelling	མི་འམ་ཅིའི་	མིའམ་ཅིའི་	todo	entry with a particle attached
+archaic	ཡུལ་བཟུང་ནས་	ཡུལ་བཟུང་ནས་	todo	also 'having seized the place': suggest only
+archaic	ལོ་ཐོ་	ལོ་ཐོ་	todo	'calendar' is a word of its own
+variant-spelling	ལྷ་ཅིག་	ལྷ་ཅིག་	todo	also "a certain god": suggest only
