@@ -67,6 +67,8 @@ about 1 syllable in 160.
   of the 0.1% are real corrections, and nobody has counted them.
 - About one correct syllable in a thousand is still changed, so a text with very
   few mistakes can come out worse. The change log lists every change.
+- Two forms of a verb that sound the same (སྒྲུབ and བསྒྲུབ) are judged like any other
+  homophones, so a change can be one of tense.
 - An unusual spelling an author chose, or a rare name, can be replaced by a common
   one.
 - The result depends on the version of the models, so it is pinned in
