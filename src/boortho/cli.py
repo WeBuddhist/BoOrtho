@@ -17,6 +17,7 @@ from boortho.catalogue import explain, rules
 from boortho.changelog import ChangeRecord
 from boortho.check import ERROR, check_lexicons
 from boortho.fix_particles import fix_particles
+from boortho.homophone_model import HomophoneModelUnavailable
 from boortho.lexicon import bundled_lexicon_file, type_identifier
 from boortho.normalize import normalize
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, REPLACEMENT_TYPES
@@ -130,8 +131,14 @@ def _run_normalize(args: argparse.Namespace) -> int:
             disable=args.disable,
             word_lists=_word_lists(args),
         )
-    except (OSError, ValueError, SegmenterUnavailableError) as error:
-        # A file that can't be read or decoded, an unknown type, a bad lexicon.
+    except (
+        OSError,
+        ValueError,
+        SegmenterUnavailableError,
+        HomophoneModelUnavailable,
+    ) as error:
+        # A file that can't be read or decoded, an unknown type, a bad lexicon,
+        # or a library that is not installed.
         print(f"boortho normalize: error: {error}", file=sys.stderr)
         return 2
     _write_text(args.output, result.text)

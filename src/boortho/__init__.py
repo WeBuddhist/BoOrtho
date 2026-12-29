@@ -3,6 +3,7 @@
 from boortho.catalogue import ACTIVE, RETIRED, SUGGESTION, Rule, explain, rules
 from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef, RuleRef
 from boortho.check import ERROR, WARNING, Finding, check_lexicons
+from boortho.homophones import Judgement, Preferred, SpellingModel
 from boortho.lexicon import (
     LexiconError,
     bundled_lexicon_file,
@@ -13,6 +14,7 @@ from boortho.fix_particles import fix_particles
 from boortho.fix_types import (
     fix_abbreviations,
     fix_archaic,
+    fix_homophones,
     fix_old_tibetan,
     fix_variants,
 )
@@ -51,16 +53,19 @@ __all__ = [
     "ChangeRecord",
     "EntryRef",
     "Finding",
+    "Judgement",
     "LexiconError",
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
     "ParticleEdit",
+    "Preferred",
     "RuleRef",
     "Segmenter",
     "TaggedSegmenter",
     "Token",
     "SegmenterUnavailableError",
+    "SpellingModel",
     "Span",
     "TextMatch",
     "bundled_lexicon_file",
@@ -69,6 +74,7 @@ __all__ = [
     "find_matches",
     "fix_abbreviations",
     "fix_archaic",
+    "fix_homophones",
     "fix_particles",
     "fix_variants",
     "load_bundled_lexicon",

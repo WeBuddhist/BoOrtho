@@ -15,6 +15,7 @@ ABBREVIATION = "abbreviation"
 OLD_TIBETAN = "old-tibetan"
 ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
+HOMOPHONE = "homophone"
 PARTICLE = "particle"
 
 
@@ -76,6 +77,17 @@ PASSES = (
         default=True,
         summary="Replace a variant spelling by the familiar one.",
         why_here="After the passes that can produce a variant spelling.",
+    ),
+    PassSpec(
+        HOMOPHONE,
+        "HOM",
+        has_lexicon=False,
+        default=False,
+        summary="Correct a syllable that sounds right but is misspelt here.",
+        why_here=(
+            "After the word lists, because it judges a syllable by its neighbours, "
+            "and reads them better once they have their usual spelling."
+        ),
     ),
     PassSpec(
         PARTICLE,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 
+from boortho.homophones import SpellingModel
 from boortho.normalizer import Normalizer, Paths
 from boortho.order import DEFAULT_TYPES
 from boortho.results import NormalizationResult
@@ -21,6 +22,7 @@ def normalize(
     *,
     disable: Iterable[str] = (),
     word_lists: Mapping[str, Paths] | None = None,
+    spelling_model: SpellingModel | None = None,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
@@ -41,5 +43,11 @@ def normalize(
     `Normalizer` and call its `normalize`.
     """
     return Normalizer(
-        types, lexicons, replace, segmenter, disable=disable, word_lists=word_lists
+        types,
+        lexicons,
+        replace,
+        segmenter,
+        disable=disable,
+        word_lists=word_lists,
+        spelling_model=spelling_model,
     ).normalize(text)

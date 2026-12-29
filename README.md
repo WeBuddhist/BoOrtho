@@ -2,7 +2,8 @@
 
 BoOrtho normalizes the spelling of a Tibetan text. It writes abbreviations out,
 replaces archaic words and variant spellings by the forms modern readers
-expect, and gives particles the form their context calls for.
+expect, corrects homophones, and gives particles the form their context calls
+for.
 
 It never changes anything silently: each change is logged with its place in the
 original text and the id of the rule behind it.
@@ -41,7 +42,8 @@ wrote, always in this order:
 | 2 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
 | 3 | `archaic` | replaces archaic words by their modern form | yes |
 | 4 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 5 | `particle` | gives a particle the form the syllable before calls for | no |
+| 5 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 6 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -63,8 +65,31 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 
 ```
 
-`fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants` and
-`fix_particles` each run one pass.
+`fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
+`fix_homophones` and `fix_particles` each run one pass.
+
+### Homophones
+
+The `homophone` pass finds mistakes that no list can hold, because both
+spellings are words: བརྟན for བསྟན. It asks two models which spelling fits the
+context, and needs their libraries:
+
+```bash
+pip install "boortho[homophones] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+```
+
+The models are downloaded from Hugging Face the first time the pass runs. They
+run on a CPU, much more slowly than the other passes.
+
+- A spelling of exactly the same sound is applied (`HOM-SAME`).
+- One that differs by tone, aspiration, nasalization or vowel length is only
+  suggested (`HOM-CLOSE`). `disable=["HOM-CLOSE"]` makes the pass twice as fast.
+
+For example, སངས་རྒྱས་ཀྱི་བརྟན་པ་ལ་ཕྱག་འཚལ་ལོ། becomes སངས་རྒྱས་ཀྱི་བསྟན་པ་ལ་ཕྱག་འཚལ་ལོ།
+
+It changes about 1 correct syllable in 1,000, and is less reliable on technical
+texts, medical ones for example. See
+[ADR 5](docs/adr/0005-a-model-corrects-homophones.md).
 
 ## Rules and their ids
 
@@ -90,6 +115,7 @@ Everything BoOrtho consults can be extended, replaced or switched off:
 | switch rules off | `disable=["ABB-0090", "PAR-GEN-KYI"]` |
 | extend the word lists | `word_lists={"da-drag": "mine.txt"}` |
 | find words another way | `segmenter=...` (see `boortho.segment`) |
+| use another model for homophones | `spelling_model=...` (see `boortho.homophones`) |
 
 When two entries have the same source, the last file given wins, and your
 files win over the bundled one.

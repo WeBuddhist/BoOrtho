@@ -31,6 +31,14 @@ boortho = "boortho.cli:main"
 botok-rs = [
     "botok-rs @ git+https://github.com/OpenPecha/botok-rs.git",
 ]
+# The models of the homophone pass, on a CPU. They are downloaded from Hugging
+# Face the first time the pass runs.
+homophones = [
+    "huggingface_hub",
+    "kenlm",
+    "numpy",
+    "onnxruntime",
+]
 dev = [
     "pytest",
     "pytest-cov",
