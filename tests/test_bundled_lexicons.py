@@ -8,15 +8,16 @@ from boortho import (
     load_bundled_lexicon,
 )
 
-HEADER = ["source", "target", "ambiguous", "reference", "note"]
+HEADER = ["id", "source", "target", "ambiguous", "corpus", "reference", "note"]
 
 
 @pytest.mark.parametrize(
     "name, entries",
     [
         ("abbreviation.tsv", 337),
-        ("archaic.tsv", 156),
-        ("variant_spelling.tsv", 1055),
+        ("old_tibetan.tsv", 37),
+        ("archaic.tsv", 275),
+        ("variant_spelling.tsv", 1054),
     ],
 )
 def test_bundled_lexicon_can_be_read_from_the_package(name, entries):
@@ -51,3 +52,14 @@ def test_bundled_lexicons_pass_the_check_without_findings():
     )
 
     assert findings == []
+
+
+@pytest.mark.parametrize("name", ["abbreviation", "archaic", "variant-spelling"])
+def test_an_entry_the_corpus_does_not_support_is_only_suggested(name):
+    # docs/corpus.md: a source that is a third or more of what the corpus writes
+    # is not a mistake. Under ten occurrences the corpus says nothing.
+    for entry in load_bundled_lexicon(name).entries:
+        if entry.corpus:
+            source, target = map(int, entry.corpus.split(":"))
+            if source + target >= 10 and 3 * source >= source + target:
+                assert entry.ambiguous, entry

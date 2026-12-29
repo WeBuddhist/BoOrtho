@@ -40,15 +40,15 @@ def test_ambiguous_variant_spelling_is_only_suggested():
 
 
 def test_longest_variant_spelling_entry_wins():
-    # The lexicon has both ཀུག and ཀུག་ཀུག.
-    text = "ཀུག་ཀུག་ཀུག།"
+    # The lexicon has both ཨང་གསར and ཨང་གསར་སྦེ་ལེན.
+    text = "ཨང་གསར་སྦེ་ལེན་ཨང་གསར།"
 
     result = normalize_bundled(text, "variant-spelling")
 
-    assert result.text == "གུག་གུག་གུག།"
+    assert result.text == "ཨང་བསར་པེ་ལེན་ཨང་བསར།"
     assert [(r.source, r.entry.row) for r in result.change_log] == [
-        ("ཀུག་ཀུག", bundled_row("variant-spelling", "ཀུག་ཀུག")),
-        ("ཀུག", bundled_row("variant-spelling", "ཀུག")),
+        ("ཨང་གསར་སྦེ་ལེན", bundled_row("variant-spelling", "ཨང་གསར་སྦེ་ལེན")),
+        ("ཨང་གསར", bundled_row("variant-spelling", "ཨང་གསར")),
     ]
 
 
@@ -64,9 +64,10 @@ def test_every_variant_spelling_source_is_matched_by_its_own_entry():
     assert [(r.entry.row, r.source, r.status) for r in result.change_log] == [
         (e.row, e.source, SUGGESTED if e.ambiguous else APPLIED) for e in entries
     ]
-    assert result.text == "། ".join(
-        e.source if e.ambiguous else e.target for e in entries
-    ) + "།"
+    assert (
+        result.text
+        == "། ".join(e.source if e.ambiguous else e.target for e in entries) + "།"
+    )
 
 
 def test_variant_spelling_runs_after_archaic_and_positions_point_into_the_original():
@@ -76,9 +77,7 @@ def test_variant_spelling_runs_after_archaic_and_positions_point_into_the_origin
 
     assert result.text == "གི་གུ་ཁ་མེད།"
     # The archaic pass runs first, whatever the order of the text or of types.
-    assert [
-        (r.id, r.start, r.end, r.replacement_type) for r in result.change_log
-    ] == [
+    assert [(r.id, r.start, r.end, r.replacement_type) for r in result.change_log] == [
         (1, 6, 12, "archaic"),
         (2, 0, 5, "variant-spelling"),
     ]

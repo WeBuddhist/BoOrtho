@@ -53,15 +53,15 @@ def test_archaic_form_is_not_matched_inside_its_modern_form():
 
 
 def test_longest_archaic_entry_wins():
-    # The lexicon has both རྨེའུ and རྨེའུ་ཟན.
-    text = "རྨེའུ་ཟན་རྨེའུ།"
+    # The lexicon has both ཡན་ཅད and ཡན་ཅད་དུ.
+    text = "ཡན་ཅད་དུ་ཡན་ཅད།"
 
     result = normalize_bundled(text, "archaic")
 
-    assert result.text == "སྨེའུ་ཟན་སྨེའུ།"
+    assert result.text == "ཡན་ཆད་དུ་ཡན་ཆད།"
     assert [(r.source, r.entry.row) for r in result.change_log] == [
-        ("རྨེའུ་ཟན", bundled_row("archaic", "རྨེའུ་ཟན")),
-        ("རྨེའུ", bundled_row("archaic", "རྨེའུ")),
+        ("ཡན་ཅད་དུ", bundled_row("archaic", "ཡན་ཅད་དུ")),
+        ("ཡན་ཅད", bundled_row("archaic", "ཡན་ཅད")),
     ]
 
 
@@ -75,9 +75,10 @@ def test_every_archaic_source_is_matched_by_its_own_entry():
     assert [(r.entry.row, r.source, r.status) for r in result.change_log] == [
         (e.row, e.source, SUGGESTED if e.ambiguous else APPLIED) for e in entries
     ]
-    assert result.text == "། ".join(
-        e.source if e.ambiguous else e.target for e in entries
-    ) + "།"
+    assert (
+        result.text
+        == "། ".join(e.source if e.ambiguous else e.target for e in entries) + "།"
+    )
 
 
 def test_archaic_pass_alone_leaves_variant_spellings():

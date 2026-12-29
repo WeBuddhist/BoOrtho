@@ -1,0 +1,6 @@
+id	source	target	reason
+ARC-0118	ལོ་ཐོ	ལི་ཐོ	ལོ་ཐོ 'calendar' is a word of its own
+ARC-0010	ག་དག	ག་ཐག	ག་དག is a word of its own
+ARC-0019	གསག	གསེག	གསག "to accumulate" is a word of its own
+ARC-0110	རྣ་རུ	ན་རོ	རྣ་རུ "horn" is a word of its own
+VAR-0880	སོས་དལ	སོས་གདལ	backwards: སོས་གདལ is the archaic form (Monlam) and never occurs in BoCorpus; see ARC-0157

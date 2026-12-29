@@ -13,13 +13,17 @@ import json
 import sys
 from collections.abc import Sequence
 
+from boortho.catalogue import explain, rules
+from boortho.changelog import ChangeRecord
 from boortho.check import ERROR, check_lexicons
-from boortho.lexicon import REPLACEMENT_TYPES, bundled_lexicon_file, type_identifier
 from boortho.fix_particles import fix_particles
+from boortho.lexicon import bundled_lexicon_file, type_identifier
 from boortho.normalize import normalize
+from boortho.order import DEFAULT_TYPES, PASS_ORDER, REPLACEMENT_TYPES
 from boortho.particle_preview import particle_preview
 from boortho.rules import GROUPS
 from boortho.segment import SegmenterUnavailableError, default_segmenter
+from boortho.word_lists import WORD_LISTS
 
 
 def _run_check(args: argparse.Namespace) -> int:
@@ -60,38 +64,79 @@ def _lexicon_dest(replacement_type: str) -> str:
     return f"{type_identifier(replacement_type)}_lexicon"
 
 
+def _names(value: str) -> list[str]:
+    """The names in a comma-separated option."""
+    return [name.strip() for name in value.split(",")]
+
+
+def _word_list_option(value: str) -> tuple[str, str]:
+    name, separator, path = value.partition("=")
+    if not separator or name not in WORD_LISTS:
+        raise argparse.ArgumentTypeError(
+            f"expected NAME=PATH with NAME one of {', '.join(WORD_LISTS)}"
+        )
+    return name, path
+
+
+def _add_rule_options(parser: argparse.ArgumentParser) -> None:
+    """The options every command that runs rules has."""
+    parser.add_argument(
+        "--disable",
+        metavar="IDS",
+        type=_names,
+        default=[],
+        help="comma-separated ids of rules to switch off (see `boortho rules`)",
+    )
+    parser.add_argument(
+        "--word-list",
+        metavar="NAME=PATH",
+        type=_word_list_option,
+        action="append",
+        default=[],
+        help=f"your own word list ({', '.join(WORD_LISTS)}); may be repeated",
+    )
+
+
+def _word_lists(args: argparse.Namespace) -> dict[str, list[str]]:
+    lists: dict[str, list[str]] = {}
+    for name, path in args.word_list:
+        lists.setdefault(name, []).append(path)
+    return lists
+
+
+def _write_changes(path: str, change_log: Sequence[ChangeRecord]) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        for record in change_log:
+            f.write(json.dumps(dataclasses.asdict(record), ensure_ascii=False))
+            f.write("\n")
+
+
 def _run_normalize(args: argparse.Namespace) -> int:
     lexicons = {
         t: path
         for t in REPLACEMENT_TYPES
         if (path := getattr(args, _lexicon_dest(t))) is not None
     }
-    if args.types is None:
-        types = REPLACEMENT_TYPES
-    else:
-        types = tuple(t.strip() for t in args.types.split(","))
+    types = DEFAULT_TYPES if args.types is None else _names(args.types)
     try:
         # newline="" everywhere: line endings pass through unchanged.
         with open(args.input, encoding="utf-8", newline="") as f:
             text = f.read()
-        result = normalize(text, types=types, lexicons=lexicons, replace=args.replace)
-    except (OSError, ValueError) as error:
+        result = normalize(
+            text,
+            types=types,
+            lexicons=lexicons,
+            replace=args.replace,
+            disable=args.disable,
+            word_lists=_word_lists(args),
+        )
+    except (OSError, ValueError, SegmenterUnavailableError) as error:
         # A file that can't be read or decoded, an unknown type, a bad lexicon.
         print(f"boortho normalize: error: {error}", file=sys.stderr)
         return 2
-    if args.output is None:
-        # Write bytes, so stdout's encoding and newline translation don't apply.
-        sys.stdout.flush()
-        sys.stdout.buffer.write(result.text.encode("utf-8"))
-        sys.stdout.buffer.flush()
-    else:
-        with open(args.output, "w", encoding="utf-8", newline="") as f:
-            f.write(result.text)
+    _write_text(args.output, result.text)
     if args.changes is not None:
-        with open(args.changes, "w", encoding="utf-8", newline="") as f:
-            for record in result.change_log:
-                f.write(json.dumps(dataclasses.asdict(record), ensure_ascii=False))
-                f.write("\n")
+        _write_changes(args.changes, result.change_log)
     return 0
 
 
@@ -117,8 +162,8 @@ def _add_normalize(subparsers: argparse._SubParsersAction) -> None:
         "--types",
         metavar="TYPES",
         help=(
-            "comma-separated replacement types to run "
-            f"(default: all of {','.join(REPLACEMENT_TYPES)})"
+            f"comma-separated types to run, among {','.join(PASS_ORDER)}; they "
+            f"always run in that order (default: {','.join(DEFAULT_TYPES)})"
         ),
     )
     for replacement_type in REPLACEMENT_TYPES:
@@ -126,13 +171,18 @@ def _add_normalize(subparsers: argparse._SubParsersAction) -> None:
             f"--{replacement_type}-lexicon",
             dest=_lexicon_dest(replacement_type),
             metavar="PATH",
-            help=f"user {replacement_type} lexicon (extends the bundled one)",
+            action="append",
+            help=(
+                f"your own {replacement_type} lexicon (extends the bundled one); "
+                "may be repeated"
+            ),
         )
     parser.add_argument(
         "--replace",
         action="store_true",
-        help="use the given user lexicons alone instead of extending the bundled ones",
+        help="use your own lexicons and word lists alone, not the bundled ones too",
     )
+    _add_rule_options(parser)
     parser.set_defaults(run=_run_normalize)
 
 
@@ -152,7 +202,7 @@ def _run_particles(args: argparse.Namespace) -> int:
         if args.groups is None:
             groups = None
         else:
-            groups = [g.strip() for g in args.groups.split(",")]
+            groups = _names(args.groups)
             unknown = [g for g in groups if g not in GROUPS]
             if unknown:
                 raise ValueError(
@@ -165,15 +215,17 @@ def _run_particles(args: argparse.Namespace) -> int:
         with open(args.input, encoding="utf-8", newline="") as f:
             text = f.read()
         segmenter = default_segmenter()
+        options = {"disable": args.disable, "word_lists": _word_lists(args)}
         if args.preview:
-            edits = particle_preview(text, segmenter, groups, args.protect)
+            edits = particle_preview(text, segmenter, groups, args.protect, **options)
             report = "".join(
-                f"{e.start}\t{e.end}\t{e.found}\t{e.expected}\t{e.group}\t{e.status}\n"
+                f"{e.start}\t{e.end}\t{e.found}\t{e.expected}\t{e.group}\t{e.status}"
+                f"\t{e.rule_id}\n"
                 for e in edits
             )
             _write_text(args.output, report)
             return 0
-        result = fix_particles(text, segmenter, groups, args.protect)
+        result = fix_particles(text, segmenter, groups, args.protect, **options)
     except SegmenterUnavailableError as error:
         # Never pass the text through unfixed when the backend is missing.
         print(f"boortho particles: error: {error}", file=sys.stderr)
@@ -183,10 +235,7 @@ def _run_particles(args: argparse.Namespace) -> int:
         return 2
     _write_text(args.output, result.text)
     if args.changes is not None:
-        with open(args.changes, "w", encoding="utf-8", newline="") as f:
-            for record in result.change_log:
-                f.write(json.dumps(dataclasses.asdict(record), ensure_ascii=False))
-                f.write("\n")
+        _write_changes(args.changes, result.change_log)
     return 0
 
 
@@ -233,10 +282,88 @@ def _add_particles(subparsers: argparse._SubParsersAction) -> None:
         action="store_true",
         help=(
             "change nothing: print the proposed swaps instead of the fixed text, "
-            "one tab-separated line each (start, end, found, expected, group, status)"
+            "one tab-separated line each (start, end, found, expected, group, status, rule id)"
         ),
     )
+    _add_rule_options(parser)
     parser.set_defaults(run=_run_particles)
+
+
+def _run_rules(args: argparse.Namespace) -> int:
+    try:
+        found = rules(
+            PASS_ORDER if args.types is None else _names(args.types), args.retired
+        )
+    except ValueError as error:
+        print(f"boortho rules: error: {error}", file=sys.stderr)
+        return 2
+    lines = ["id\ttype\tstatus\tdescription\treference\tnote"]
+    lines += [
+        "\t".join(
+            (
+                rule.id,
+                rule.replacement_type,
+                rule.status,
+                rule.description,
+                rule.reference,
+                rule.note,
+            )
+        )
+        for rule in found
+    ]
+    _write_text(None, "\n".join(lines) + "\n")
+    return 0
+
+
+def _add_rules(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "rules",
+        help="list the bundled rules",
+        description="Print every bundled rule as tab-separated lines, in pass order.",
+    )
+    parser.add_argument(
+        "--types",
+        metavar="TYPES",
+        help=f"comma-separated types to list, among {','.join(PASS_ORDER)}",
+    )
+    parser.add_argument(
+        "--retired", action="store_true", help="also list the rules no longer run"
+    )
+    parser.set_defaults(run=_run_rules)
+
+
+def _run_explain(args: argparse.Namespace) -> int:
+    status = 0
+    for rule_id in args.ids:
+        try:
+            rule = explain(rule_id)
+        except KeyError as error:
+            print(f"boortho explain: error: {error.args[0]}", file=sys.stderr)
+            status = 2
+            continue
+        lines = [f"{rule.id}  ({rule.replacement_type}, {rule.status})"]
+        lines += [
+            f"  {label}{value}"
+            for label, value in (
+                ("", rule.description),
+                ("source:target in BoCorpus: ", rule.corpus),
+                ("reference: ", rule.reference),
+                ("note: ", rule.note),
+            )
+            if value
+        ]
+        _write_text(None, "\n".join(lines) + "\n")
+    return status
+
+
+def _add_explain(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "explain",
+        help="say what a rule does, given its id",
+        description="Say what each rule does, given the ids found in a change log.",
+    )
+    parser.add_argument("ids", nargs="+", metavar="ID", help="a rule id")
+    parser.set_defaults(run=_run_explain)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -247,6 +374,8 @@ def _parser() -> argparse.ArgumentParser:
     _add_check(subparsers)
     _add_normalize(subparsers)
     _add_particles(subparsers)
+    _add_rules(subparsers)
+    _add_explain(subparsers)
     return parser
 
 

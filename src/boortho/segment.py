@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
     from botok import WordTokenizer
@@ -116,9 +116,7 @@ class BotokSegmenter:
         return self._get_tokenizer().tokenize(text)
 
     def word_spans(self, text: str) -> list[Span]:
-        return [
-            (token.start, token.start + token.len) for token in self._tokenize(text)
-        ]
+        return [(start, end) for _, start, end in _aligned(text, self._tokenize(text))]
 
     def tokens(self, text: str) -> list[Token]:
         # split_affixes=False keeps a particle-bearing syllable such as པའི as
@@ -126,11 +124,12 @@ class BotokSegmenter:
         if not text:
             return []
         out: list[Token] = []
-        for t in self._get_tokenizer().tokenize(text, split_affixes=False):
-            end = t.start + t.len
-            if text[t.start : end] != t.text:
-                raise ValueError("botok offsets do not line up with the text")
-            out.append(Token(t.text, t.start, end, t.pos or "", t.chunk_type or ""))
+        tokens = self._get_tokenizer().tokenize(text, split_affixes=False)
+        for t, start, end in _aligned(text, tokens):
+            if text[start:end] == t.text:
+                out.append(Token(t.text, start, end, t.pos or "", t.chunk_type or ""))
+            else:
+                out.append(Token(text[start:end], start, end, "", ""))
         return out
 
     def sentence_spans(self, text: str) -> list[Span]:
@@ -148,6 +147,22 @@ class BotokSegmenter:
             last = sentence_tokens[-1]
             spans.append((start, last.start + last.len))
         return spans
+
+
+def _aligned(text: str, tokens: list) -> list[tuple[Any, int, int]]:
+    """Each botok token with its span in `text`.
+
+    botok drops a syllable that follows two emphasis marks standing alone
+    (' ༵ ༵ སྦྱར་བ'): the token's text and length are then wrong, though the next
+    token starts where it should. Such a token runs up to the next one.
+    """
+    out = []
+    for i, token in enumerate(tokens):
+        end = token.start + token.len
+        if text[token.start : end] != token.text:
+            end = tokens[i + 1].start if i + 1 < len(tokens) else len(text)
+        out.append((token, token.start, end))
+    return out
 
 
 def _byte_to_char_index(text: str) -> dict[int, int]:

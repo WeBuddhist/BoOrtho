@@ -22,9 +22,6 @@ FIXES = [
     ("inclusive",
      "ཁོང་གིས་དཔེ་ཆ་བཀླགས་ནས་ཁོང་ཀྱང་སོང་སྟེ་ཚོགས་འདུའི་ནང་དུ་ཞུགས།",
      "ཁོང་གིས་དཔེ་ཆ་བཀླགས་ནས་ཁོང་ཡང་སོང་སྟེ་ཚོགས་འདུའི་ནང་དུ་ཞུགས།"),  # ང -> ཡང
-    ("inclusive",
-     "སློབ་གྲྭའི་ནང་དུ་བཀྲ་ཤིས་ཀྱིས་དེབ་དེ་བཀླགས་པ་མ་ཟད་ཐོག་ཡང་བཀླགས་སོ།",
-     "སློབ་གྲྭའི་ནང་དུ་བཀྲ་ཤིས་ཀྱིས་དེབ་དེ་བཀླགས་པ་མ་ཟད་ཐོག་ཀྱང་བཀླགས་སོ།"),  # ག -> ཀྱང
 ]
 
 # Already right, or a letter the table does not decide: must come back unchanged in every mode.
@@ -34,6 +31,7 @@ UNCHANGED = [
     ("quote", "ཡིན། ཅེས་དྲིས།"),                          # a shad before the marker blocks the swap
     ("quote", "ཡུལ་ཅེས་སྨྲས།"),                            # ལ is not in the table
     ("inclusive", "བཀྲ་ཤིས་ཀྱང་སོང་།"),                    # ས is not in the table (86% only)
+    ("inclusive", "ཐོག་ཡང་བཀླགས་སོ།"),                    # ག: ཀྱང is only suggested
     ("inclusive", "ཆོས་ཡང་བཤད།"),                          # ས: left alone
     ("inclusive", "ང་ཀྱང་སོང་།"),                          # one-letter syllable never decides
     ("inclusive", "ཁོང་ཡང་སོང་།"),                         # already right

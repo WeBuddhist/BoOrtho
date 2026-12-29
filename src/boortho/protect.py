@@ -38,7 +38,7 @@ def _marked_syllables(clause):
 
 
 def _merge(spans):
-    out = []
+    out: list[Span] = []
     for s in sorted(spans, key=lambda s: (s.start, s.end)):
         if out and s.start <= out[-1].end:
             last = out[-1]
@@ -58,3 +58,25 @@ def protected_spans(text):
             spans.append(Span(m.start(), m.end(), "mantra"))
     spans += [Span(m.start(), m.end(), "quote") for m in QUOTES.finditer(text)]
     return _merge(spans)
+
+
+# Signs and letters that no Tibetan word is written with. ཾ is not one of them on its own: manuscripts also
+# use it to abbreviate མ (གནཾ).
+NOT_TIBETAN = re.compile(
+    "[\u0f71\u0f7f\u0f82\u0f83\u0f84"      # long vowel, visarga, the two nasal signs with a moon, virama
+    "\u0f4a-\u0f4e\u0f65\u0f69"            # retroflex letters, ssa, kssa
+    "\u0f9a-\u0f9e\u0fb5\u0fb7\u0fb9]"      # the same below another letter, and ha below another letter
+    "|\u0f68\u0f7c?\u0f7e"                  # om, am
+    "|\u0f5b\u0fb2"                         # dzra, as in vajra
+    "|[\u0f40\u0f42\u0f4f\u0f51\u0f54\u0f56\u0f58][\u0f90-\u0fac]"  # a stack under k g t d p b m
+)
+BREAK = "།༎༔༑\n"
+
+
+def near_sanskrit(text, start, end, reach=3):
+    """Whether one of the `reach` syllables before or after text[start:end], in the same clause, is Sanskrit."""
+    left = max(text.rfind(b, 0, start) for b in BREAK) + 1
+    right = min((i for b in BREAK if (i := text.find(b, end)) >= 0), default=len(text))
+    before = re.split("[་\\s]+", text[max(left, start - 60):start].rstrip("་ "))[-reach:]
+    after = re.split("[་\\s]+", text[end:min(right, end + 60)].lstrip("་ "))[:reach]
+    return any(NOT_TIBETAN.search(s) for s in before + after)

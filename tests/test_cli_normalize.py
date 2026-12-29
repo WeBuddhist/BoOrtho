@@ -62,7 +62,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "source": "ཀ",
             "target": "ཁ",
             "replacement_type": "abbreviation",
-            "entry": {"lexicon": abbreviation, "row": 2},
+            "entry": {"lexicon": abbreviation, "row": 2, "id": f"{abbreviation}:2"},
             "status": APPLIED,
             "builds_on": None,
         },
@@ -73,7 +73,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "source": "ག",
             "target": "ང",
             "replacement_type": "archaic",
-            "entry": {"lexicon": archaic, "row": 2},
+            "entry": {"lexicon": archaic, "row": 2, "id": f"{archaic}:2"},
             "status": APPLIED,
             "builds_on": None,
         },
@@ -84,7 +84,7 @@ def test_normalize_runs_all_types_and_writes_text_and_change_log(tmp_path):
             "source": "ཅ",
             "target": "ཆ",
             "replacement_type": "variant-spelling",
-            "entry": {"lexicon": variant, "row": 2},
+            "entry": {"lexicon": variant, "row": 2, "id": f"{variant}:2"},
             "status": APPLIED,
             "builds_on": None,
         },
@@ -141,13 +141,22 @@ def test_user_lexicon_extends_the_bundled_one_and_suggestions_are_logged(tmp_pat
     assert status == 0
     # The bundled entry is applied; the user's ambiguous entry is only suggested.
     assert out.read_text(encoding="utf-8") == "ཐམས་ཅད་ཀཀ་"
-    bundled = {"lexicon": "boortho/lexicons/abbreviation.tsv", "row": 91}
+    bundled = {
+        "lexicon": "boortho/lexicons/abbreviation.tsv",
+        "row": 91,
+        "id": "ABB-0090",
+    }
     assert [
         (r["source"], r["target"], r["entry"], r["status"])
         for r in read_changes(changes)
     ] == [
         ("ཐཾད", "ཐམས་ཅད", bundled, APPLIED),
-        ("ཀཀ", "ཀ་ཀ", {"lexicon": str(user), "row": 2}, SUGGESTED),
+        (
+            "ཀཀ",
+            "ཀ་ཀ",
+            {"lexicon": str(user), "row": 2, "id": f"{user}:2"},
+            SUGGESTED,
+        ),
     ]
 
 

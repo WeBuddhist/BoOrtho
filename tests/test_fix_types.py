@@ -95,7 +95,7 @@ def test_missing_user_lexicon_is_an_error(tmp_path):
     assert type(via_fix.value) is type(via_normalize.value)
 
 
-def test_normalize_still_runs_all_types_in_fixed_order():
+def test_normalize_runs_the_default_types():
     assert normalize(ARCHAIC_TEXT) == normalize(
-        ARCHAIC_TEXT, types=list(boortho.REPLACEMENT_TYPES)
+        ARCHAIC_TEXT, types=list(boortho.DEFAULT_TYPES)
     )

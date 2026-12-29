@@ -1,14 +1,15 @@
 """The lexicon file format: an unquoted UTF-8 TSV with a header row.
 
 Required columns are `source`, `target` and `ambiguous` (`true` / `false`);
-`reference` and `note` are optional. A trailing tsheg (U+0F0B, or the
+`id`, `corpus`, `reference` and `note` are optional. `id` is the entry's persistent rule
+id (see `boortho.catalogue`); every bundled entry has one. A trailing tsheg (U+0F0B, or the
 non-breaking U+0F0C) on `source` or `target` is not significant.
 """
 
 from __future__ import annotations
 
 import os
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from importlib.abc import Traversable
 from pathlib import Path
 
@@ -21,6 +22,17 @@ LexiconPath = str | os.PathLike[str]
 
 class LexiconError(ValueError):
     """A lexicon file that cannot be loaded."""
+
+
+def as_paths(
+    paths: LexiconPath | Iterable[LexiconPath] | None,
+) -> tuple[LexiconPath, ...]:
+    """One path, several paths or None, as a tuple of paths."""
+    if paths is None:
+        return ()
+    if isinstance(paths, (str, os.PathLike)):
+        return (paths,)
+    return tuple(paths)
 
 
 def read_lexicon_file(path: LexiconPath | Traversable) -> str:

@@ -9,8 +9,8 @@ the tsheg between the syllables of a multi-syllable entry must be there.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Collection, Iterable, Sequence
+from dataclasses import dataclass, replace
 from typing import Protocol
 
 from boortho.canonical import (
@@ -23,6 +23,13 @@ from boortho.canonical import (
 from boortho.lexicon import Entry
 from boortho.lexicon_format import strip_tsheg
 from boortho.segment import Segmenter, default_segmenter
+from boortho.syllables import is_open
+
+# Particles written onto a syllable that ends in a vowel. ས and ར are only
+# looked for after a form of several syllables: on a single one they make
+# another word too easily (ཆུ, ཆུས, ཆུར).
+ATTACHED = ("འི", "འིའོ", "འོ", "འང", "འམ")
+ATTACHED_TO_LONG_FORMS = ("ས", "ར")
 
 
 def tokenize(text: str) -> list[tuple[int, int]]:
@@ -49,7 +56,7 @@ class CanonicalMatch:
     """An entry matched in the canonical text.
 
     [start, end) are offsets into the canonical text the matcher scanned, not
-    into the text being normalized; a pass maps them back (see `PassMatch`).
+    into the text being normalized; a pass maps them back (see `boortho.passes`).
     """
 
     start: int
@@ -61,19 +68,36 @@ class Matcher:
     """Entries keyed by their canonical source tokens.
 
     Entries are given lowest precedence first: on a clash of canonical
-    source, the later entry wins.
+    source, the later entry wins. An entry whose id is in `disabled` is left
+    out, as if its lexicon did not have it.
+
+    An entry whose source and target both end in a vowel (or in a silent འ) is also recognized with
+    a particle attached (ཕུང་བོ → ཕུང་པོ, so ཕུང་བོའི → ཕུང་པོའི), unless an entry
+    for that very form says otherwise.
     """
 
-    def __init__(self, entries: Iterable[Entry]) -> None:
+    def __init__(
+        self, entries: Iterable[Entry], disabled: Collection[str] = ()
+    ) -> None:
         self._entries: dict[tuple[str, ...], Entry] = {}
         self._has_single_syllable = False
         for entry in entries:
+            if entry.id in disabled:
+                continue
             form = canonicalize(entry.source)
             spans = tokenize(form)
             key = tuple(form[s:e] for s, e in spans)
             self._entries[key] = entry
             if sum(1 for s, _ in spans if is_syllable_char(form[s])) == 1:
                 self._has_single_syllable = True
+        for key, entry in list(self._entries.items()):
+            for particle in _attachable(key, entry):
+                attached = replace(
+                    entry,
+                    source=entry.source + particle,
+                    target=_open_form(entry.target) + particle,
+                )
+                self._entries.setdefault((*key[:-1], key[-1] + particle), attached)
         lengths: dict[str, set[int]] = {}
         for key in self._entries:
             lengths.setdefault(key[0], set()).add(len(key))
@@ -127,6 +151,21 @@ class Matcher:
         return matches
 
 
+def _attachable(key: tuple[str, ...], entry: Entry) -> tuple[str, ...]:
+    """The particles `entry` is also recognized with."""
+    target = canonicalize(entry.target)
+    start, end = tokenize(target)[-1]
+    if not is_open(key[-1]) or not is_open(_open_form(target[start:end])):
+        return ()
+    return ATTACHED if len(key) == 1 else ATTACHED + ATTACHED_TO_LONG_FORMS
+
+
+def _open_form(form: str) -> str:
+    """`form` as a particle is attached to it: without the final འ that only marks
+    where its vowel is (ནམ་མཁའ, ནམ་མཁའི)."""
+    return form.removesuffix("འ")
+
+
 def segmenter_provider(
     segmenter: Segmenter | None,
 ) -> Callable[[], Segmenter]:
@@ -147,8 +186,8 @@ def segmenter_provider(
 class GatedMatch(Protocol):
     """What the gate needs of a match: where it sits and what was found there.
 
-    The members are read-only, so a frozen dataclass (`PassMatch`, `TextMatch`)
-    satisfies the protocol.
+    The members are read-only, so a frozen dataclass (`EntryMatch`) satisfies
+    the protocol.
     """
 
     @property
@@ -195,9 +234,11 @@ def gate(
     # match is the bare syllable (དགུང), so compare spans without that tsheg.
     words = {_without_trailing_tsheg(text, span) for span in backend.word_spans(text)}
     return [
-        (_without_trailing_tsheg(text, (match.start, match.end)) in words)
-        if is_single
-        else True
+        (
+            (_without_trailing_tsheg(text, (match.start, match.end)) in words)
+            if is_single
+            else True
+        )
         for match, is_single in zip(matches, single)
     ]
 

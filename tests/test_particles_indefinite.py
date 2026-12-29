@@ -1,11 +1,11 @@
 """The indefinite group: ported from tibetan-particles tests/test_indefinite.py."""
 import unittest
 
-from tests.helpers import fixed
+from tests.helpers import fix, fixed
 
 G = ["indefinite"]
 SWAPS = [
-    ("ཁྱེད་ཚོ་བསམ་ཅིག།", "ཁྱེད་ཚོ་བསམ་ཞིག།"),        # མ -> ཞིག
+    ("ཁྱེད་ཚོ་བསམ་ཅིག།", "ཁྱེད་ཚོ་བསམ་ཅིག།"),        # མ -> ཞིག is only suggested
     ("འདིར་ཐོན་ཞིག།", "འདིར་ཐོན་ཞིག།"),               # ན has no rule: both occur, left alone
 ]
 UNCHANGED = [
@@ -28,4 +28,5 @@ class Indefinite(unittest.TestCase):
                 self.assertEqual(fixed(text, G), text)
 
     def test_runs_by_default(self):
-        self.assertEqual(fixed("ཁྱེད་ཚོ་བསམ་ཅིག།"), "ཁྱེད་ཚོ་བསམ་ཞིག།")
+        skipped = fix("ཁྱེད་ཚོ་བསམ་ཅིག།").skipped
+        self.assertEqual([(e.found, e.expected) for e in skipped], [("ཅིག", "ཞིག")])

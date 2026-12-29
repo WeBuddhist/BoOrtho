@@ -1,19 +1,26 @@
 """BoOrtho: normalize the orthography of Tibetan texts."""
 
+from boortho.catalogue import ACTIVE, RETIRED, SUGGESTION, Rule, explain, rules
 from boortho.changelog import APPLIED, SUGGESTED, ChangeRecord, EntryRef, RuleRef
 from boortho.check import ERROR, WARNING, Finding, check_lexicons
 from boortho.lexicon import (
-    REPLACEMENT_TYPES,
     LexiconError,
     bundled_lexicon_file,
     load_bundled_lexicon,
 )
 from boortho.find_matches import TextMatch, find_matches
 from boortho.fix_particles import fix_particles
-from boortho.fix_types import fix_abbreviations, fix_archaic, fix_variants
+from boortho.fix_types import (
+    fix_abbreviations,
+    fix_archaic,
+    fix_old_tibetan,
+    fix_variants,
+)
 from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.normalize import NormalizationResult, normalize
+from boortho.normalizer import Normalizer
+from boortho.order import DEFAULT_TYPES, PASS_ORDER, PASSES, REPLACEMENT_TYPES, PassSpec
 from boortho.segment import (
     Segmenter,
     TaggedSegmenter,
@@ -24,6 +31,18 @@ from boortho.segment import (
 )
 
 __all__ = [
+    "ACTIVE",
+    "DEFAULT_TYPES",
+    "Normalizer",
+    "PASSES",
+    "PASS_ORDER",
+    "PassSpec",
+    "RETIRED",
+    "Rule",
+    "SUGGESTION",
+    "explain",
+    "fix_old_tibetan",
+    "rules",
     "APPLIED",
     "ERROR",
     "REPLACEMENT_TYPES",

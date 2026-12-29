@@ -1,0 +1,71 @@
+types	text	expected	status	note
+old-tibetan	མྱི་	མི་	works	མྱ before ི
+old-tibetan	མྱེད་	མེད་	works	མྱ before ེ
+old-tibetan	མྱིང་	མིང་	works	མྱ before ི
+old-tibetan	དམྱིག་	དམིག་	works	མྱ under a prefix
+old-tibetan	པའྀ་	པའི་	works	reversed gigu
+old-tibetan	མྱྀང་	མིང་	works	reversed gigu, then མྱ
+old-tibetan	གྱུརད་	གྱུར་	works	da-drag
+old-tibetan	རྒྱལད་	རྒྱལ་	works	da-drag
+old-tibetan	ཕྱིནད་ཏོ།	ཕྱིན་ཏོ།	works	da-drag before a particle that keeps its trace
+old-tibetan	པའ་	པ་	works	superfluous final འ
+old-tibetan	སྟགི་	སྟག་གི་	works	merged genitive
+old-tibetan	དུསུ་	དུས་སུ་	works	merged སུ
+old-tibetan	བཀུམོ།	བཀུམ་མོ།	works	merged final particle
+old-tibetan	དྲངསྟེ་	དྲངས་ཏེ་	works	merged སྟེ, after a form that exists with ས
+old-tibetan	བྱུངསྟེ་	བྱུང་སྟེ་	works	merged སྟེ, after a form that does not
+old-tibetan	གཅལྟོ།	གཅལ་ཏོ།	works	merged ཏོ
+old-tibetan	ཡིནྟེ་	ཡིན་ཏེ་	works	merged ཏེ, stacked
+old-tibetan	ཡིནཏེ་	ཡིན་ཏེ་	works	merged ཏེ, not stacked
+old-tibetan	དེནི་	དེ་ནི་	works	merged ནི
+old-tibetan	བཙནཕོ་	བཙན་པོ་	works	merged, and ཕོ for པོ
+old-tibetan	འཙལ་	འཚལ་	works	aspiration after འ
+old-tibetan	འཙལད་	འཚལ་	works	aspiration after འ, with a da-drag
+old-tibetan	མཅིས་	མཆིས་	works	aspiration after མ
+old-tibetan	གཆིག་	གཅིག་	works	no aspiration after ག
+old-tibetan	པྱག་	ཕྱག་	works	initial པྱ
+old-tibetan	པྱི་	ཕྱི་	works	initial པྱ
+old-tibetan	སྩོགས་	སོགས་	works	སྩ for ས
+old-tibetan	གསྩན་	གསན་	works	སྩ for ས
+old-tibetan	ཆེད་པོ་	ཆེན་པོ་	works	ད for ན
+old-tibetan	བཙན་པོའྀ་ཕྱག་དུ་	བཙན་པོའི་ཕྱག་དུ་	works	in a phrase
+old-tibetan	བསྟེན་	བསྟེན་	works	ends in སྟེན, not in སྟེ
+old-tibetan	བརྟེན་	བརྟེན་	works	classical
+old-tibetan	བལྟོས་	བལྟོས་	works	classical
+old-tibetan	བརྟོན་	བརྟོན་	works	classical
+old-tibetan	དཔྱིད་	དཔྱིད་	works	པྱ after a prefix is classical
+old-tibetan	པོ་ཉིད་	པོ་ཉིད་	works	not པོ་ཉ
+old-tibetan	ཕོ་བྲང་	ཕོ་བྲང་	works	classical; the reverse rule would be wrong
+old-tibetan	ཨརྠ་	ཨརྠ་	works	Sanskrit
+old-tibetan	སྠཱ་	སྠཱ་	works	Sanskrit
+old-tibetan	ཀྲྀཥྞ་	ཀྲྀཥྞ་	works	Sanskrit vocalic r
+old-tibetan	ཧྲཱིཿ	ཧྲཱིཿ	works	mantra syllable
+old-tibetan	གནད་	གནད་	works	ད after ན is the suffix, not a da-drag
+old-tibetan	དགའ་	དགའ་	works	final འ is needed
+old-tibetan	མཁའ་	མཁའ་	works	final འ is needed
+old-tibetan	བཀའ་	བཀའ་	works	final འ is needed
+old-tibetan	སྩོལ་	སྩོལ་	works	classical སྩ
+old-tibetan	སྩལ་	སྩལ་	works	classical སྩ
+old-tibetan	བཞི་	བཞི་	works	classical
+old-tibetan	མྱ་ངན་	མྱ་ངན་	works	མྱ is kept before a
+old-tibetan	མྱོང་	མྱོང་	works	མྱ is kept before o
+old-tibetan	ལེཡིན་	ལེཡིན་	works	unreadable; no rule may guess
+old-tibetan	རྡོེ་	རྡོེ་	works	an abbreviation, not an Old Tibetan spelling
+old-tibetan	གསོ་	གསོ་	works	ག is a prefix, not a merged syllable
+old-tibetan	བདག་གིས་སངས་རྒྱས་ཀྱི་བསྟན་པ་ལ་དད་པར་བྱའོ།	བདག་གིས་སངས་རྒྱས་ཀྱི་བསྟན་པ་ལ་དད་པར་བྱའོ།	works	a classical sentence
+old-tibetan	གལྟེ་	གལ་ཏེ་	works	merged ཏེ
+old-tibetan	མནྟེ་	མནྟེ་	works	Sanskrit
+old-tibetan	ཀྲྀ་ཏ་	ཀྲྀ་ཏ་	works	Sanskrit: ྀ is the vowel r, so ི is only suggested
+old-tibetan	བྲྀས་	བྲིས་	works	reversed gigu after ྲ, in a syllable that cannot be Sanskrit
+old-tibetan	སྠ་བི་ར་	སྠ་བི་ར་	works	Sanskrit: སྟ is only suggested
+old-tibetan	གསོལད་	གསོལ་	works	da-drag; found in the Derge Kangyur
+old-tibetan	ཡི་གེ་ལ་སྩོགས་པའི་	ཡི་གེ་ལ་སོགས་པའི་	works	a lexicon form inside what botok reads as one word
+old-tibetan	ཨྠིྀ་	ཨྠིྀ་	works	two vowel signs on one letter
+old-tibetan	སོམོ་	སོམོ་	works	two open syllables, not སོམ་མོ
+old-tibetan	ཧྥོརད་	ཧྥོརད་	works	a loanword, Ford
+old-tibetan	པྱ་ཏ་ཧཱུྃ་	པྱ་ཏ་ཧཱུྃ་	works	in a mantra
+old-tibetan	སྨན་ཆེན་ཕོ་བྲང་	སྨན་ཆེན་ཕོ་བྲང་	works	ཆེན་ཕོ would cut ཕོ་བྲང in two
+old-tibetan	བློན་ཆེན་ཕོ་	བློན་ཆེན་པོ་	works	ཕོ for པོ
+old-tibetan	ཏ་པྱ་ཏེ་	ཏ་པྱ་ཏེ་	works	Sanskrit
+old-tibetan	སྠིར་མ་ཏི་	སྠིར་མ་ཏི་	works	Sanskrit, with a Tibetan ending
+old-tibetan	བཛྲ་དུནྟེ་	བཛྲ་དུནྟེ་	works	in a mantra

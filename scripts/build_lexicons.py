@@ -1,5 +1,10 @@
 """Build the three seed lexicons (abbreviation, archaic, variant_spelling) from ``data/``.
 
+The lexicons in ``src/boortho/lexicons/`` started from this script's output, and are
+now edited by hand: entries have been corrected and removed since, and each has a
+persistent id. So the script writes to ``build/seed_lexicons/``, never to the
+package. Compare its output with the package's to find candidate entries.
+
 Run from the repository root, with the package installed (``pip install -e
 '.[dev]'``) or ``PYTHONPATH=src``::
 
@@ -15,8 +20,7 @@ Inputs (all under ``data/res/``):
   ``archaic.tsv`` for candidates whose source is a listed archaic form)
 * ``modern_words.yml`` -> used only to flag ``ambiguous`` entries
 
-The three lexicons go to ``src/boortho/lexicons/`` as package data (and nothing else is written
-there). Helper files go to ``data/res/``: archaic forms that have no target in
+The three lexicons go to ``build/seed_lexicons/``. Helper files go to ``data/res/``: archaic forms that have no target in
 any input are written to ``archaic_unmapped.txt`` for the maintainer to
 complete, and ``variant_spelling_undecided.tsv`` lists candidates whose
 direction is undecided.
@@ -38,7 +42,7 @@ from boortho.canonical import canonicalize
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RES = DATA / "res"
-OUT = ROOT / "src" / "boortho" / "lexicons"
+OUT = ROOT / "build" / "seed_lexicons"
 
 ABBREVIATION_CSV = (
     RES
@@ -444,7 +448,7 @@ def write_unmapped(path: Path, archaic: set[str], mapped: dict[str, Entry]) -> i
 
 def main() -> None:
     """Build all three lexicons and print a short summary."""
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     RES.mkdir(exist_ok=True)
     report = Report()
     archaic = set(read_word_list(ARCHAIC_YML))

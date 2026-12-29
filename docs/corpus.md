@@ -1,0 +1,84 @@
+# What a large corpus says about the rules
+
+On 2026-12-28 every rule, including the passes that are off by default, was run
+over [BoCorpus](https://huggingface.co/datasets/openpecha/BoCorpus): 1,039 texts,
+603 million characters, among them the Derge Kangyur and Tengyur, the Bon
+Kangyur and the Rinchen Terdzod. Rules were then corrected and the run repeated.
+
+## How a rule is judged
+
+The corpus has no corrected version, so it cannot say that a change is right. It
+can say what scribes and editors usually write:
+
+- **For a lexicon entry**: how often each form occurs. The `corpus` column of the
+  lexicons has it as `source:target`.
+- **For each change**: how often the old and the new form occur between the same
+  two neighbours. The change is *supported* if the new form is more frequent
+  there, *contradicted* if the old one is (and occurs more than once), and
+  otherwise the corpus says nothing.
+
+A contradicted change is not always wrong. The Derge Kangyur really writes མྱེད
+and the Bon Kangyur ནམ་ཀ, thousands of times, and undoing that is the purpose of
+the rule. And when two rules act together (གཏན་ཚིག་གི → གཏན་ཚིགས་ཀྱི), each looks
+contradicted on its own.
+
+## Before and after
+
+| | Before | After |
+|---|---|---|
+| changes applied | 264,165 | 226,227 |
+| the same without `OLD-MYA` (མྱི → མི) | 111,060 | 73,997 |
+| of these, supported | 36,008 | 37,501 |
+| of these, contradicted | 35,627 | 15,208 |
+| changes only suggested | 54,743 | 70,004 |
+
+The rules were corrected on the corpus they are measured on, so the second
+column is what they do on these texts, not a forecast for others.
+
+## The genitive after a vowel: འི or ཡི
+
+| after ི ེ ོ ུ | འི | ཡི |
+|---|---|---|
+| prose | 1,268,512 (94%) | 76,125 (6%) |
+| verse | 208,679 (71%) | 87,302 (29%) |
+
+ཡི is a form of verse, used where the line needs the syllable. A separate ཀྱི,
+གྱི or གི after a vowel is rare (5,767, with the agentive), and mostly not a
+genitive: ཡོ་གི is Sanskrit, འགྲོ་གི་རེད is the spoken language. The rule that
+wrote ཡི was contradicted 2,167 times and supported 93 times. It now only
+suggests, འི in general and ཡི in a line of verse that would come out one
+syllable short. The agentive (ས, ཡིས) works the same way.
+
+## What fired too much
+
+| Rule | What it hit | Now |
+|---|---|---|
+| `PAR-QUE-NAM` | འཛིན་ཏམ, where ཏམ is the trace of a ད་དྲག | ཏམ is left alone |
+| `PAR-LAD-SU`, `-TU` | དུ "how many": ཆོས་དུ་དང་ལྡན, གཅིག་དུ་བྲལ | skipped before such words |
+| `PAR-CNV-CING` | ཤིང "tree": སྐྱེད་ཤིང་ལྕང་མ | the same |
+| `PAR-IND-CIG`, `-ZHIG` | ཅིག "one", ཞིག "destroyed", the imperative ཤིག | the same; after མ only suggested |
+| `PAR-INC-KYANG` | ཡང "again": སྙིང་ཏིག་ཡང་ཟབ | only suggested |
+| all particle rules | half a word at the end of a page: དུ་༄༅། །མ | skipped |
+| `OLD-GIGU`, `-VOCALIC`, `-PYA`, `-ASP-*`, `-SPLIT-TE` | mantras and Sanskrit grammar | not next to a Sanskrit syllable |
+| `OLD-0030` ཆེན་ཕོ | ཆེན་ཕོ་བྲང, ཆེན་ཕོ་མོ | an entry never cuts a fixed expression in two |
+
+About a quarter of the variant-spelling entries turned a common spelling into one
+that is no more common. They are now suggestions: see
+[ADR 4](adr/0004-the-corpus-decides-what-is-applied.md).
+
+## Entries from the Monlam dictionary
+
+The Monlam dictionary marks archaic words (བརྡ་རྙིང). Its glosses are of two
+kinds: another spelling of the same word (ཐེ་ཙོམ, ཐེ་ཚོམ) or a synonym. Only the
+first kind became entries, `ARC-0157` and after. Frequent words were left out,
+such as ཅུ, which is glossed ཆུ but is nearly always part of a number.
+
+It also showed that `VAR-0880` was backwards: སོས་གདལ is the archaic form of
+སོས་དལ.
+
+## Still open
+
+- `PAR-CNV-CING` and `PAR-LAD-SU` are still contradicted often.
+- The merged-syllable rules (`OLD-SPLIT-*`) mostly fire on the Pagen manuscripts,
+  too few to judge them by.
+- There is no Old Tibetan text here with a normalized version to compare with.
