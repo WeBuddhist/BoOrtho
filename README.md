@@ -85,7 +85,11 @@ run on a CPU, much more slowly than the other passes.
 - One that differs by tone, aspiration, nasalization or vowel length is only
   suggested (`HOM-CLOSE`). `disable=["HOM-CLOSE"]` makes the pass twice as fast.
 
-For example, སངས་རྒྱས་ཀྱི་བརྟན་པ་ལ་ཕྱག་འཚལ་ལོ། becomes སངས་རྒྱས་ཀྱི་བསྟན་པ་ལ་ཕྱག་འཚལ་ལོ།
+For example, སངས་རྒྱས་ཀྱི་བརྟན་པ་དར་ཞིང་རྒྱས་པར་གྱུར་ཅིག becomes
+སངས་རྒྱས་ཀྱི་བསྟན་པ་དར་ཞིང་རྒྱས་པར་གྱུར་ཅིག
+
+Give it whole texts rather than single phrases: with little context it is rarely
+sure enough to change anything. སངས་རྒྱས་ཀྱི་བརྟན་པ་ལ་ཕྱག་འཚལ་ལོ། alone is left as it is.
 
 It changes about 1 correct syllable in 1,000, and is less reliable on technical
 texts, medical ones for example. See
