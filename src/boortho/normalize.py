@@ -9,6 +9,7 @@ from boortho.normalizer import Normalizer, Paths
 from boortho.order import DEFAULT_TYPES
 from boortho.results import NormalizationResult
 from boortho.segment import Segmenter
+from boortho.tshegs import TshegModel
 
 __all__ = ["NormalizationResult", "normalize"]
 
@@ -23,6 +24,8 @@ def normalize(
     disable: Iterable[str] = (),
     word_lists: Mapping[str, Paths] | None = None,
     spelling_model: SpellingModel | None = None,
+    tsheg_model: TshegModel | None = None,
+    from_ocr: bool = False,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
@@ -50,4 +53,6 @@ def normalize(
         disable=disable,
         word_lists=word_lists,
         spelling_model=spelling_model,
+        tsheg_model=tsheg_model,
+        from_ocr=from_ocr,
     ).normalize(text)

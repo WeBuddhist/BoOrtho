@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 ABBREVIATION = "abbreviation"
+TSHEGS = "tsheg"
 OLD_TIBETAN = "old-tibetan"
 ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
@@ -46,6 +47,17 @@ PASSES = (
         why_here=(
             "First, because an abbreviation is not a syllable: nothing below can "
             "read it, and what it stands for may itself need another pass."
+        ),
+    ),
+    PassSpec(
+        TSHEGS,
+        "TSH",
+        has_lexicon=False,
+        default=False,
+        summary="Find a tsheg that was lost, or put inside a syllable.",
+        why_here=(
+            "Before every pass that reads syllables, because a lost tsheg hides "
+            "two of them; after abbreviations, which are short on purpose."
         ),
     ),
     PassSpec(

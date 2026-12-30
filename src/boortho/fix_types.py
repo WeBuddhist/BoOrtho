@@ -17,6 +17,7 @@ from boortho.homophones import SpellingModel
 from boortho.lexicon import LexiconPath
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import Segmenter
+from boortho.tshegs import TshegModel
 
 
 def _fix_type(
@@ -100,4 +101,24 @@ def fix_homophones(
     """
     return normalize(
         text, types=["homophone"], disable=disable, spelling_model=spelling_model
+    )
+
+
+def fix_tshegs(
+    text: str,
+    from_ocr: bool = False,
+    disable: Iterable[str] = (),
+    tsheg_model: TshegModel | None = None,
+) -> NormalizationResult:
+    """Find lost and misplaced tshegs; equal to `normalize(text, types=["tsheg"])`.
+
+    They are only suggested, unless `from_ocr` is set: then those the model is sure
+    of are applied. Needs the `tshegs` extra, unless `tsheg_model` is given.
+    """
+    return normalize(
+        text,
+        types=["tsheg"],
+        disable=disable,
+        tsheg_model=tsheg_model,
+        from_ocr=from_ocr,
     )

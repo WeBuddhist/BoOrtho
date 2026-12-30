@@ -9,7 +9,7 @@ Rewriting a Tibetan text so each matched form is replaced by its target form, pr
 _Avoid_: Cleaning, correction, standardization
 
 **Replacement type**:
-One of the kinds of rewrite BoOrtho performs: `abbreviation`, `old-tibetan`, `archaic`, `variant-spelling`, `homophone` or `particle`. Each can be enabled or disabled independently.
+One of the kinds of rewrite BoOrtho performs: `abbreviation`, `tsheg`, `old-tibetan`, `archaic`, `variant-spelling`, `homophone` or `particle`. Each can be enabled or disabled independently.
 _Avoid_: Mode, category
 
 **Pass**:
@@ -49,8 +49,12 @@ Another spelling of the same sound, where only the context says which one is rig
 _Avoid_: Variant spelling (there, both spellings are right)
 
 **Margin**:
-How much better the models find another spelling than the one in the text, as a log10. A homophone rule is only followed above its margin.
+How much better the models find another spelling than the one in the text, as a log10. A homophone or tsheg rule is only followed above its margin.
 _Avoid_: Confidence, probability
+
+**Lost tsheg** / **Extra tsheg**:
+A tsheg missing between two syllables (ལསོགས for ལ་སོགས), or standing inside one (སོ་གས for སོགས). Both are common in OCR. A scribe may also have written them so.
+_Avoid_: Merge, split (those are what happens to the syllables)
 
 **Metre**:
 The number of syllables a line of verse should have, taken from the lines around it. A line runs from one shad to the next.

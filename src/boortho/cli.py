@@ -17,8 +17,8 @@ from boortho.catalogue import explain, rules
 from boortho.changelog import ChangeRecord
 from boortho.check import ERROR, check_lexicons
 from boortho.fix_particles import fix_particles
-from boortho.homophone_model import HomophoneModelUnavailable
 from boortho.lexicon import bundled_lexicon_file, type_identifier
+from boortho.model_files import ModelUnavailable
 from boortho.normalize import normalize
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, REPLACEMENT_TYPES
 from boortho.particle_preview import particle_preview
@@ -130,12 +130,13 @@ def _run_normalize(args: argparse.Namespace) -> int:
             replace=args.replace,
             disable=args.disable,
             word_lists=_word_lists(args),
+            from_ocr=args.from_ocr,
         )
     except (
         OSError,
         ValueError,
         SegmenterUnavailableError,
-        HomophoneModelUnavailable,
+        ModelUnavailable,
     ) as error:
         # A file that can't be read or decoded, an unknown type, a bad lexicon,
         # or a library that is not installed.
@@ -188,6 +189,14 @@ def _add_normalize(subparsers: argparse._SubParsersAction) -> None:
         "--replace",
         action="store_true",
         help="use your own lexicons and word lists alone, not the bundled ones too",
+    )
+    parser.add_argument(
+        "--from-ocr",
+        action="store_true",
+        help=(
+            "the text comes out of OCR: the tsheg pass applies what it is sure of, "
+            "instead of only suggesting it"
+        ),
     )
     _add_rule_options(parser)
     parser.set_defaults(run=_run_normalize)
