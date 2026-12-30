@@ -22,7 +22,8 @@ a persistent id. `record.rule_id` in the change log gives the id;
 | 2 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
 | 3 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
 | 4 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 5 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 5 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 6 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
 
 ## `abbreviation`
 
@@ -79,6 +80,15 @@ Retired:
 | Id | Rule | Why |
 | --- | --- | --- |
 | `VAR-0880` | སོས་དལ → སོས་གདལ | backwards: སོས་གདལ is the archaic form (Monlam) and never occurs in BoCorpus; see ARC-0157 |
+
+## `homophone`
+
+Correct a syllable that sounds right but is misspelt here.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `HOM-SAME` | another spelling of exactly the same sound fits far better here | བརྟན → བསྟན | active |  | Decided by a model from the context. The margin is 3.9 (log10). |
+| `HOM-CLOSE` | a spelling that differs by tone, aspiration, nasalization or vowel length fits far better here | གང → ཁང | suggestion |  | Decided by a model from the context. The margin is 5 (log10). |
 
 ## `particle`
 

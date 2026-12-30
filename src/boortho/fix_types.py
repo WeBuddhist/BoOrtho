@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+from boortho.homophones import SpellingModel
 from boortho.lexicon import LexiconPath
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import Segmenter
@@ -86,3 +87,17 @@ def fix_old_tibetan(
     Arguments as for `fix_abbreviations`.
     """
     return _fix_type("old-tibetan", text, lexicon, replace, segmenter)
+
+
+def fix_homophones(
+    text: str,
+    disable: Iterable[str] = (),
+    spelling_model: SpellingModel | None = None,
+) -> NormalizationResult:
+    """Correct misspelt homophones; equal to `normalize(text, types=["homophone"])`.
+
+    Needs the `homophones` extra, unless `spelling_model` is given.
+    """
+    return normalize(
+        text, types=["homophone"], disable=disable, spelling_model=spelling_model
+    )

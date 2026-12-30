@@ -9,7 +9,7 @@ Rewriting a Tibetan text so each matched form is replaced by its target form, pr
 _Avoid_: Cleaning, correction, standardization
 
 **Replacement type**:
-One of the kinds of rewrite BoOrtho performs: `abbreviation`, `old-tibetan`, `archaic`, `variant-spelling` or `particle`. Each can be enabled or disabled independently.
+One of the kinds of rewrite BoOrtho performs: `abbreviation`, `old-tibetan`, `archaic`, `variant-spelling`, `homophone` or `particle`. Each can be enabled or disabled independently.
 _Avoid_: Mode, category
 
 **Pass**:
@@ -43,6 +43,14 @@ _Avoid_: Contraction, short form, ligature
 **Variant spelling**:
 One of several accepted spellings of the same word, where both are correct; the lexicon names the familiar one as the target.
 _Avoid_: Alternative spelling, variant reading (that is Pydurma's term for a reading found in an edition)
+
+**Homophone**:
+Another spelling of the same sound, where only the context says which one is right (བརྟན and བསྟན). It has the _same sound_ when nothing in the pronunciation differs, and a _close sound_ when only tone, aspiration, nasalization or vowel length does.
+_Avoid_: Variant spelling (there, both spellings are right)
+
+**Margin**:
+How much better the models find another spelling than the one in the text, as a log10. A homophone rule is only followed above its margin.
+_Avoid_: Confidence, probability
 
 **Lexicon**:
 The curated list of entries for one replacement type. There is one lexicon per replacement type, so each can be loaded on its own.

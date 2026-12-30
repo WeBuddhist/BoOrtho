@@ -13,12 +13,14 @@ from functools import partial
 
 from boortho.canonical import canonicalize
 from boortho.changelog import SUGGESTED, ChangeRecord
+from boortho.homophones import SpellingModel, homophone_proposals
 from boortho.lexicon import LexiconPath, lexicons_for, load_lexicon
 from boortho.lexicon_format import as_paths, strip_tsheg
 from boortho.matching import Matcher, segmenter_provider
 from boortho.old_tibetan import OLD_TIBETAN_RULES, OldTibetanRule, rewritten
 from boortho.order import (
     DEFAULT_TYPES,
+    HOMOPHONE,
     OLD_TIBETAN,
     PARTICLE,
     REPLACEMENT_TYPES,
@@ -71,6 +73,9 @@ class Normalizer:
     `segmenter` finds words (see `boortho.segment`); when it is left out the
     default backend is built the first time a rule needs one. `groups` and
     `protect` belong to the particle pass: see `boortho.fix_particles`.
+
+    `spelling_model` is what the homophone pass asks (see `boortho.homophones`);
+    when it is left out, the default one is loaded the first time that pass runs.
     """
 
     def __init__(
@@ -84,9 +89,11 @@ class Normalizer:
         word_lists: Mapping[str, Paths] | None = None,
         groups: Iterable[str] | None = None,
         protect: bool = False,
+        spelling_model: SpellingModel | None = None,
     ) -> None:
         self.types = in_pass_order(types)
         self._segmenter = segmenter
+        self._spelling_model = spelling_model
         self._protect = protect
         self._groups = resolve_groups(groups)
         self._disabled = frozenset([disable] if isinstance(disable, str) else disable)
@@ -146,6 +153,8 @@ class Normalizer:
         """What one pass runs, in order: the coded rules, then the lexicon."""
         if name == PARTICLE:
             return [self._particle_proposals]
+        if name == HOMOPHONE:
+            return [self._homophone_proposals]
         rounds: list[Round] = [
             partial(syllable_proposals, rule=rule, final_sa=self._final_sa)
             for rule in self._coded_rules(name)
@@ -164,6 +173,13 @@ class Normalizer:
             return []
         return [rule for rule in OLD_TIBETAN_RULES if rule.id not in self._disabled]
 
+    def _homophone_proposals(self, text: str) -> list[Proposal]:
+        if self._spelling_model is None:
+            from boortho.homophone_model import load
+
+            self._spelling_model = load()
+        return homophone_proposals(text, self._spelling_model, self._disabled)
+
     def _particle_proposals(self, text: str) -> list[Proposal]:
         return [
             Proposal(s.start, s.end, s.found, s.expected, s.status, s.rule)
@@ -181,8 +197,8 @@ class Normalizer:
         )
 
     def find_matches(self, text: str) -> list[TextMatch]:
-        """What each pass but the particle one recognizes in `text` as it
-        stands, ordered by position, then in pass order."""
+        """What the passes that have a lexicon recognize in `text` as it stands,
+        ordered by position, then in pass order."""
         provider = segmenter_provider(self._segmenter)
         matches = [
             TextMatch(
@@ -227,7 +243,7 @@ class Normalizer:
         return sorted(matches, key=lambda m: (m.start, order[m.replacement_type]))
 
     def lookup(self, form: str) -> LookupResult:
-        """What each pass but the particle one makes of `form` as a whole."""
+        """What the passes that have a lexicon make of `form` as a whole."""
         syllable = canonicalize(strip_tsheg(form))
         matches = [
             LookupMatch(
