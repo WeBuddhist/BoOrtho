@@ -21,17 +21,22 @@ import json
 import os
 from collections.abc import Sequence
 from functools import lru_cache
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from boortho.canonical import canonicalize
 from boortho.homophones import Judgement, Preferred
+from boortho.model_files import (
+    LANGUAGE_MODEL,
+    ModelUnavailable,
+    directory,
+    load_kenlm,
+    load_onnx,
+)
 
 if TYPE_CHECKING:
     import numpy as np
 
 SPELLING_MODEL = "BDRC/Bo-Sounds-to-Spelling@027c205de3e365fd5d930f960ca8bf22e44befa2"
-LANGUAGE_MODEL = "BDRC/BoKenlm-syl-heldout@e1e9e1052e9f2a89e403c9946149a3d47445f02e"
 
 KENLM_WEIGHT = 0.5
 KENLM_REACH = 4  # syllables on each side
@@ -40,7 +45,7 @@ OVERLAP = 32  # syllables a window shares with the next, so that each has contex
 _NEVER = -1e9
 
 
-class HomophoneModelUnavailable(ImportError):
+class HomophoneModelUnavailable(ModelUnavailable):
     """The libraries the homophone pass needs are not installed."""
 
 
@@ -51,38 +56,21 @@ def load(
 ) -> HomophoneModel:
     """The two models, each from a local directory or from Hugging Face
     (`repo` or `repo@revision`), where they are downloaded once."""
+    files = ["model.int8.onnx", "spellings.tsv", "config.json"]
     try:
-        import kenlm
-        import onnxruntime
+        where = directory(spelling, files)
+        session = load_onnx(where / files[0])
+        language_model = load_kenlm(language)
     except ImportError as error:
         raise HomophoneModelUnavailable(
             "the homophone pass needs its models' libraries: "
             'pip install "boortho[homophones]"'
         ) from error
-    directory = _directory(spelling)
-    session = onnxruntime.InferenceSession(
-        str(directory / "model.int8.onnx"), providers=["CPUExecutionProvider"]
-    )
-    config = kenlm.Config()
-    config.load_method = kenlm.LoadMethod.LAZY  # mapped, not read into memory
-    language_model = kenlm.Model(str(_directory(language) / "model.binary"), config)
     return HomophoneModel(
         session,
         language_model,
-        (directory / "spellings.tsv").read_text(encoding="utf-8"),
-        json.loads((directory / "config.json").read_text(encoding="utf-8")),
-    )
-
-
-def _directory(where: str | os.PathLike[str]) -> Path:
-    if Path(where).is_dir():
-        return Path(where)
-    from huggingface_hub import snapshot_download
-
-    repo, _, revision = str(where).partition("@")
-    wanted = ["model.int8.onnx", "model.binary", "spellings.tsv", "config.json"]
-    return Path(
-        snapshot_download(repo, revision=revision or None, allow_patterns=wanted)
+        (where / "spellings.tsv").read_text(encoding="utf-8"),
+        json.loads((where / "config.json").read_text(encoding="utf-8")),
     )
 
 

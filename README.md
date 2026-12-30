@@ -2,7 +2,7 @@
 
 BoOrtho normalizes the spelling of a Tibetan text. It writes abbreviations out,
 replaces archaic words and variant spellings by the forms modern readers
-expect, corrects homophones, and gives particles the form their context calls
+expect, finds lost tshegs, corrects homophones, and gives particles the form their context calls
 for.
 
 It never changes anything silently: each change is logged with its place in the
@@ -39,11 +39,12 @@ wrote, always in this order:
 | | Pass | What it does | By default |
 |---|---|---|---|
 | 1 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
-| 2 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
-| 3 | `archaic` | replaces archaic words by their modern form | yes |
-| 4 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 5 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 6 | `particle` | gives a particle the form the syllable before calls for | no |
+| 2 | `tsheg` | finds a tsheg that was lost, or put inside a syllable | no |
+| 3 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
+| 4 | `archaic` | replaces archaic words by their modern form | yes |
+| 5 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
+| 6 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 7 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -65,8 +66,35 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 
 ```
 
-`fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
+`fix_abbreviations`, `fix_tshegs`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
 `fix_homophones` and `fix_particles` each run one pass.
+
+### Tshegs
+
+The `tsheg` pass finds the most common mistake of OCR, ལསོགས་པ for ལ་སོགས་པ, and the
+reverse, སོ་གས་པ for སོགས་པ. It asks a small model that reads letters, and needs its
+libraries:
+
+```bash
+pip install "boortho[tshegs] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+```
+
+By default every change is only suggested, because in a manuscript this is often
+how the scribe wrote it. For a text that comes out of OCR, `from_ocr=True` applies
+the changes the model is sure of (`TSH-LOST`, `TSH-EXTRA`, `TSH-MOVED`) and still
+only suggests the others (`TSH-LOST-MAYBE`, ...):
+
+```python
+from boortho import fix_tshegs
+
+fix_tshegs(text)                 # suggestions, for a manuscript or a modern book
+fix_tshegs(text, from_ocr=True)  # corrections, for the output of an OCR engine
+```
+
+Only tshegs are added or removed. Sanskrit and scribes' abbreviations are left
+alone, and so is the last syllable of a text that stops without a tsheg or a shad:
+give it whole pages rather than single lines. What it gains on real OCR is in
+[ADR 7](docs/adr/0007-a-model-finds-lost-tshegs.md).
 
 ### Homophones
 
@@ -123,6 +151,8 @@ Everything BoOrtho consults can be extended, replaced or switched off:
 | switch rules off | `disable=["ABB-0090", "PAR-GEN-KYI"]` |
 | extend the word lists | `word_lists={"da-drag": "mine.txt"}` |
 | find words another way | `segmenter=...` (see `boortho.segment`) |
+| apply the sure tsheg changes to an OCR text | `from_ocr=True` |
+| use another model for tshegs | `tsheg_model=...` (see `boortho.tshegs`) |
 | use another model for homophones | `spelling_model=...` (see `boortho.homophones`) |
 
 When two entries have the same source, the last file given wins, and your

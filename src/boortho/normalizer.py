@@ -24,6 +24,7 @@ from boortho.order import (
     OLD_TIBETAN,
     PARTICLE,
     REPLACEMENT_TYPES,
+    TSHEGS,
     in_pass_order,
 )
 from boortho.origins import OriginMap
@@ -44,6 +45,7 @@ from boortho.results import (
     TextMatch,
 )
 from boortho.segment import Segmenter
+from boortho.tshegs import TshegModel, tsheg_proposals
 from boortho.word_lists import (
     DA_DRAG,
     FINAL_SA,
@@ -76,6 +78,10 @@ class Normalizer:
 
     `spelling_model` is what the homophone pass asks (see `boortho.homophones`);
     when it is left out, the default one is loaded the first time that pass runs.
+    `tsheg_model` is the same for the tsheg pass (see `boortho.tshegs`).
+
+    `from_ocr` says that the text comes out of OCR. The tsheg pass then applies the
+    changes it is sure of, instead of only suggesting them.
     """
 
     def __init__(
@@ -90,10 +96,14 @@ class Normalizer:
         groups: Iterable[str] | None = None,
         protect: bool = False,
         spelling_model: SpellingModel | None = None,
+        tsheg_model: TshegModel | None = None,
+        from_ocr: bool = False,
     ) -> None:
         self.types = in_pass_order(types)
         self._segmenter = segmenter
         self._spelling_model = spelling_model
+        self._tsheg_model = tsheg_model
+        self._from_ocr = from_ocr
         self._protect = protect
         self._groups = resolve_groups(groups)
         self._disabled = frozenset([disable] if isinstance(disable, str) else disable)
@@ -155,6 +165,8 @@ class Normalizer:
             return [self._particle_proposals]
         if name == HOMOPHONE:
             return [self._homophone_proposals]
+        if name == TSHEGS:
+            return [self._tsheg_proposals]
         rounds: list[Round] = [
             partial(syllable_proposals, rule=rule, final_sa=self._final_sa)
             for rule in self._coded_rules(name)
@@ -172,6 +184,13 @@ class Normalizer:
         if name != OLD_TIBETAN:
             return []
         return [rule for rule in OLD_TIBETAN_RULES if rule.id not in self._disabled]
+
+    def _tsheg_proposals(self, text: str) -> list[Proposal]:
+        if self._tsheg_model is None:
+            from boortho.tsheg_model import load
+
+            self._tsheg_model = load()
+        return tsheg_proposals(text, self._tsheg_model, self._disabled, self._from_ocr)
 
     def _homophone_proposals(self, text: str) -> list[Proposal]:
         if self._spelling_model is None:

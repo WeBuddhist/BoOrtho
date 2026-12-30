@@ -32,9 +32,11 @@ from boortho.order import (
     PARTICLE,
     PASS_ORDER,
     PASSES,
+    TSHEGS,
     in_pass_order,
 )
 from boortho.rules import PARTICLE_RULES, VOWEL_SIGNS, ParticleRule
+from boortho.tshegs import TSHEG_RULES
 
 ACTIVE = "active"
 SUGGESTION = "suggestion"
@@ -112,6 +114,21 @@ def _homophone_rules() -> list[Rule]:
     ]
 
 
+def _tsheg_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=TSHEGS,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+        for rule in TSHEG_RULES
+    ]
+
+
 def _example(rule: ParticleRule) -> str:
     letter = rule.letters[0]
     return f"པ{letter}" if letter in VOWEL_SIGNS else letter
@@ -182,6 +199,8 @@ def _catalogue() -> dict[str, Rule]:
             found += _old_tibetan_rules()
         if spec.has_lexicon:
             found += _lexicon_rules(spec.name)
+        if spec.name == TSHEGS:
+            found += _tsheg_rules()
         if spec.name == HOMOPHONE:
             found += _homophone_rules()
         if spec.name == PARTICLE:

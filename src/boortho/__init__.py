@@ -16,6 +16,7 @@ from boortho.fix_types import (
     fix_archaic,
     fix_homophones,
     fix_old_tibetan,
+    fix_tshegs,
     fix_variants,
 )
 from boortho.particle_preview import ParticleEdit, particle_preview
@@ -32,6 +33,7 @@ from boortho.segment import (
     Token,
     default_segmenter,
 )
+from boortho.tshegs import TshegModel
 
 __all__ = [
     "ACTIVE",
@@ -70,6 +72,7 @@ __all__ = [
     "SpellingModel",
     "Span",
     "TextMatch",
+    "TshegModel",
     "bundled_lexicon_file",
     "check_lexicons",
     "default_segmenter",
@@ -78,6 +81,7 @@ __all__ = [
     "fix_archaic",
     "fix_homophones",
     "fix_particles",
+    "fix_tshegs",
     "fix_variants",
     "load_bundled_lexicon",
     "lookup",

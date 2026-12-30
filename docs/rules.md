@@ -19,17 +19,31 @@ a persistent id. `record.rule_id` in the change log gives the id;
 |  | Pass | What it does | Why it runs there | By default |
 | --- | --- | --- | --- | --- |
 | 1 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | First, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
-| 2 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
-| 3 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
-| 4 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 5 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 6 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 2 | `tsheg` | Find a tsheg that was lost, or put inside a syllable. | Before every pass that reads syllables, because a lost tsheg hides two of them; after abbreviations, which are short on purpose. | no |
+| 3 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
+| 4 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
+| 5 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
+| 6 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 7 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
 
 ## `abbreviation`
 
 Write abbreviations (bskungs yig) out in full.
 
 Lexicon: [`abbreviation.tsv`](../src/boortho/lexicons/abbreviation.tsv), 337 entries, 16 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
+
+## `tsheg`
+
+Find a tsheg that was lost, or put inside a syllable.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `TSH-LOST` | a tsheg is missing inside what is written as one syllable | ལསོགས → ལ་སོགས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-LOST-MAYBE` | a tsheg is missing inside what is written as one syllable | ལསོགས → ལ་སོགས | suggestion |  | Decided by a model from the context, with less certainty. |
+| `TSH-EXTRA` | a tsheg stands inside a syllable | སོ་གས → སོགས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-EXTRA-MAYBE` | a tsheg stands inside a syllable | སོ་གས → སོགས | suggestion |  | Decided by a model from the context, with less certainty. |
+| `TSH-MOVED` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-MOVED-MAYBE` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context, with less certainty. |
 
 ## `old-tibetan`
 
