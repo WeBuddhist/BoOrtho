@@ -25,6 +25,7 @@ from boortho.lexicon import load_bundled_lexicon
 from boortho.lexicon_format import read_lexicon_file, read_rows
 from boortho.homophones import HOMOPHONE_RULES
 from boortho.old_tibetan import OLD_TIBETAN_RULES
+from boortho.metre import METRE_RULES
 from boortho.order import (
     HOMOPHONE,
     OLD_TIBETAN,
@@ -141,6 +142,21 @@ def _particle_rules() -> list[Rule]:
     ]
 
 
+def _metre_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=PARTICLE,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            reference="docs/corpus.md",
+        )
+        for rule in METRE_RULES
+    ]
+
+
 def _retired_rules() -> list[Rule]:
     resource = files("boortho") / "lexicons" / "retired.tsv"
     types = {spec.id_prefix: spec.name for spec in PASSES}
@@ -170,6 +186,7 @@ def _catalogue() -> dict[str, Rule]:
             found += _homophone_rules()
         if spec.name == PARTICLE:
             found += _particle_rules()
+            found += _metre_rules()
     found += _retired_rules()
     catalogue = {rule.id: rule for rule in found}
     if len(catalogue) != len(found):

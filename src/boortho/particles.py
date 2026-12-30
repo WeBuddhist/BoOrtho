@@ -46,9 +46,11 @@ from importlib import resources
 from typing import Iterable
 
 from boortho.changelog import APPLIED, SUGGESTED, RuleRef
+from boortho.metre import metre_swaps
 from boortho.protect import near_sanskrit, protected_spans
 from boortho.rules import (
-    AGENTIVE, DA_DRAG, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, OLD_INCLUSIVE, SAFE_WHITELIST, VOWEL_SIGNS,
+    AGENTIVE, DA_DRAG, DEFAULT_GROUPS, GROUP_SPECS, GROUPS, METRE, OLD_INCLUSIVE, SAFE_WHITELIST,
+    VOWEL_SIGNS,
 )
 from boortho.segment import Segmenter, TaggedSegmenter, Token, default_segmenter
 
@@ -175,7 +177,7 @@ def resolve_groups(groups: Iterable[str] | None) -> tuple[str, ...]:
     if groups is None:
         return DEFAULT_GROUPS
     names = tuple(groups)
-    unknown = [g for g in names if g not in GROUP_SPECS]
+    unknown = [g for g in names if g not in GROUPS]
     if unknown:
         raise ValueError(f"unknown particle group(s) {unknown}; choose from {list(GROUPS)}")
     return names
@@ -268,8 +270,12 @@ def find_swaps(text: str, segmenter: Segmenter | None = None, groups: Iterable[s
     it is inside a protected span (mantra clause or bracket quote, see protect.py): then it is SUGGESTED."""
     names = resolve_groups(groups)
     toks = _tokens(text, segmenter)
-    swaps = [s for name in names for s in _group_swaps(text, toks, GROUP_SPECS[name], lists)
+    swaps = [s for name in names if name != METRE for s in _group_swaps(text, toks, GROUP_SPECS[name], lists)
              if s.rule.id not in disabled]
+    if METRE in names:
+        taken = [(s.start, s.end) for s in swaps]
+        swaps += [Swap(m.start, m.end, m.found, m.expected, RuleRef(METRE, m.rule.id), SUGGESTED)
+                  for m in metre_swaps(text, disabled) if not _overlaps(m.start, m.end, taken)]
     swaps.sort(key=lambda s: s.start)
     spans = [(s.start, s.end) for s in protected_spans(text)] if protect and swaps else []
     return [replace(s, status=SUGGESTED) if _overlaps(s.start, s.end, spans) else s for s in swaps]

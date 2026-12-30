@@ -135,3 +135,9 @@ Give a particle the form the syllable before it calls for.
 | `PAR-CNV-CING` | converb: after ད ག བ, ཞིང ཤིང → ཅིང | -ད་ཞིང → -ད་ཅིང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-CIG` | indefinite: after ད, ཞིག → ཅིག | -ད་ཞིག → -ད་ཅིག | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-ZHIG` | indefinite: after མ, ཅིག → ཞིག | -མ་ཅིག → -མ་ཞིག | suggestion | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-MET-GEN-SEPARATE` | genitive: in a line of verse one syllable too short, -འི → -་ཡི | པའི → པ་ཡི | suggestion | docs/corpus.md |  |
+| `PAR-MET-GEN-ATTACHED` | genitive: in a line of verse one syllable too long, -་ཡི → -འི | པ་ཡི → པའི | suggestion | docs/corpus.md |  |
+| `PAR-MET-AGT-SEPARATE` | agentive: in a line of verse one syllable too short, -ས → -་ཡིས | པས → པ་ཡིས | suggestion | docs/corpus.md |  |
+| `PAR-MET-AGT-ATTACHED` | agentive: in a line of verse one syllable too long, -་ཡིས → -ས | པ་ཡིས → པས | suggestion | docs/corpus.md |  |
+| `PAR-MET-INC-SEPARATE` | inclusive: in a line of verse one syllable too short, -འང → -་ཡང | པའང → པ་ཡང | suggestion | docs/corpus.md |  |
+| `PAR-MET-INC-ATTACHED` | inclusive: in a line of verse one syllable too long, -་ཡང → -འང | པ་ཡང → པའང | suggestion | docs/corpus.md |  |
