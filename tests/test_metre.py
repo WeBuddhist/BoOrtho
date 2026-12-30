@@ -3,7 +3,7 @@
 import pytest
 
 from boortho import normalize
-from boortho.metre import lines, metre, metre_swaps
+from boortho.metre import metre_swaps, verse_length, verse_lines
 from tests.helpers import RecordedSegmenter
 
 SEVEN = "སངས་རྒྱས་ཆོས་དང་དགེ་འདུན་ལ"
@@ -42,6 +42,7 @@ def test_the_other_form_gives_the_line_its_length(line, rule, found, expected):
         "རྒྱལ་བའི་བཀའ་བཞིན་བྱེད",  # two syllables short: something else is wrong
         "རྒྱལ་བའི་བཀའ་དང་བླ་མའི",  # two particles could be the one
         "རྒྱལ་བའི་བཀའ་བཞིན་བྱེད་པའོ",  # པའོ is read as two syllables
+        "ཁྱེའུའི་དང་པོ་གཡས་པ་དབུག",  # so is ཁྱེའུ
         "རྒྱལ་བའི་པདྨ་དམར་པོ་མཐོང",  # པདྨ is read པད་མ
         "ལུས་ངག་ཡིད་གསུམ་གྱིས་ཕྱག",  # ས is part of the word
         "བླ་མ་ཡི་གེ་འབྲི་བར་བྱེད་པ",  # ཡི་གེ, not a genitive
@@ -57,15 +58,21 @@ def test_prose_has_no_metre():
     assert metre_swaps(text) == []
 
 
+def test_a_refrain_is_part_of_the_metre():
+    stanza = f"།{SEVEN}། །{SEVEN}། །རྒྱལ་བའི་བཀའ་བཞིན་བྱེད་པ། "
+
+    assert metre_swaps(stanza * 4) == []
+
+
 def test_three_written_lengths_and_one_possible_make_a_metre():
-    found = lines(verse("རྒྱལ་བ").replace(SEVEN, "རིན་ཆེན་མགོན་པོ་རྒྱུ་བའོ", 1))
+    found = verse_lines(verse("རྒྱལ་བ").replace(SEVEN, "རིན་ཆེན་མགོན་པོ་རྒྱུ་བའོ", 1))
 
     assert [len(line) for line in found] == [6, 7, 2, 7, 7]
-    assert metre(found, 2) == 7
+    assert verse_length(found, 2) == 7
 
 
 def test_a_new_line_or_a_page_head_is_not_a_syllable_or_an_end():
-    [line] = lines("༄༅། །སངས་རྒྱས་\nཆོས་དང་\n")
+    [line] = verse_lines("༄༅། །སངས་རྒྱས་\nཆོས་དང་\n")
 
     assert len(line) == 4
 

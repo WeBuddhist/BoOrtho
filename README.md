@@ -95,6 +95,10 @@ It changes about 1 correct syllable in 1,000, and is less reliable on technical
 texts, medical ones for example. See
 [ADR 5](docs/adr/0005-a-model-corrects-homophones.md).
 
+In verse, the `particle` pass also suggests པ་ཡི for པའི (or the reverse) when that
+gives a line the length of the lines around it. It never applies this:
+[ADR 6](docs/adr/0006-the-metre-only-suggests.md).
+
 ## Rules and their ids
 
 Every rule has a persistent id, such as `ABB-0090` for a lexicon entry or

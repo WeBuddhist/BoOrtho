@@ -6,8 +6,8 @@ the poet takes the one that gives the line its length. When a line is one
 syllable off and one of these particles can put it right, `metre_swaps` suggests
 the other form. It is only ever a suggestion: the line can also have lost a word.
 
-Not everything written as one syllable is read as one. Poets count པའོ and པའམ as
-one or as two, and པདྨ is read པད་མ. So a line has a range of lengths, and is only
+Not everything written as one syllable is read as one. Poets count པའོ, པའམ and
+ལེའུ as one or as two, and པདྨ is read པད་མ. So a line has a range of lengths, and is only
 off when the length it should have is outside that range.
 
 What the rule is worth was measured on BoCorpus: see docs/corpus.md.
@@ -16,7 +16,6 @@ What the rule is worth was measured on BoCorpus: see docs/corpus.md.
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -53,8 +52,8 @@ class Line:
         return max(length - self.most, 0) + min(length - len(self), 0)
 
 
-# Written onto a vowel, but a syllable of their own when the metre wants one.
-_OFTEN_TWO = re.compile(".(?:འོ|འམ)$")
+# Written onto a vowel, but a syllable of their own when the metre wants one: པའོ, པའམ, ལེའུ.
+_OFTEN_TWO = re.compile(".འ(?:[ོུ]|མ$)")
 # Sanskrit words the syllable table allows, although they are read as two.
 _TWO = ("པདྨ", "ཀརྨ")
 _STACK = re.compile("[ཀ-ཬ]")
@@ -68,7 +67,7 @@ def _more(syllable: str) -> int:
     return int(_OFTEN_TWO.search(syllable) is not None)
 
 
-def lines(text: str) -> list[Line]:
+def verse_lines(text: str) -> list[Line]:
     """The lines of `text` that have a syllable, in text order."""
     found, start = [], 0
     for end in [m.start() for m in _LINE_END.finditer(text)] + [len(text)]:
@@ -80,17 +79,22 @@ def lines(text: str) -> list[Line]:
     return found
 
 
-def metre(lines: Sequence[Line], i: int) -> int | None:
+def verse_length(lines: Sequence[Line], i: int) -> int | None:
     """The length line `i` should have: that of the two lines before it and the two after it.
 
     All four must be able to have that length, and three must be written with it. None where they
-    are not, as in prose."""
+    are not, as in prose, and where a line of another length is part of the pattern: a refrain of
+    six syllables after every two lines of nine."""
     if not 2 <= i < len(lines) - 2:
         return None
     around = [lines[i - 2], lines[i - 1], lines[i + 1], lines[i + 2]]
     lengths = [len(line) for line in around]
     length = max(lengths, key=lengths.count)
     if lengths.count(length) < 3 or any(line.off(length) for line in around):
+        return None
+    written = len(lines[i])
+    further = [*lines[max(i - 5, 0) : i - 2], *lines[i + 3 : i + 6]]
+    if written != length and written in map(len, further):
         return None
     return length if SHORTEST <= length <= LONGEST else None
 
@@ -164,9 +168,9 @@ def metre_swaps(text: str, disabled: Collection[str] = ()) -> list[MetreSwap]:
     Only in a line that is one syllable off, and only when a single particle can put it right:
     with two, nothing says which. A switched-off rule still counts as a way to put it right."""
     found = []
-    all_lines = lines(text)
+    all_lines = verse_lines(text)
     for i, line in enumerate(all_lines):
-        length = metre(all_lines, i)
+        length = verse_length(all_lines, i)
         if length is None or abs(gain := line.off(length)) != 1:
             continue
         swaps = _swaps(text, line, gain)
@@ -220,9 +224,3 @@ def _attached(text: str, line: Line, k: int, rule: MetreRule) -> MetreSwap | Non
             return None
     at = before_end - (len(before) > 1 and before.endswith("འ"))
     return MetreSwap(at, end, text[at:end], rule.joined, rule)
-
-
-def line_at(all_lines: Sequence[Line], at: int) -> int | None:
-    """The index of the line that holds position `at`, or None between two lines."""
-    i = bisect_right([line.start for line in all_lines], at) - 1
-    return i if i >= 0 and at <= all_lines[i].end else None

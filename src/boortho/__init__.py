@@ -20,6 +20,7 @@ from boortho.fix_types import (
 )
 from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
+from boortho.metre import Line, verse_length, verse_lines
 from boortho.normalize import NormalizationResult, normalize
 from boortho.normalizer import Normalizer
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, PASSES, REPLACEMENT_TYPES, PassSpec
@@ -55,6 +56,7 @@ __all__ = [
     "Finding",
     "Judgement",
     "LexiconError",
+    "Line",
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
@@ -81,4 +83,6 @@ __all__ = [
     "lookup",
     "normalize",
     "particle_preview",
+    "verse_length",
+    "verse_lines",
 ]

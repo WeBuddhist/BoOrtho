@@ -52,6 +52,10 @@ _Avoid_: Variant spelling (there, both spellings are right)
 How much better the models find another spelling than the one in the text, as a log10. A homophone rule is only followed above its margin.
 _Avoid_: Confidence, probability
 
+**Metre**:
+The number of syllables a line of verse should have, taken from the lines around it. A line runs from one shad to the next.
+_Avoid_: Rhythm, scansion
+
 **Lexicon**:
 The curated list of entries for one replacement type. There is one lexicon per replacement type, so each can be loaded on its own.
 _Avoid_: Dictionary, mapping, word list
