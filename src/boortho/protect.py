@@ -65,7 +65,8 @@ def protected_spans(text):
 NOT_TIBETAN = re.compile(
     "[\u0f71\u0f7f\u0f82\u0f83\u0f84"      # long vowel, visarga, the two nasal signs with a moon, virama
     "\u0f4a-\u0f4e\u0f65\u0f69"            # retroflex letters, ssa, kssa
-    "\u0f9a-\u0f9e\u0fb5\u0fb7\u0fb9]"      # the same below another letter, and ha below another letter
+    "\u0f9a-\u0f9e\u0fb5\u0fb9]"            # the same below another letter
+    "|(?<!\u0f63)\u0fb7"                   # ha below another letter, except in lha
     "|\u0f68\u0f7c?\u0f7e"                  # om, am
     "|\u0f5b\u0fb2"                         # dzra, as in vajra
     "|[\u0f40\u0f42\u0f4f\u0f51\u0f54\u0f56\u0f58][\u0f90-\u0fac]"  # a stack under k g t d p b m
