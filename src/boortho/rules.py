@@ -12,6 +12,7 @@ the form are in a table, and BoCorpus (600 million characters) agrees: see docs/
   * གྱང, an old form of ཀྱང and ཡང, is rewritten after every letter.
   * where a grammar has a rule but the corpus agrees less than 95% of the time, or most of what the rule
     finds is another word, the rule is only suggested (`Variant.suggested`).
+  * the metre group chooses between the two forms a particle has after a vowel, in verse: see metre.py.
   * after a vowel sign the genitive and agentive are not a form to swap but a choice: attached (འི, ས), or
     a syllable of their own (ཡི, ཡིས) when a line of verse needs it. See `Variant.attached`.
 
@@ -173,7 +174,8 @@ GROUP_SPECS = {g.name: g for g in (
     )),
 )}
 
-GROUPS = tuple(GROUP_SPECS)                                   # names, in the order they run
+METRE = "metre"                                               # its rules have their own shape: see metre.py
+GROUPS = (*GROUP_SPECS, METRE)                                # names, in the order they run
 DEFAULT_GROUPS = GROUPS                                       # every rule
 
 

@@ -159,7 +159,7 @@ class TestZhingIsNeverSwapped(unittest.TestCase):
 class TestBotokOnlyGroups(unittest.TestCase):
     def test_group_names(self):
         self.assertEqual(set(GROUPS), {"genitive", "quote", "inclusive", "ending", "question", "ladon",
-                                       "connective", "converb", "indefinite"})
+                                       "connective", "converb", "indefinite", "metre"})
 
     def test_wrong_forms_are_swapped(self):
         for group, wrong, expected in BOTOK_FIXES:

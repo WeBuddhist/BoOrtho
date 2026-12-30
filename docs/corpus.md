@@ -49,6 +49,32 @@ wrote ཡི was contradicted 2,167 times and supported 93 times. It now only
 suggests, འི in general and ཡི in a line of verse that would come out one
 syllable short. The agentive (ས, ཡིས) works the same way.
 
+## The metre
+
+Measured on 2026-12-30 on BoCorpus without the Pagen Project: 1,038 texts, 154
+million syllables. In 2.48 million lines the lines around call for one length, and
+97.0% of these can be read with it.
+
+Where a line has its length with one form of a particle and not with the other,
+this is how often the form in the text is the one that fits:
+
+| | written onto the syllable | separate |
+|---|---|---|
+| genitive, འི / ཡི | 570,389 of 575,407 (99.1%) | 115,624 of 116,119 (99.6%) |
+| agentive, ས / ཡིས | 127,901 of 128,221 (99.8%) | 50,657 of 50,798 (99.7%) |
+| འང / ཡང | 10,242 of 10,484 (97.7%) | 34,579 of 34,734 (99.6%) |
+
+The agentive was only counted in པས and བས, where the ས is sure to be one.
+
+- The rules make 5,142 suggestions, about one in 30,000 syllables. Of these, 4,021
+  are འི → ཡི.
+- To test them, 18,207 right forms were swapped for the other one. The rules
+  suggested the right form again for 88.0%, said nothing for 12.0% and suggested
+  something wrong 3 times.
+- Final པའོ is counted as one syllable in 17,082 lines and as two in 13,658, final
+  པའམ as one in 537 and as two in 1,386. That is why both counts are allowed.
+  ལེའུ, ཁྱེའུ and the like were added after this measurement, on the same grounds.
+
 ## What fired too much
 
 | Rule | What it hit | Now |
