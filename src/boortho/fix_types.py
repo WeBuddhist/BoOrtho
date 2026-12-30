@@ -90,6 +90,11 @@ def fix_old_tibetan(
     return _fix_type("old-tibetan", text, lexicon, replace, segmenter)
 
 
+def fix_visarga(text: str, disable: Iterable[str] = ()) -> NormalizationResult:
+    """Tell ཿ from ༔; equal to `normalize(text, types=["visarga"])`."""
+    return normalize(text, types=["visarga"], disable=disable)
+
+
 def fix_homophones(
     text: str,
     disable: Iterable[str] = (),

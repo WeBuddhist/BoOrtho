@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
+VISARGA = "visarga"
 ABBREVIATION = "abbreviation"
 TSHEGS = "tsheg"
 OLD_TIBETAN = "old-tibetan"
@@ -39,13 +40,24 @@ class PassSpec:
 
 PASSES = (
     PassSpec(
+        VISARGA,
+        "VIS",
+        has_lexicon=False,
+        default=False,
+        summary="Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other.",
+        why_here=(
+            "First, because ཿ is part of its syllable and ༔ is not: until this is "
+            "settled, no other pass can read the syllable before it."
+        ),
+    ),
+    PassSpec(
         ABBREVIATION,
         "ABB",
         has_lexicon=True,
         default=True,
         summary="Write abbreviations (bskungs yig) out in full.",
         why_here=(
-            "First, because an abbreviation is not a syllable: nothing below can "
+            "Before the rest, because an abbreviation is not a syllable: nothing below can "
             "read it, and what it stands for may itself need another pass."
         ),
     ),

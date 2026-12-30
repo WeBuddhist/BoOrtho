@@ -18,6 +18,7 @@ from boortho.fix_types import (
     fix_old_tibetan,
     fix_tshegs,
     fix_variants,
+    fix_visarga,
 )
 from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
@@ -83,6 +84,7 @@ __all__ = [
     "fix_particles",
     "fix_tshegs",
     "fix_variants",
+    "fix_visarga",
     "load_bundled_lexicon",
     "lookup",
     "normalize",

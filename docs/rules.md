@@ -18,13 +18,25 @@ a persistent id. `record.rule_id` in the change log gives the id;
 
 |  | Pass | What it does | Why it runs there | By default |
 | --- | --- | --- | --- | --- |
-| 1 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | First, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
-| 2 | `tsheg` | Find a tsheg that was lost, or put inside a syllable. | Before every pass that reads syllables, because a lost tsheg hides two of them; after abbreviations, which are short on purpose. | no |
-| 3 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
-| 4 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
-| 5 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 6 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 7 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 1 | `visarga` | Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other. | First, because ཿ is part of its syllable and ༔ is not: until this is settled, no other pass can read the syllable before it. | no |
+| 2 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | Before the rest, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
+| 3 | `tsheg` | Find a tsheg that was lost, or put inside a syllable. | Before every pass that reads syllables, because a lost tsheg hides two of them; after abbreviations, which are short on purpose. | no |
+| 4 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
+| 5 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
+| 6 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
+| 7 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 8 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+
+## `visarga`
+
+Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `VIS-TERMA` | ཿ that ends a clause after a Tibetan syllable is a terma shad | བསྐྱེདཿ → བསྐྱེད༔ | active |  | Not after a syllable of a mantra (ཧོཿ), nor in Sanskrit or in a word of the visarga word list. |
+| `VIS-TERMA-INSIDE` | ཿ between a closed Tibetan syllable and a letter may be a terma shad | ལསཿའགོས → ལས༔འགོས | suggestion |  |  |
+| `VIS-WORD` | ༔ inside a word of the visarga word list is a visarga | ཀ༔ཐོག → ཀཿཐོག | active |  |  |
+| `VIS-SEED` | ༔ between two syllables of a mantra may be a visarga | ཨཱ༔ཧཱུྃ → ཨཱཿཧཱུྃ | suggestion |  |  |
 
 ## `abbreviation`
 
