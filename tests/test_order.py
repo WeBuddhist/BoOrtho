@@ -20,10 +20,11 @@ def test_the_order_of_the_passes():
         "old-tibetan",
         "archaic",
         "variant-spelling",
+        "look-alike",
         "homophone",
         "particle",
     )
-    assert REPLACEMENT_TYPES == (PASS_ORDER[0], *PASS_ORDER[2:-2])
+    assert REPLACEMENT_TYPES == (PASS_ORDER[0], *PASS_ORDER[2:-3])
     assert DEFAULT_TYPES == ("abbreviation", "archaic", "variant-spelling")
 
 

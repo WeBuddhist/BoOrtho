@@ -23,8 +23,9 @@ a persistent id. `record.rule_id` in the change log gives the id;
 | 3 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
 | 4 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
 | 5 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 6 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 7 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 6 | `look-alike` | Find a letter that was taken for another one that looks like it. | After the word lists, for the same reason as homophones. Before homophones, which only know words that sound like what is written. | no |
+| 7 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 8 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
 
 ## `abbreviation`
 
@@ -94,6 +95,14 @@ Retired:
 | Id | Rule | Why |
 | --- | --- | --- |
 | `VAR-0880` | སོས་དལ → སོས་གདལ | backwards: སོས་གདལ is the archaic form (Monlam) and never occurs in BoCorpus; see ARC-0157 |
+
+## `look-alike`
+
+Find a letter that was taken for another one that looks like it.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `LOK-LETTER` | with a letter that is often confused with this one, it fits far better | མངུན → མདུན | suggestion |  | Decided by a model from the context. The margin is 2.5 (log10). |
 
 ## `homophone`
 

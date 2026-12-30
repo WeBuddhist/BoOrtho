@@ -15,6 +15,7 @@ from boortho.fix_types import (
     fix_abbreviations,
     fix_archaic,
     fix_homophones,
+    fix_lookalikes,
     fix_old_tibetan,
     fix_tshegs,
     fix_variants,
@@ -22,6 +23,7 @@ from boortho.fix_types import (
 from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
 from boortho.metre import Line, verse_length, verse_lines
+from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
 from boortho.normalizer import Normalizer
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, PASSES, REPLACEMENT_TYPES, PassSpec
@@ -71,6 +73,7 @@ __all__ = [
     "SegmenterUnavailableError",
     "SpellingModel",
     "Span",
+    "SyllableModel",
     "TextMatch",
     "TshegModel",
     "bundled_lexicon_file",
@@ -80,6 +83,7 @@ __all__ = [
     "fix_abbreviations",
     "fix_archaic",
     "fix_homophones",
+    "fix_lookalikes",
     "fix_particles",
     "fix_tshegs",
     "fix_variants",

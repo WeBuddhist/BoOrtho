@@ -16,6 +16,7 @@ TSHEGS = "tsheg"
 OLD_TIBETAN = "old-tibetan"
 ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
+LOOKALIKE = "look-alike"
 HOMOPHONE = "homophone"
 PARTICLE = "particle"
 
@@ -89,6 +90,17 @@ PASSES = (
         default=True,
         summary="Replace a variant spelling by the familiar one.",
         why_here="After the passes that can produce a variant spelling.",
+    ),
+    PassSpec(
+        LOOKALIKE,
+        "LOK",
+        has_lexicon=False,
+        default=False,
+        summary="Find a letter that was taken for another one that looks like it.",
+        why_here=(
+            "After the word lists, for the same reason as homophones. Before "
+            "homophones, which only know words that sound like what is written."
+        ),
     ),
     PassSpec(
         HOMOPHONE,

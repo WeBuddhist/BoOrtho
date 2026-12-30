@@ -2,8 +2,8 @@
 
 BoOrtho normalizes the spelling of a Tibetan text. It writes abbreviations out,
 replaces archaic words and variant spellings by the forms modern readers
-expect, finds lost tshegs, corrects homophones, and gives particles the form their context calls
-for.
+expect, finds lost tshegs and letters taken for similar ones, corrects homophones,
+and gives particles the form their context calls for.
 
 It never changes anything silently: each change is logged with its place in the
 original text and the id of the rule behind it.
@@ -43,8 +43,9 @@ wrote, always in this order:
 | 3 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
 | 4 | `archaic` | replaces archaic words by their modern form | yes |
 | 5 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 6 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 7 | `particle` | gives a particle the form the syllable before calls for | no |
+| 6 | `look-alike` | finds a letter taken for another that looks like it | no |
+| 7 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 8 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -67,7 +68,7 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 ```
 
 `fix_abbreviations`, `fix_tshegs`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
-`fix_homophones` and `fix_particles` each run one pass.
+`fix_lookalikes`, `fix_homophones` and `fix_particles` each run one pass.
 
 ### Tshegs
 
@@ -95,6 +96,19 @@ Only tshegs are added or removed. Sanskrit and scribes' abbreviations are left
 alone, and so is the last syllable of a text that stops without a tsheg or a shad:
 give it whole pages rather than single lines. What it gains on real OCR is in
 [ADR 7](docs/adr/0007-a-model-finds-lost-tshegs.md).
+
+### Look-alike letters
+
+The `look-alike` pass finds a letter that was taken for another one when a text was
+typed or read: མངུན for མདུན, ལྷ་ལྔན for ལྷ་ལྡན. It tries the letters that typists are known to
+confuse, and asks a language model whether the result fits the context better:
+
+```bash
+pip install "boortho[look-alikes] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+```
+
+It only ever suggests, because about half of what it finds is right:
+[ADR 8](docs/adr/0008-look-alike-letters-are-suggested.md). Use it for proofreading.
 
 ### Homophones
 
@@ -153,6 +167,7 @@ Everything BoOrtho consults can be extended, replaced or switched off:
 | find words another way | `segmenter=...` (see `boortho.segment`) |
 | apply the sure tsheg changes to an OCR text | `from_ocr=True` |
 | use another model for tshegs | `tsheg_model=...` (see `boortho.tshegs`) |
+| use another model for look-alikes | `syllable_model=...` (see `boortho.lookalikes`) |
 | use another model for homophones | `spelling_model=...` (see `boortho.homophones`) |
 
 When two entries have the same source, the last file given wins, and your

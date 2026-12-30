@@ -46,6 +46,11 @@ tshegs = [
     "numpy",
     "onnxruntime",
 ]
+# The same for the look-alike pass.
+look-alikes = [
+    "huggingface_hub",
+    "kenlm",
+]
 dev = [
     "pytest",
     "pytest-cov",
@@ -54,7 +59,7 @@ dev = [
 ]
 
 [tool.setuptools.package-data]
-boortho = ["lexicons/*.tsv", "word_lists/*.txt", "data/*.json", "data/*.txt"]
+boortho = ["lexicons/*.tsv", "word_lists/*.txt", "data/*.json", "data/*.tsv", "data/*.txt"]
 
 [project.urls]
 "Homepage" = "https://github.com/WeBuddhist/BoOrtho"
