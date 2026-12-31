@@ -5,9 +5,10 @@ read. The result often sounds quite different (མངུན for མདུན), s
 pass cannot find the right word. Most of the time it is a well-formed syllable,
 so its form gives nothing away either.
 
-This pass tries, for each stack of letters, the ones typists are known to have
-confused with it (`data/letter_confusions.tsv`), and asks a language model
-whether the result fits better here. A confusion that is common needs less
+This pass tries, for each letter, the ones typists are known to have confused
+with it (`data/letter_confusions.tsv`), and asks a language model whether the
+result fits better here. A letter is the same wherever it stands: what is known
+of ང and ད also holds for སྔ and སྡ. A confusion that is common needs less
 support from the context than one that is rare.
 
 It only suggests: in reviewed transcriptions, about half of what it finds is what
@@ -16,7 +17,6 @@ the reviewer wrote.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Collection, Iterator, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -34,7 +34,8 @@ from boortho.syllables import is_classical
 SHAD = "།"
 _SHADS = "།༎"
 _REACH = 4  # syllables read on each side
-_STACK = re.compile("[ཀ-ཬ][^ཀ-ཬ]*")
+LETTERS = frozenset("ཀཁགངཅཆཇཉཏཐདནཔཕབམཙཚཛཝཞཟའཡརལཤསཧཨིེོུ")  # and the vowels
+_BELOW = 0x50  # from a letter to its form below another, in Unicode
 
 
 class SyllableModel(Protocol):
@@ -75,9 +76,18 @@ LOOKALIKE_RULE = LookalikeRule(
 )
 
 
+def plain(text: str) -> str:
+    """`text` with each letter below another written as if it stood alone."""
+    return "".join(chr(ord(c) - _BELOW) if _is_below(c) else c for c in text)
+
+
+def _is_below(char: str) -> bool:
+    return "\u0f90" <= char <= "\u0fb8"
+
+
 @lru_cache(maxsize=1)
 def confusions() -> dict[str, list[tuple[str, float]]]:
-    """For each stack, the ones it may have been written for, and how often that
+    """For each letter, the ones it may have been written for, and how often that
     happens (log10)."""
     path = files("boortho") / "data" / "letter_confusions.tsv"
     table: dict[str, list[tuple[str, float]]] = {}
@@ -136,10 +146,11 @@ def _better(syllables: Sequence[str], i: int, model: SyllableModel) -> str | Non
 
 
 def _candidates(syllable: str) -> Iterator[tuple[str, float]]:
-    """The classical syllables that `syllable` becomes with one other stack."""
-    stacks = _STACK.findall(syllable)
-    for i, stack in enumerate(stacks):
-        for right, rate in confusions().get(stack, ()):
-            candidate = "".join([*stacks[:i], right, *stacks[i + 1 :]])
+    """The classical syllables that `syllable` becomes with one other letter."""
+    for i, letter in enumerate(syllable):
+        for right, rate in confusions().get(plain(letter), ()):
+            if _is_below(letter):
+                right = chr(ord(right) + _BELOW)
+            candidate = syllable[:i] + right + syllable[i + 1 :]
             if is_classical(candidate):
                 yield candidate, rate

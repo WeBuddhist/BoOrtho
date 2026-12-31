@@ -57,7 +57,7 @@ A tsheg missing between two syllables (ལསོགས for ལ་སོགས), 
 _Avoid_: Merge, split (those are what happens to the syllables)
 
 **Look-alike**:
-A letter, or a stack of them, taken for another one when a text is typed or read: ང for ད. The result usually sounds different, which is what sets it apart from a homophone.
+A letter taken for another one when a text is typed or read: ང for ད. The result usually sounds different, which is what sets it apart from a homophone.
 _Avoid_: Typo, confusion (that is the pair of letters, in the table)
 
 **Metre**:

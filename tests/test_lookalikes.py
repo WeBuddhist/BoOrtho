@@ -38,8 +38,11 @@ def test_a_letter_taken_for_another_is_suggested():
     ]
 
 
-def test_a_letter_below_another_is_tried_with_its_whole_stack():
-    assert changes("ལྷ་ལྔན་དུ།", ལྡན=9.0)[0][:2] == ("ལྔན", "ལྡན")
+@pytest.mark.parametrize(
+    "written, right", [("ལྔན", "ལྡན"), ("རྔོ", "རྡོ"), ("སྡོན", "སྔོན"), ("དེད", "ངེད")]
+)
+def test_a_letter_is_the_same_wherever_it_stands(written, right):
+    assert changes(f"ལྷ་{written}་དུ།", **{right: 9.0})[0][:2] == (written, right)
 
 
 def test_a_common_confusion_needs_less_support():
