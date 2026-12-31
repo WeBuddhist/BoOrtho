@@ -18,18 +18,54 @@ a persistent id. `record.rule_id` in the change log gives the id;
 
 |  | Pass | What it does | Why it runs there | By default |
 | --- | --- | --- | --- | --- |
-| 1 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | First, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
-| 2 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
-| 3 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
-| 4 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 5 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 6 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 1 | `visarga` | Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other. | First, because ཿ is part of its syllable and ༔ is not: until this is settled, no other pass can read the syllable before it. | no |
+| 2 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | Before the rest, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
+| 3 | `tsheg` | Find a tsheg that was lost, or put inside a syllable. | Before every pass that reads syllables, because a lost tsheg hides two of them; after abbreviations, which are short on purpose. | no |
+| 4 | `parallel` | Find a syllable that other texts write otherwise in the same passage. | After tshegs, because it reads syllables; before the passes that change spellings, because the other texts still have the old ones. | no |
+| 5 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
+| 6 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
+| 7 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
+| 8 | `look-alike` | Find a letter that was taken for another one that looks like it. | After the word lists, for the same reason as homophones. Before homophones, which only know words that sound like what is written. | no |
+| 9 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 10 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+
+## `visarga`
+
+Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `VIS-TERMA` | ཿ that ends a clause after a Tibetan syllable is a terma shad | བསྐྱེདཿ → བསྐྱེད༔ | active |  | Not after a syllable of a mantra (ཧོཿ), nor in Sanskrit or in a word of the visarga word list. |
+| `VIS-TERMA-INSIDE` | ཿ between a closed Tibetan syllable and a letter may be a terma shad | ལསཿའགོས → ལས༔འགོས | suggestion |  |  |
+| `VIS-WORD` | ༔ inside a word of the visarga word list is a visarga | ཀ༔ཐོག → ཀཿཐོག | active |  |  |
+| `VIS-SEED` | ༔ between two syllables of a mantra may be a visarga | ཨཱ༔ཧཱུྃ → ཨཱཿཧཱུྃ | suggestion |  |  |
 
 ## `abbreviation`
 
 Write abbreviations (bskungs yig) out in full.
 
 Lexicon: [`abbreviation.tsv`](../src/boortho/lexicons/abbreviation.tsv), 337 entries, 16 of them only suggestions. The file gives each entry's id, forms, source and notes, and how often BoCorpus writes the two forms (see [the corpus page](corpus.md)).
+
+## `tsheg`
+
+Find a tsheg that was lost, or put inside a syllable.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `TSH-LOST` | a tsheg is missing inside what is written as one syllable | ལསོགས → ལ་སོགས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-LOST-MAYBE` | a tsheg is missing inside what is written as one syllable | ལསོགས → ལ་སོགས | suggestion |  | Decided by a model from the context, with less certainty. |
+| `TSH-EXTRA` | a tsheg stands inside a syllable | སོ་གས → སོགས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-EXTRA-MAYBE` | a tsheg stands inside a syllable | སོ་གས → སོགས | suggestion |  | Decided by a model from the context, with less certainty. |
+| `TSH-MOVED` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
+| `TSH-MOVED-MAYBE` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context, with less certainty. |
+
+## `parallel`
+
+Find a syllable that other texts write otherwise in the same passage.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `PLL-PASSAGE` | other texts have the same passage with this syllable | མངུན → མདུན | suggestion |  | Decided by your own corpus: at least 2 texts, and 3 times more than have what is written here. |
 
 ## `old-tibetan`
 
@@ -80,6 +116,14 @@ Retired:
 | Id | Rule | Why |
 | --- | --- | --- |
 | `VAR-0880` | སོས་དལ → སོས་གདལ | backwards: སོས་གདལ is the archaic form (Monlam) and never occurs in BoCorpus; see ARC-0157 |
+
+## `look-alike`
+
+Find a letter that was taken for another one that looks like it.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `LOK-LETTER` | with a letter that is often confused with this one, it fits far better | མངུན → མདུན | suggestion |  | Decided by a model from the context. The margin is 2.5 (log10). |
 
 ## `homophone`
 
@@ -135,3 +179,9 @@ Give a particle the form the syllable before it calls for.
 | `PAR-CNV-CING` | converb: after ད ག བ, ཞིང ཤིང → ཅིང | -ད་ཞིང → -ད་ཅིང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-CIG` | indefinite: after ད, ཞིག → ཅིག | -ད་ཞིག → -ད་ཅིག | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-ZHIG` | indefinite: after མ, ཅིག → ཞིག | -མ་ཅིག → -མ་ཞིག | suggestion | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-MET-GEN-SEPARATE` | genitive: in a line of verse one syllable too short, -འི → -་ཡི | པའི → པ་ཡི | suggestion | docs/corpus.md |  |
+| `PAR-MET-GEN-ATTACHED` | genitive: in a line of verse one syllable too long, -་ཡི → -འི | པ་ཡི → པའི | suggestion | docs/corpus.md |  |
+| `PAR-MET-AGT-SEPARATE` | agentive: in a line of verse one syllable too short, -ས → -་ཡིས | པས → པ་ཡིས | suggestion | docs/corpus.md |  |
+| `PAR-MET-AGT-ATTACHED` | agentive: in a line of verse one syllable too long, -་ཡིས → -ས | པ་ཡིས → པས | suggestion | docs/corpus.md |  |
+| `PAR-MET-INC-SEPARATE` | inclusive: in a line of verse one syllable too short, -འང → -་ཡང | པའང → པ་ཡང | suggestion | docs/corpus.md |  |
+| `PAR-MET-INC-ATTACHED` | inclusive: in a line of verse one syllable too long, -་ཡང → -འང | པ་ཡང → པའང | suggestion | docs/corpus.md |  |

@@ -25,15 +25,24 @@ from boortho.lexicon import load_bundled_lexicon
 from boortho.lexicon_format import read_lexicon_file, read_rows
 from boortho.homophones import HOMOPHONE_RULES
 from boortho.old_tibetan import OLD_TIBETAN_RULES
+from boortho.metre import METRE_RULES
 from boortho.order import (
     HOMOPHONE,
     OLD_TIBETAN,
+    LOOKALIKE,
+    PARALLEL,
     PARTICLE,
     PASS_ORDER,
     PASSES,
+    TSHEGS,
+    VISARGA,
     in_pass_order,
 )
+from boortho.lookalikes import LOOKALIKE_RULE
+from boortho.parallels import PARALLEL_RULE
 from boortho.rules import PARTICLE_RULES, VOWEL_SIGNS, ParticleRule
+from boortho.tshegs import TSHEG_RULES
+from boortho.visarga import VISARGA_RULES
 
 ACTIVE = "active"
 SUGGESTION = "suggestion"
@@ -96,6 +105,21 @@ def _old_tibetan_rules() -> list[Rule]:
     ]
 
 
+def _visarga_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=VISARGA,
+            status=ACTIVE if rule.status == APPLIED else SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+        for rule in VISARGA_RULES
+    ]
+
+
 def _homophone_rules() -> list[Rule]:
     return [
         Rule(
@@ -108,6 +132,51 @@ def _homophone_rules() -> list[Rule]:
             note=rule.note,
         )
         for rule in HOMOPHONE_RULES
+    ]
+
+
+def _tsheg_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=TSHEGS,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+        for rule in TSHEG_RULES
+    ]
+
+
+def _parallel_rules() -> list[Rule]:
+    rule = PARALLEL_RULE
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=PARALLEL,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+    ]
+
+
+def _lookalike_rules() -> list[Rule]:
+    rule = LOOKALIKE_RULE
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=LOOKALIKE,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
     ]
 
 
@@ -141,6 +210,21 @@ def _particle_rules() -> list[Rule]:
     ]
 
 
+def _metre_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=PARTICLE,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            reference="docs/corpus.md",
+        )
+        for rule in METRE_RULES
+    ]
+
+
 def _retired_rules() -> list[Rule]:
     resource = files("boortho") / "lexicons" / "retired.tsv"
     types = {spec.id_prefix: spec.name for spec in PASSES}
@@ -162,14 +246,23 @@ def _retired_rules() -> list[Rule]:
 def _catalogue() -> dict[str, Rule]:
     found = []
     for spec in PASSES:
+        if spec.name == VISARGA:
+            found += _visarga_rules()
         if spec.name == OLD_TIBETAN:
             found += _old_tibetan_rules()
         if spec.has_lexicon:
             found += _lexicon_rules(spec.name)
+        if spec.name == TSHEGS:
+            found += _tsheg_rules()
+        if spec.name == PARALLEL:
+            found += _parallel_rules()
+        if spec.name == LOOKALIKE:
+            found += _lookalike_rules()
         if spec.name == HOMOPHONE:
             found += _homophone_rules()
         if spec.name == PARTICLE:
             found += _particle_rules()
+            found += _metre_rules()
     found += _retired_rules()
     catalogue = {rule.id: rule for rule in found}
     if len(catalogue) != len(found):

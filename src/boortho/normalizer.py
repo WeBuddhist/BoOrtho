@@ -8,6 +8,7 @@ they all read their arguments the same way.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable, Mapping
 from functools import partial
 
@@ -18,15 +19,21 @@ from boortho.lexicon import LexiconPath, lexicons_for, load_lexicon
 from boortho.lexicon_format import as_paths, strip_tsheg
 from boortho.matching import Matcher, segmenter_provider
 from boortho.old_tibetan import OLD_TIBETAN_RULES, OldTibetanRule, rewritten
+from boortho.lookalikes import SyllableModel, lookalike_proposals
 from boortho.order import (
     DEFAULT_TYPES,
     HOMOPHONE,
+    LOOKALIKE,
     OLD_TIBETAN,
+    PARALLEL,
     PARTICLE,
     REPLACEMENT_TYPES,
+    TSHEGS,
+    VISARGA,
     in_pass_order,
 )
 from boortho.origins import OriginMap
+from boortho.parallels import Passages, parallel_proposals
 from boortho.particles import ParticleLists, Swap, find_swaps, resolve_groups
 from boortho.passes import (
     Proposal,
@@ -44,10 +51,13 @@ from boortho.results import (
     TextMatch,
 )
 from boortho.segment import Segmenter
+from boortho.tshegs import TshegModel, tsheg_proposals
+from boortho.visarga import visarga_proposals
 from boortho.word_lists import (
     DA_DRAG,
     FINAL_SA,
     FIXED_EXPRESSIONS,
+    VISARGA_WORDS,
     check_names,
     word_list,
 )
@@ -76,6 +86,16 @@ class Normalizer:
 
     `spelling_model` is what the homophone pass asks (see `boortho.homophones`);
     when it is left out, the default one is loaded the first time that pass runs.
+    `tsheg_model` is the same for the tsheg pass (see `boortho.tshegs`).
+
+    `syllable_model` is the same for the look-alike pass (see `boortho.lookalikes`).
+
+    `passages` is what the parallel pass compares the text with: an index of your own
+    corpus, or its directory (see `boortho.passage_index`). That pass has no default
+    and needs it.
+
+    `from_ocr` says that the text comes out of OCR. The tsheg pass then applies the
+    changes it is sure of, instead of only suggesting them.
     """
 
     def __init__(
@@ -90,10 +110,18 @@ class Normalizer:
         groups: Iterable[str] | None = None,
         protect: bool = False,
         spelling_model: SpellingModel | None = None,
+        tsheg_model: TshegModel | None = None,
+        from_ocr: bool = False,
+        syllable_model: SyllableModel | None = None,
+        passages: Passages | str | os.PathLike[str] | None = None,
     ) -> None:
         self.types = in_pass_order(types)
         self._segmenter = segmenter
         self._spelling_model = spelling_model
+        self._tsheg_model = tsheg_model
+        self._from_ocr = from_ocr
+        self._syllable_model = syllable_model
+        self._passages = self._open_passages(passages)
         self._protect = protect
         self._groups = resolve_groups(groups)
         self._disabled = frozenset([disable] if isinstance(disable, str) else disable)
@@ -125,6 +153,9 @@ class Normalizer:
         )
 
         self._final_sa = word_list(FINAL_SA, word_lists.get(FINAL_SA), replace)
+        self._visarga_words = word_list(
+            VISARGA_WORDS, word_lists.get(VISARGA_WORDS), replace
+        )
 
     def _check_disabled(self, known: set[str]) -> None:
         unknown = self._disabled - known
@@ -151,10 +182,24 @@ class Normalizer:
 
     def _rounds(self, name: str) -> list[Round]:
         """What one pass runs, in order: the coded rules, then the lexicon."""
+        if name == VISARGA:
+            return [
+                partial(
+                    visarga_proposals,
+                    words=self._visarga_words,
+                    disabled=self._disabled,
+                )
+            ]
         if name == PARTICLE:
             return [self._particle_proposals]
         if name == HOMOPHONE:
             return [self._homophone_proposals]
+        if name == TSHEGS:
+            return [self._tsheg_proposals]
+        if name == PARALLEL:
+            return [self._parallel_proposals]
+        if name == LOOKALIKE:
+            return [self._lookalike_proposals]
         rounds: list[Round] = [
             partial(syllable_proposals, rule=rule, final_sa=self._final_sa)
             for rule in self._coded_rules(name)
@@ -172,6 +217,40 @@ class Normalizer:
         if name != OLD_TIBETAN:
             return []
         return [rule for rule in OLD_TIBETAN_RULES if rule.id not in self._disabled]
+
+    def _tsheg_proposals(self, text: str) -> list[Proposal]:
+        if self._tsheg_model is None:
+            from boortho.tsheg_model import load
+
+            self._tsheg_model = load()
+        return tsheg_proposals(text, self._tsheg_model, self._disabled, self._from_ocr)
+
+    def _open_passages(
+        self, passages: Passages | str | os.PathLike[str] | None
+    ) -> Passages | None:
+        if PARALLEL not in self.types:
+            return None
+        if passages is None:
+            raise ValueError(
+                "the parallel pass needs `passages`: an index of the texts to compare "
+                "with, made by `boortho index`"
+            )
+        if isinstance(passages, (str, os.PathLike)):
+            from boortho.passage_index import PassageIndex
+
+            return PassageIndex(passages)
+        return passages
+
+    def _parallel_proposals(self, text: str) -> list[Proposal]:
+        assert self._passages is not None  # _open_passages saw to it
+        return parallel_proposals(text, self._passages, self._disabled)
+
+    def _lookalike_proposals(self, text: str) -> list[Proposal]:
+        if self._syllable_model is None:
+            from boortho.lookalike_model import load
+
+            self._syllable_model = load()
+        return lookalike_proposals(text, self._syllable_model, self._disabled)
 
     def _homophone_proposals(self, text: str) -> list[Proposal]:
         if self._spelling_model is None:

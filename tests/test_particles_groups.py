@@ -91,12 +91,9 @@ BOTOK_FIXES = [
      "སློབ་དཔོན་གྱིས་སློབ་མ་རྣམས་ལ་ཆོས་ཀྱི་གནད་དོན་གསལ་པོར་གསུང་དོ།",
      "སློབ་དཔོན་གྱིས་སློབ་མ་རྣམས་ལ་ཆོས་ཀྱི་གནད་དོན་གསལ་པོར་གསུང་ངོ།"),  # ང -> ངོ
     ("ladon", "ཁོང་ཚིག་དུ་འགྲོ།", "ཁོང་ཚིག་ཏུ་འགྲོ།"),       # ག -> ཏུ
-    ("ladon", "ཁོང་ཕྱིན་ཏུ་འགྲོ།", "ཁོང་ཕྱིན་དུ་འགྲོ།"),         # ན -> དུ
+    ("ladon", "ཁོང་སྨན་ཏུ་འགྲོ།", "ཁོང་སྨན་དུ་འགྲོ།"),         # ན -> དུ
     ("ladon", "ཁོང་ཡུལ་ཏུ་འགྲོ།", "ཁོང་ཡུལ་དུ་འགྲོ།"),         # ལ -> དུ
     ("ladon", "ཁོང་ཕྱོགས་དུ་བལྟས།", "ཁོང་ཕྱོགས་སུ་བལྟས།"),    # ས -> སུ
-    ("ladon",
-     "སློབ་ཕྲུག་རྣམས་སློབ་གྲྭ་གྲོལ་བ་དང་ཕྱི་རོལ་ཏུ་འགྲོ་བཞིན་པའི་སྣང་ཚུལ་མཐོང་།",
-     "སློབ་ཕྲུག་རྣམས་སློབ་གྲྭ་གྲོལ་བ་དང་ཕྱི་རོལ་དུ་འགྲོ་བཞིན་པའི་སྣང་ཚུལ་མཐོང་།"),  # only ཕ་རོལ་ཏུ is protected
     ("ladon",
      "དཀའ་ངལ་མང་པོ་བརྒྱུད་རྗེས་དོན་དངོས་མངོན་ཏུ་བལྟས་ནས་ཐག་གཅོད་བྱས།",
      "དཀའ་ངལ་མང་པོ་བརྒྱུད་རྗེས་དོན་དངོས་མངོན་དུ་བལྟས་ནས་ཐག་གཅོད་བྱས།"),  # ན -> དུ
@@ -125,6 +122,8 @@ BOTOK_UNCHANGED = [
     ("ladon", "ཁོང་དོན་དུ་འགྲོ།"),                 # already right
     ("ladon", "ཁོང་ཀུན་ཏུ་འགྲོ།"),                 # protected word
     ("ladon", "ཕ་རོལ་ཏུ་ཕྱིན་པ།"),                  # protected word
+    ("ladon", "སློབ་ཕྲུག་རྣམས་སློབ་གྲྭ་གྲོལ་བ་དང་ཕྱི་རོལ་ཏུ་འགྲོ་བཞིན་པའི་སྣང་ཚུལ་མཐོང་།"),  # da-drag
+    ("ladon", "སློབ་ཕྲུག་རྣམས་སློབ་གྲྭ་གྲོལ་བ་དང་ཕྱི་རོལ་དུ་འགྲོ་བཞིན་པའི་སྣང་ཚུལ་མཐོང་།"),
     ("converb", "ཁོང་ཕྱིན་ཅིང་བསྡད།"),              # ན has no rule: ཅིང and ཞིང both occur
     ("ladon", "ཁོང་ཚིག་ཏུ་འགྲོ།"),                # already right
     ("ladon", "ཡུལ་ལ་འགྲོ།"),                     # ལ is a free la-don, never swapped
@@ -159,7 +158,7 @@ class TestZhingIsNeverSwapped(unittest.TestCase):
 class TestBotokOnlyGroups(unittest.TestCase):
     def test_group_names(self):
         self.assertEqual(set(GROUPS), {"genitive", "quote", "inclusive", "ending", "question", "ladon",
-                                       "connective", "converb", "indefinite"})
+                                       "connective", "converb", "indefinite", "metre"})
 
     def test_wrong_forms_are_swapped(self):
         for group, wrong, expected in BOTOK_FIXES:

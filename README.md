@@ -2,8 +2,8 @@
 
 BoOrtho normalizes the spelling of a Tibetan text. It writes abbreviations out,
 replaces archaic words and variant spellings by the forms modern readers
-expect, corrects homophones, and gives particles the form their context calls
-for.
+expect, finds lost tshegs and letters taken for similar ones, corrects homophones,
+and gives particles the form their context calls for.
 
 It never changes anything silently: each change is logged with its place in the
 original text and the id of the rule behind it.
@@ -38,12 +38,16 @@ wrote, always in this order:
 
 | | Pass | What it does | By default |
 |---|---|---|---|
-| 1 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
-| 2 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
-| 3 | `archaic` | replaces archaic words by their modern form | yes |
-| 4 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 5 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 6 | `particle` | gives a particle the form the syllable before calls for | no |
+| 1 | `visarga` | tells a visarga (ཿ) from a terma shad (༔) where one is written for the other | no |
+| 2 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
+| 3 | `tsheg` | finds a tsheg that was lost, or put inside a syllable | no |
+| 4 | `parallel` | finds a syllable that other texts write otherwise in the same passage | no |
+| 5 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
+| 6 | `archaic` | replaces archaic words by their modern form | yes |
+| 7 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
+| 8 | `look-alike` | finds a letter taken for another that looks like it | no |
+| 9 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 10 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -65,8 +69,95 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 
 ```
 
-`fix_abbreviations`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
-`fix_homophones` and `fix_particles` each run one pass.
+`fix_visarga`, `fix_abbreviations`, `fix_tshegs`, `fix_parallels`, `fix_old_tibetan`,
+`fix_archaic`, `fix_variants`, `fix_lookalikes`, `fix_homophones` and `fix_particles`
+each run one pass.
+
+### Visarga and terma shad
+
+ཿ and ༔ look alike, and transcriptions of treasure texts often mix them up. The
+`visarga` pass puts back the terma shad after Tibetan words, and the visarga in
+the words that have one:
+
+```python
+>>> normalize("རྡོ་རྗེ་སེམས་དཔར་བསྐྱེདཿ ཀ༔ཐོག་དགོན།", types="visarga").text
+'རྡོ་རྗེ་སེམས་དཔར་བསྐྱེད༔ ཀཿཐོག་དགོན།'
+
+```
+
+Sanskrit keeps its ཿ, and so do the syllables of mantras: treasure texts write
+both ཧོཿ and ཧོ༔. See [ADR 8](docs/adr/0008-visarga-or-terma-shad.md).
+
+### Tshegs
+
+The `tsheg` pass finds the most common mistake of OCR, ལསོགས་པ for ལ་སོགས་པ, and the
+reverse, སོ་གས་པ for སོགས་པ. It asks a small model that reads letters, and needs its
+libraries:
+
+```bash
+pip install "boortho[tshegs] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+```
+
+By default every change is only suggested, because in a manuscript this is often
+how the scribe wrote it. For a text that comes out of OCR, `from_ocr=True` applies
+the changes the model is sure of (`TSH-LOST`, `TSH-EXTRA`, `TSH-MOVED`) and still
+only suggests the others (`TSH-LOST-MAYBE`, ...):
+
+```python
+from boortho import fix_tshegs
+
+fix_tshegs(text)                 # suggestions, for a manuscript or a modern book
+fix_tshegs(text, from_ocr=True)  # corrections, for the output of an OCR engine
+```
+
+Only tshegs are added or removed. Sanskrit and scribes' abbreviations are left
+alone, and so is the last syllable of a text that stops without a tsheg or a shad:
+give it whole pages rather than single lines. What it gains on real OCR is in
+[ADR 7](docs/adr/0007-a-model-finds-lost-tshegs.md).
+
+### Parallel passages
+
+The `parallel` pass compares a text with a corpus, and suggests what other texts have
+in the same passage: སྐུ་མདུན་དུ for སྐུ་མངུན་དུ. The corpus is yours. BoOrtho comes with
+none, so first make an index of it:
+
+```bash
+pip install "boortho[parallels] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+boortho index my-corpus/ -o my-index       # every .txt file in it is one text
+boortho normalize in.txt --types parallel --passages my-index --changes changes.jsonl
+```
+
+For a corpus in any other form, give the texts one by one:
+
+```python
+from boortho import build_index, fix_parallels
+
+build_index((row["text"] for row in my_rows), "my-index")
+fix_parallels(text, "my-index")
+```
+
+- Give it whole works or volumes: a reading counts once for each text that has it.
+- A corpus of 154 million syllables takes a few minutes, 5 GB of memory and 12 GB of
+  disk while it is sorted. Its index is 1.1 GB.
+- The index of a private corpus is private too: with it, one can find out whether a
+  passage is in the corpus.
+
+It only ever suggests: about a quarter of what it finds is what a reviewer wrote, and
+some of the rest are only differences between editions. See
+[ADR 10](docs/adr/0010-other-texts-are-the-callers.md).
+
+### Look-alike letters
+
+The `look-alike` pass finds a letter that was taken for another one when a text was
+typed or read: མངུན for མདུན, ལྷ་ལྔན for ལྷ་ལྡན. It tries the letters that typists are known to
+confuse, and asks a language model whether the result fits the context better:
+
+```bash
+pip install "boortho[look-alikes] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+```
+
+It only ever suggests, because about half of what it finds is right:
+[ADR 9](docs/adr/0009-look-alike-letters-are-suggested.md). Use it for proofreading.
 
 ### Homophones
 
@@ -95,6 +186,10 @@ It changes about 1 correct syllable in 1,000, and is less reliable on technical
 texts, medical ones for example. See
 [ADR 5](docs/adr/0005-a-model-corrects-homophones.md).
 
+In verse, the `particle` pass also suggests པ་ཡི for པའི (or the reverse) when that
+gives a line the length of the lines around it. It never applies this:
+[ADR 6](docs/adr/0006-the-metre-only-suggests.md).
+
 ## Rules and their ids
 
 Every rule has a persistent id, such as `ABB-0090` for a lexicon entry or
@@ -119,6 +214,10 @@ Everything BoOrtho consults can be extended, replaced or switched off:
 | switch rules off | `disable=["ABB-0090", "PAR-GEN-KYI"]` |
 | extend the word lists | `word_lists={"da-drag": "mine.txt"}` |
 | find words another way | `segmenter=...` (see `boortho.segment`) |
+| apply the sure tsheg changes to an OCR text | `from_ocr=True` |
+| use another model for tshegs | `tsheg_model=...` (see `boortho.tshegs`) |
+| choose the texts to compare with | `passages="my-index"` (see `boortho.passage_index`) |
+| use another model for look-alikes | `syllable_model=...` (see `boortho.lookalikes`) |
 | use another model for homophones | `spelling_model=...` (see `boortho.homophones`) |
 
 When two entries have the same source, the last file given wins, and your
@@ -157,6 +256,7 @@ A word list has one word per line; lines starting with `#` are comments. The
 lists are:
 
 - `da-drag`: syllables with an unwritten second suffix ད;
+- `visarga`: words written with ཿ, such as ཀཿཐོག;
 - `fixed-expressions`: expressions the particle pass never touches, and that a
   lexicon entry never cuts in two;
 - `final-sa`: forms that end in ས, to split a merged སྟེ correctly
@@ -173,6 +273,7 @@ lists are:
 ```bash
 boortho normalize in.txt -o out.txt --changes changes.jsonl
 boortho normalize in.txt --types abbreviation,particle --disable PAR-GEN-KYI
+boortho index my-corpus/ -o my-index
 boortho particles in.txt --preview
 boortho rules --types particle
 boortho explain ABB-0090

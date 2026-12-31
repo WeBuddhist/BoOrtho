@@ -20,7 +20,7 @@ def test_corrected_text_and_applied_list_come_back_together():
 
 
 def test_every_one_of_the_nine_groups_can_be_enabled_alone():
-    assert len(GROUPS) == 9
+    assert len(GROUPS) == 10
     for group in GROUPS:
         particle_edits(WRONG, RecordedTokenSegmenter(), groups=[group])  # no error
 

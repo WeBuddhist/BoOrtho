@@ -11,10 +11,14 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
+VISARGA = "visarga"
 ABBREVIATION = "abbreviation"
+TSHEGS = "tsheg"
+PARALLEL = "parallel"
 OLD_TIBETAN = "old-tibetan"
 ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
+LOOKALIKE = "look-alike"
 HOMOPHONE = "homophone"
 PARTICLE = "particle"
 
@@ -38,14 +42,47 @@ class PassSpec:
 
 PASSES = (
     PassSpec(
+        VISARGA,
+        "VIS",
+        has_lexicon=False,
+        default=False,
+        summary="Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other.",
+        why_here=(
+            "First, because ཿ is part of its syllable and ༔ is not: until this is "
+            "settled, no other pass can read the syllable before it."
+        ),
+    ),
+    PassSpec(
         ABBREVIATION,
         "ABB",
         has_lexicon=True,
         default=True,
         summary="Write abbreviations (bskungs yig) out in full.",
         why_here=(
-            "First, because an abbreviation is not a syllable: nothing below can "
+            "Before the rest, because an abbreviation is not a syllable: nothing below can "
             "read it, and what it stands for may itself need another pass."
+        ),
+    ),
+    PassSpec(
+        TSHEGS,
+        "TSH",
+        has_lexicon=False,
+        default=False,
+        summary="Find a tsheg that was lost, or put inside a syllable.",
+        why_here=(
+            "Before every pass that reads syllables, because a lost tsheg hides "
+            "two of them; after abbreviations, which are short on purpose."
+        ),
+    ),
+    PassSpec(
+        PARALLEL,
+        "PLL",
+        has_lexicon=False,
+        default=False,
+        summary="Find a syllable that other texts write otherwise in the same passage.",
+        why_here=(
+            "After tshegs, because it reads syllables; before the passes that "
+            "change spellings, because the other texts still have the old ones."
         ),
     ),
     PassSpec(
@@ -77,6 +114,17 @@ PASSES = (
         default=True,
         summary="Replace a variant spelling by the familiar one.",
         why_here="After the passes that can produce a variant spelling.",
+    ),
+    PassSpec(
+        LOOKALIKE,
+        "LOK",
+        has_lexicon=False,
+        default=False,
+        summary="Find a letter that was taken for another one that looks like it.",
+        why_here=(
+            "After the word lists, for the same reason as homophones. Before "
+            "homophones, which only know words that sound like what is written."
+        ),
     ),
     PassSpec(
         HOMOPHONE,

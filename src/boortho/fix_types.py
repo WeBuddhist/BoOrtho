@@ -11,12 +11,16 @@ in some other order can miss changes.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 
 from boortho.homophones import SpellingModel
 from boortho.lexicon import LexiconPath
+from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
+from boortho.parallels import Passages
 from boortho.segment import Segmenter
+from boortho.tshegs import TshegModel
 
 
 def _fix_type(
@@ -89,6 +93,11 @@ def fix_old_tibetan(
     return _fix_type("old-tibetan", text, lexicon, replace, segmenter)
 
 
+def fix_visarga(text: str, disable: Iterable[str] = ()) -> NormalizationResult:
+    """Tell ཿ from ༔; equal to `normalize(text, types=["visarga"])`."""
+    return normalize(text, types=["visarga"], disable=disable)
+
+
 def fix_homophones(
     text: str,
     disable: Iterable[str] = (),
@@ -100,4 +109,54 @@ def fix_homophones(
     """
     return normalize(
         text, types=["homophone"], disable=disable, spelling_model=spelling_model
+    )
+
+
+def fix_tshegs(
+    text: str,
+    from_ocr: bool = False,
+    disable: Iterable[str] = (),
+    tsheg_model: TshegModel | None = None,
+) -> NormalizationResult:
+    """Find lost and misplaced tshegs; equal to `normalize(text, types=["tsheg"])`.
+
+    They are only suggested, unless `from_ocr` is set: then those the model is sure
+    of are applied. Needs the `tshegs` extra, unless `tsheg_model` is given.
+    """
+    return normalize(
+        text,
+        types=["tsheg"],
+        disable=disable,
+        tsheg_model=tsheg_model,
+        from_ocr=from_ocr,
+    )
+
+
+def fix_parallels(
+    text: str,
+    passages: Passages | str | os.PathLike[str],
+    disable: Iterable[str] = (),
+) -> NormalizationResult:
+    """Find what other texts write otherwise in the same passage; equal to
+    `normalize(text, types=["parallel"], passages=passages)`.
+
+    It is only suggested. `passages` is an index of your own corpus, or its
+    directory: see `boortho.passage_index`.
+    """
+    return normalize(text, types=["parallel"], disable=disable, passages=passages)
+
+
+def fix_lookalikes(
+    text: str,
+    disable: Iterable[str] = (),
+    syllable_model: SyllableModel | None = None,
+) -> NormalizationResult:
+    """Find letters taken for similar ones; equal to
+    `normalize(text, types=["look-alike"])`.
+
+    They are only suggested. Needs the `look-alikes` extra, unless
+    `syllable_model` is given.
+    """
+    return normalize(
+        text, types=["look-alike"], disable=disable, syllable_model=syllable_model
     )

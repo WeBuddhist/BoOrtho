@@ -49,6 +49,57 @@ wrote ཡི was contradicted 2,167 times and supported 93 times. It now only
 suggests, འི in general and ཡི in a line of verse that would come out one
 syllable short. The agentive (ས, ཡིས) works the same way.
 
+## The metre
+
+Measured on 2026-12-30 on BoCorpus without the Pagen Project: 1,038 texts, 154
+million syllables. In 2.48 million lines the lines around call for one length, and
+97.0% of these can be read with it.
+
+Where a line has its length with one form of a particle and not with the other,
+this is how often the form in the text is the one that fits:
+
+| | written onto the syllable | separate |
+|---|---|---|
+| genitive, འི / ཡི | 570,389 of 575,407 (99.1%) | 115,624 of 116,119 (99.6%) |
+| agentive, ས / ཡིས | 127,901 of 128,221 (99.8%) | 50,657 of 50,798 (99.7%) |
+| འང / ཡང | 10,242 of 10,484 (97.7%) | 34,579 of 34,734 (99.6%) |
+
+The agentive was only counted in པས and བས, where the ས is sure to be one.
+
+- The rules make 5,142 suggestions, about one in 30,000 syllables. Of these, 4,021
+  are འི → ཡི.
+- To test them, 18,207 right forms were swapped for the other one. The rules
+  suggested the right form again for 88.0%, said nothing for 12.0% and suggested
+  something wrong 3 times.
+- Final པའོ is counted as one syllable in 17,082 lines and as two in 13,658, final
+  པའམ as one in 537 and as two in 1,386. That is why both counts are allowed.
+  ལེའུ, ཁྱེའུ and the like were added after this measurement, on the same grounds.
+
+## The unwritten second suffix
+
+Counted on 2026-12-31. A syllable with an unwritten ད (ད་དྲག) takes ཏོ, པ, ཅིང, ཀྱང
+where its written letter would call for རོ, བ, ཞིང, ཡང. The corpus shows which ones do:
+
+| after | ཏོ | པ | ཅིང | ཀྱང | ཏུ |
+|---|---|---|---|---|---|
+| གྱུར | 98% | 98% | 94% | 96% | 3% |
+| བསྩལ | 98% | 62% | 57% | 60% | 1% |
+| ཟིན | 95% | (100%) | 91% | 96% | 1% |
+| བསྟན | 93% | (100%) | 81% | 78% | 1% |
+| རོལ | 3% | 94% | 34% | 10% | 82% |
+| འགྱུར | 0% | 1% | 0% | 11% | 0% |
+
+After ན, པ is the rule and says nothing.
+
+A syllable is in the `da-drag` list if it takes ཏོ more than half of the time, and
+also ཅིང or ཀྱང (after ན) or པ (after ར and ལ), each seen 20 times or more. རོལ is there
+because of ཏུ: the rule wrote ཕྱི་རོལ་དུ for ཕྱི་རོལ་ཏུ, with others like it some 10,000
+times (ཕ་རོལ་ཏུ was already a fixed expression), against 82% of the corpus.
+འགྱུར is not, although some dictionaries give it a ད: the corpus treats it as a plain ར.
+
+The rules leave both forms alone after these syllables, so a few hundred changes
+of a rare form (འཛིན་ཀྱི, བསྟན་ཏུ) are no longer made.
+
 ## What fired too much
 
 | Rule | What it hit | Now |

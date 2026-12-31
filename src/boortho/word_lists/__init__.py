@@ -25,6 +25,7 @@ from boortho.lexicon_format import (
 DA_DRAG = "da-drag"
 FIXED_EXPRESSIONS = "fixed-expressions"
 FINAL_SA = "final-sa"
+VISARGA_WORDS = "visarga"
 
 # Each list's name, and what it is for.
 WORD_LISTS = {
@@ -39,6 +40,10 @@ WORD_LISTS = {
     FINAL_SA: (
         "Forms that end in ས, so that a merged སྟེ after one is ས་ཏེ. The "
         "old-tibetan pass uses it."
+    ),
+    VISARGA_WORDS: (
+        "Words written with a visarga (ཀཿཐོག), which the visarga pass never takes for "
+        "a terma shad."
     ),
 }
 

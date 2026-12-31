@@ -15,14 +15,22 @@ from boortho.fix_types import (
     fix_abbreviations,
     fix_archaic,
     fix_homophones,
+    fix_lookalikes,
     fix_old_tibetan,
+    fix_parallels,
+    fix_tshegs,
     fix_variants,
+    fix_visarga,
 )
 from boortho.particle_preview import ParticleEdit, particle_preview
 from boortho.lookup import LookupMatch, LookupResult, lookup
+from boortho.metre import Line, verse_length, verse_lines
+from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
 from boortho.normalizer import Normalizer
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, PASSES, REPLACEMENT_TYPES, PassSpec
+from boortho.parallels import Passages
+from boortho.passage_index import PassageIndex, build_index
 from boortho.segment import (
     Segmenter,
     TaggedSegmenter,
@@ -31,6 +39,7 @@ from boortho.segment import (
     Token,
     default_segmenter,
 )
+from boortho.tshegs import TshegModel
 
 __all__ = [
     "ACTIVE",
@@ -55,10 +64,13 @@ __all__ = [
     "Finding",
     "Judgement",
     "LexiconError",
+    "Line",
     "LookupMatch",
     "LookupResult",
     "NormalizationResult",
     "ParticleEdit",
+    "PassageIndex",
+    "Passages",
     "Preferred",
     "RuleRef",
     "Segmenter",
@@ -67,7 +79,10 @@ __all__ = [
     "SegmenterUnavailableError",
     "SpellingModel",
     "Span",
+    "SyllableModel",
     "TextMatch",
+    "TshegModel",
+    "build_index",
     "bundled_lexicon_file",
     "check_lexicons",
     "default_segmenter",
@@ -75,10 +90,16 @@ __all__ = [
     "fix_abbreviations",
     "fix_archaic",
     "fix_homophones",
+    "fix_lookalikes",
+    "fix_parallels",
     "fix_particles",
+    "fix_tshegs",
     "fix_variants",
+    "fix_visarga",
     "load_bundled_lexicon",
     "lookup",
     "normalize",
     "particle_preview",
+    "verse_length",
+    "verse_lines",
 ]

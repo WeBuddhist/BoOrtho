@@ -15,14 +15,18 @@ from tests.helpers import RecordedTokenSegmenter, normalize_with
 
 def test_the_order_of_the_passes():
     assert PASS_ORDER == (
+        "visarga",
         "abbreviation",
+        "tsheg",
+        "parallel",
         "old-tibetan",
         "archaic",
         "variant-spelling",
+        "look-alike",
         "homophone",
         "particle",
     )
-    assert REPLACEMENT_TYPES == PASS_ORDER[:-2]
+    assert REPLACEMENT_TYPES == (PASS_ORDER[1], *PASS_ORDER[4:-3])
     assert DEFAULT_TYPES == ("abbreviation", "archaic", "variant-spelling")
 
 

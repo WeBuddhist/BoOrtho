@@ -1,6 +1,6 @@
 # Syllables with an invisible second suffix ད (ད་དྲག). They take the particle for either the
 # written final letter (ཀུན་གྱི) or the ད་དྲག column of the particle table (ཀུན་ཀྱི, ཡུན་ཏུ).
-# Non-verbs only; verbs are too inconsistent.
+# The first list is of non-verbs:
 # https://github.com/eroux/tibetan-spellchecker/blob/master/doc/second-suffix-da.md
 ཀུན
 ཤིན
@@ -21,3 +21,29 @@
 ཟན
 ཡུན
 ལན
+
+# These behave as if they had one in BoCorpus: see "The unwritten second suffix" in docs/corpus.md.
+# Most are verbs. Other verbs are too inconsistent.
+རོལ
+གྱུར
+སྩལ
+བསྩལ
+འབྲེལ
+བསྟན
+ཟིན
+འཛིན
+མཁྱེན
+ལེན
+ཕྱིན
+འབྱིན
+བརྟེན
+ཉན
+མཉན
+འདོན
+བསྟེན
+གནོན
+ཞེན
+སྨོན
+འཐོན
+སོན
+རྟོན
