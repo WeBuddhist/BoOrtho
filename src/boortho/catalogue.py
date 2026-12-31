@@ -30,6 +30,7 @@ from boortho.order import (
     HOMOPHONE,
     OLD_TIBETAN,
     LOOKALIKE,
+    PARALLEL,
     PARTICLE,
     PASS_ORDER,
     PASSES,
@@ -38,6 +39,7 @@ from boortho.order import (
     in_pass_order,
 )
 from boortho.lookalikes import LOOKALIKE_RULE
+from boortho.parallels import PARALLEL_RULE
 from boortho.rules import PARTICLE_RULES, VOWEL_SIGNS, ParticleRule
 from boortho.tshegs import TSHEG_RULES
 from boortho.visarga import VISARGA_RULES
@@ -148,6 +150,21 @@ def _tsheg_rules() -> list[Rule]:
     ]
 
 
+def _parallel_rules() -> list[Rule]:
+    rule = PARALLEL_RULE
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=PARALLEL,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+    ]
+
+
 def _lookalike_rules() -> list[Rule]:
     rule = LOOKALIKE_RULE
     return [
@@ -237,6 +254,8 @@ def _catalogue() -> dict[str, Rule]:
             found += _lexicon_rules(spec.name)
         if spec.name == TSHEGS:
             found += _tsheg_rules()
+        if spec.name == PARALLEL:
+            found += _parallel_rules()
         if spec.name == LOOKALIKE:
             found += _lookalike_rules()
         if spec.name == HOMOPHONE:

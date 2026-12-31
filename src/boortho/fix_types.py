@@ -11,12 +11,14 @@ in some other order can miss changes.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 
 from boortho.homophones import SpellingModel
 from boortho.lexicon import LexiconPath
 from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
+from boortho.parallels import Passages
 from boortho.segment import Segmenter
 from boortho.tshegs import TshegModel
 
@@ -128,6 +130,20 @@ def fix_tshegs(
         tsheg_model=tsheg_model,
         from_ocr=from_ocr,
     )
+
+
+def fix_parallels(
+    text: str,
+    passages: Passages | str | os.PathLike[str],
+    disable: Iterable[str] = (),
+) -> NormalizationResult:
+    """Find what other texts write otherwise in the same passage; equal to
+    `normalize(text, types=["parallel"], passages=passages)`.
+
+    It is only suggested. `passages` is an index of your own corpus, or its
+    directory: see `boortho.passage_index`.
+    """
+    return normalize(text, types=["parallel"], disable=disable, passages=passages)
 
 
 def fix_lookalikes(

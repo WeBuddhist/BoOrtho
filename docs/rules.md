@@ -21,12 +21,13 @@ a persistent id. `record.rule_id` in the change log gives the id;
 | 1 | `visarga` | Tell a visarga (ཿ) from a terma shad (༔) where one is written for the other. | First, because ཿ is part of its syllable and ༔ is not: until this is settled, no other pass can read the syllable before it. | no |
 | 2 | `abbreviation` | Write abbreviations (bskungs yig) out in full. | Before the rest, because an abbreviation is not a syllable: nothing below can read it, and what it stands for may itself need another pass. | yes |
 | 3 | `tsheg` | Find a tsheg that was lost, or put inside a syllable. | Before every pass that reads syllables, because a lost tsheg hides two of them; after abbreviations, which are short on purpose. | no |
-| 4 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
-| 5 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
-| 6 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
-| 7 | `look-alike` | Find a letter that was taken for another one that looks like it. | After the word lists, for the same reason as homophones. Before homophones, which only know words that sound like what is written. | no |
-| 8 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 9 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 4 | `parallel` | Find a syllable that other texts write otherwise in the same passage. | After tshegs, because it reads syllables; before the passes that change spellings, because the other texts still have the old ones. | no |
+| 5 | `old-tibetan` | Write Old Tibetan spellings the classical way. | Before the word lists, because it separates merged syllables and settles the letters those lists are written in. | no |
+| 6 | `archaic` | Replace archaic words by their modern form. | Before variant spellings, because a modernized word can still have a more familiar spelling. | yes |
+| 7 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
+| 8 | `look-alike` | Find a letter that was taken for another one that looks like it. | After the word lists, for the same reason as homophones. Before homophones, which only know words that sound like what is written. | no |
+| 9 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
+| 10 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
 
 ## `visarga`
 
@@ -57,6 +58,14 @@ Find a tsheg that was lost, or put inside a syllable.
 | `TSH-EXTRA-MAYBE` | a tsheg stands inside a syllable | སོ་གས → སོགས | suggestion |  | Decided by a model from the context, with less certainty. |
 | `TSH-MOVED` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context. Applied when `from_ocr` is set. |
 | `TSH-MOVED-MAYBE` | a tsheg stands at the wrong place | གངན་ས → གང་ནས | suggestion |  | Decided by a model from the context, with less certainty. |
+
+## `parallel`
+
+Find a syllable that other texts write otherwise in the same passage.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `PLL-PASSAGE` | other texts have the same passage with this syllable | མངུན → མདུན | suggestion |  | Decided by your own corpus: at least 2 texts, and 3 times more than have what is written here. |
 
 ## `old-tibetan`
 

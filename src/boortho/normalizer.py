@@ -8,6 +8,7 @@ they all read their arguments the same way.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable, Mapping
 from functools import partial
 
@@ -24,6 +25,7 @@ from boortho.order import (
     HOMOPHONE,
     LOOKALIKE,
     OLD_TIBETAN,
+    PARALLEL,
     PARTICLE,
     REPLACEMENT_TYPES,
     TSHEGS,
@@ -31,6 +33,7 @@ from boortho.order import (
     in_pass_order,
 )
 from boortho.origins import OriginMap
+from boortho.parallels import Passages, parallel_proposals
 from boortho.particles import ParticleLists, Swap, find_swaps, resolve_groups
 from boortho.passes import (
     Proposal,
@@ -87,6 +90,10 @@ class Normalizer:
 
     `syllable_model` is the same for the look-alike pass (see `boortho.lookalikes`).
 
+    `passages` is what the parallel pass compares the text with: an index of your own
+    corpus, or its directory (see `boortho.passage_index`). That pass has no default
+    and needs it.
+
     `from_ocr` says that the text comes out of OCR. The tsheg pass then applies the
     changes it is sure of, instead of only suggesting them.
     """
@@ -106,6 +113,7 @@ class Normalizer:
         tsheg_model: TshegModel | None = None,
         from_ocr: bool = False,
         syllable_model: SyllableModel | None = None,
+        passages: Passages | str | os.PathLike[str] | None = None,
     ) -> None:
         self.types = in_pass_order(types)
         self._segmenter = segmenter
@@ -113,6 +121,7 @@ class Normalizer:
         self._tsheg_model = tsheg_model
         self._from_ocr = from_ocr
         self._syllable_model = syllable_model
+        self._passages = self._open_passages(passages)
         self._protect = protect
         self._groups = resolve_groups(groups)
         self._disabled = frozenset([disable] if isinstance(disable, str) else disable)
@@ -187,6 +196,8 @@ class Normalizer:
             return [self._homophone_proposals]
         if name == TSHEGS:
             return [self._tsheg_proposals]
+        if name == PARALLEL:
+            return [self._parallel_proposals]
         if name == LOOKALIKE:
             return [self._lookalike_proposals]
         rounds: list[Round] = [
@@ -213,6 +224,26 @@ class Normalizer:
 
             self._tsheg_model = load()
         return tsheg_proposals(text, self._tsheg_model, self._disabled, self._from_ocr)
+
+    def _open_passages(
+        self, passages: Passages | str | os.PathLike[str] | None
+    ) -> Passages | None:
+        if PARALLEL not in self.types:
+            return None
+        if passages is None:
+            raise ValueError(
+                "the parallel pass needs `passages`: an index of the texts to compare "
+                "with, made by `boortho index`"
+            )
+        if isinstance(passages, (str, os.PathLike)):
+            from boortho.passage_index import PassageIndex
+
+            return PassageIndex(passages)
+        return passages
+
+    def _parallel_proposals(self, text: str) -> list[Proposal]:
+        assert self._passages is not None  # _open_passages saw to it
+        return parallel_proposals(text, self._passages, self._disabled)
 
     def _lookalike_proposals(self, text: str) -> list[Proposal]:
         if self._syllable_model is None:

@@ -17,6 +17,7 @@ from boortho.fix_types import (
     fix_homophones,
     fix_lookalikes,
     fix_old_tibetan,
+    fix_parallels,
     fix_tshegs,
     fix_variants,
     fix_visarga,
@@ -28,6 +29,8 @@ from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
 from boortho.normalizer import Normalizer
 from boortho.order import DEFAULT_TYPES, PASS_ORDER, PASSES, REPLACEMENT_TYPES, PassSpec
+from boortho.parallels import Passages
+from boortho.passage_index import PassageIndex, build_index
 from boortho.segment import (
     Segmenter,
     TaggedSegmenter,
@@ -66,6 +69,8 @@ __all__ = [
     "LookupResult",
     "NormalizationResult",
     "ParticleEdit",
+    "PassageIndex",
+    "Passages",
     "Preferred",
     "RuleRef",
     "Segmenter",
@@ -77,6 +82,7 @@ __all__ = [
     "SyllableModel",
     "TextMatch",
     "TshegModel",
+    "build_index",
     "bundled_lexicon_file",
     "check_lexicons",
     "default_segmenter",
@@ -85,6 +91,7 @@ __all__ = [
     "fix_archaic",
     "fix_homophones",
     "fix_lookalikes",
+    "fix_parallels",
     "fix_particles",
     "fix_tshegs",
     "fix_variants",

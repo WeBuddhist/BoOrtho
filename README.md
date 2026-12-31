@@ -41,12 +41,13 @@ wrote, always in this order:
 | 1 | `visarga` | tells a visarga (ཿ) from a terma shad (༔) where one is written for the other | no |
 | 2 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
 | 3 | `tsheg` | finds a tsheg that was lost, or put inside a syllable | no |
-| 4 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
-| 5 | `archaic` | replaces archaic words by their modern form | yes |
-| 6 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 7 | `look-alike` | finds a letter taken for another that looks like it | no |
-| 8 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 9 | `particle` | gives a particle the form the syllable before calls for | no |
+| 4 | `parallel` | finds a syllable that other texts write otherwise in the same passage | no |
+| 5 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
+| 6 | `archaic` | replaces archaic words by their modern form | yes |
+| 7 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
+| 8 | `look-alike` | finds a letter taken for another that looks like it | no |
+| 9 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 10 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -68,9 +69,9 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 
 ```
 
-`fix_visarga`, `fix_abbreviations`, `fix_tshegs`, `fix_old_tibetan`, `fix_archaic`,
-`fix_variants`, `fix_lookalikes`, `fix_homophones` and `fix_particles` each run one
-pass.
+`fix_visarga`, `fix_abbreviations`, `fix_tshegs`, `fix_parallels`, `fix_old_tibetan`,
+`fix_archaic`, `fix_variants`, `fix_lookalikes`, `fix_homophones` and `fix_particles`
+each run one pass.
 
 ### Visarga and terma shad
 
@@ -113,6 +114,37 @@ Only tshegs are added or removed. Sanskrit and scribes' abbreviations are left
 alone, and so is the last syllable of a text that stops without a tsheg or a shad:
 give it whole pages rather than single lines. What it gains on real OCR is in
 [ADR 7](docs/adr/0007-a-model-finds-lost-tshegs.md).
+
+### Parallel passages
+
+The `parallel` pass compares a text with a corpus, and suggests what other texts have
+in the same passage: སྐུ་མདུན་དུ for སྐུ་མངུན་དུ. The corpus is yours. BoOrtho comes with
+none, so first make an index of it:
+
+```bash
+pip install "boortho[parallels] @ git+https://github.com/WeBuddhist/BoOrtho.git"
+boortho index my-corpus/ -o my-index       # every .txt file in it is one text
+boortho normalize in.txt --types parallel --passages my-index --changes changes.jsonl
+```
+
+For a corpus in any other form, give the texts one by one:
+
+```python
+from boortho import build_index, fix_parallels
+
+build_index((row["text"] for row in my_rows), "my-index")
+fix_parallels(text, "my-index")
+```
+
+- Give it whole works or volumes: a reading counts once for each text that has it.
+- A corpus of 154 million syllables takes a few minutes, 5 GB of memory and 12 GB of
+  disk while it is sorted. Its index is 1.1 GB.
+- The index of a private corpus is private too: with it, one can find out whether a
+  passage is in the corpus.
+
+It only ever suggests: about a quarter of what it finds is what a reviewer wrote, and
+some of the rest are only differences between editions. See
+[ADR 10](docs/adr/0010-other-texts-are-the-callers.md).
 
 ### Look-alike letters
 
@@ -184,6 +216,7 @@ Everything BoOrtho consults can be extended, replaced or switched off:
 | find words another way | `segmenter=...` (see `boortho.segment`) |
 | apply the sure tsheg changes to an OCR text | `from_ocr=True` |
 | use another model for tshegs | `tsheg_model=...` (see `boortho.tshegs`) |
+| choose the texts to compare with | `passages="my-index"` (see `boortho.passage_index`) |
 | use another model for look-alikes | `syllable_model=...` (see `boortho.lookalikes`) |
 | use another model for homophones | `spelling_model=...` (see `boortho.homophones`) |
 
@@ -240,6 +273,7 @@ lists are:
 ```bash
 boortho normalize in.txt -o out.txt --changes changes.jsonl
 boortho normalize in.txt --types abbreviation,particle --disable PAR-GEN-KYI
+boortho index my-corpus/ -o my-index
 boortho particles in.txt --preview
 boortho rules --types particle
 boortho explain ABB-0090
