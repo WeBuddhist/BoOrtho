@@ -51,6 +51,12 @@ The limits above were chosen on the validation split and on another book.
 | dbu can | 23,861 | 2,817 (12%) | 178 | 47 (26%) | 126 |
 | dbu med | 30,964 | 1,850 (6%) | 136 | 33 (24%) | 89 |
 
+This test shows less than the pass can do, because it is made of single lines, half
+of them of nine syllables or fewer. A passage of seven often does not fit, and the
+first and last syllables are never looked at. Where there are five syllables on each
+side, 20% (dbu can) and 9% (dbu med) are in a known passage. In a whole book of
+prayers it was 62%.
+
 The reviewer corrected 175 syllables in known passages, one for one. The pass finds 80
 of them.
 
@@ -67,6 +73,8 @@ Some of these pages may be in BoCorpus too, in this or another edition.
   to the text, the more it finds.
 - Each text given to the index should be a whole work or volume. If one work is cut
   into many texts, what it repeats counts as several witnesses.
+- Two mistakes side by side hide each other, and so does a syllable left out or added
+  next to a mistake.
 - A mistake that most of the corpus shares is suggested as well.
 - It runs before the passes that change spellings, because the corpus has not been
   through them.

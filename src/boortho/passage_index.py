@@ -7,8 +7,9 @@ It needs `pip install "boortho[parallels]"`.
 
 A passage is seven syllables in a row. For each of the five in the middle, the
 index has what the other six are (as one number, a hash) and which syllables stand
-there, with how many texts have each. So a mistake is found even when another one
-is near it, provided one side of it is right.
+there, with how many texts have each. A place is so looked up five times, with one to
+five syllables before it and the rest after. A mistake can be found even when there
+is another one near it, but not right next to it.
 
 Most passages of a corpus are in one text only and say nothing, so an index keeps
 those where some reading is in several. It is a directory:
