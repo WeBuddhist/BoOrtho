@@ -27,6 +27,7 @@ from boortho.order import (
     PARTICLE,
     REPLACEMENT_TYPES,
     TSHEGS,
+    VISARGA,
     in_pass_order,
 )
 from boortho.origins import OriginMap
@@ -48,10 +49,12 @@ from boortho.results import (
 )
 from boortho.segment import Segmenter
 from boortho.tshegs import TshegModel, tsheg_proposals
+from boortho.visarga import visarga_proposals
 from boortho.word_lists import (
     DA_DRAG,
     FINAL_SA,
     FIXED_EXPRESSIONS,
+    VISARGA_WORDS,
     check_names,
     word_list,
 )
@@ -141,6 +144,9 @@ class Normalizer:
         )
 
         self._final_sa = word_list(FINAL_SA, word_lists.get(FINAL_SA), replace)
+        self._visarga_words = word_list(
+            VISARGA_WORDS, word_lists.get(VISARGA_WORDS), replace
+        )
 
     def _check_disabled(self, known: set[str]) -> None:
         unknown = self._disabled - known
@@ -167,6 +173,14 @@ class Normalizer:
 
     def _rounds(self, name: str) -> list[Round]:
         """What one pass runs, in order: the coded rules, then the lexicon."""
+        if name == VISARGA:
+            return [
+                partial(
+                    visarga_proposals,
+                    words=self._visarga_words,
+                    disabled=self._disabled,
+                )
+            ]
         if name == PARTICLE:
             return [self._particle_proposals]
         if name == HOMOPHONE:

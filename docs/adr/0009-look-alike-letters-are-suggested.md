@@ -1,4 +1,4 @@
-# 8. Look-alike letters are tried in context, and only suggested
+# 9. Look-alike letters are tried in context, and only suggested
 
 Date: 2026-12-30
 

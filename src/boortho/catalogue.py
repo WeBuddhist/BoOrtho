@@ -34,11 +34,13 @@ from boortho.order import (
     PASS_ORDER,
     PASSES,
     TSHEGS,
+    VISARGA,
     in_pass_order,
 )
 from boortho.lookalikes import LOOKALIKE_RULE
 from boortho.rules import PARTICLE_RULES, VOWEL_SIGNS, ParticleRule
 from boortho.tshegs import TSHEG_RULES
+from boortho.visarga import VISARGA_RULES
 
 ACTIVE = "active"
 SUGGESTION = "suggestion"
@@ -98,6 +100,21 @@ def _old_tibetan_rules() -> list[Rule]:
             note=rule.note,
         )
         for rule in OLD_TIBETAN_RULES
+    ]
+
+
+def _visarga_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=VISARGA,
+            status=ACTIVE if rule.status == APPLIED else SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+        for rule in VISARGA_RULES
     ]
 
 
@@ -212,6 +229,8 @@ def _retired_rules() -> list[Rule]:
 def _catalogue() -> dict[str, Rule]:
     found = []
     for spec in PASSES:
+        if spec.name == VISARGA:
+            found += _visarga_rules()
         if spec.name == OLD_TIBETAN:
             found += _old_tibetan_rules()
         if spec.has_lexicon:

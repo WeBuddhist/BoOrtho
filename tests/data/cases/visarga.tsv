@@ -1,0 +1,25 @@
+types	text	expected	status	note
+visarga	རྡོ་རྗེ་སེམས་དཔར་བསྐྱེདཿ	རྡོ་རྗེ་སེམས་དཔར་བསྐྱེད༔	works	closed syllable
+visarga	བསྐྱེདཿ	བསྐྱེད༔	works	closed syllable on its own
+visarga	གནས་མཆོག་ནསཿ དཔའ་བོ་	གནས་མཆོག་ནས༔ དཔའ་བོ་	works	before a space
+visarga	གནས་མཆོག་ནསཿ༔ དཔའ་བོ་	གནས་མཆོག་ནས༔ དཔའ་བོ་	works	both signs
+visarga	བཙུན་མོ་ལ་སྨྲས་པཿ	བཙུན་མོ་ལ་སྨྲས་པ༔	works	open syllable after Tibetan
+visarga	ལསཿའགོས་ནད	ལསཿའགོས་ནད	works	nothing before it, so not even suggested
+visarga	ཨོཾ་ཨཱཿཧཱུྃ༔	ཨོཾ་ཨཱཿཧཱུྃ༔	works	mantra
+visarga	ས་མ་ཡ་ཧོཿ ཨེ་མ་ཧོཿ	ས་མ་ཡ་ཧོཿ ཨེ་མ་ཧོཿ	works	mantra syllable
+visarga	བླ་མ་ལ་ན་མཿ	བླ་མ་ལ་ན་མཿ	works	namaḥ
+visarga	དཀོན་མཆོག་ལ་ནམཿ	དཀོན་མཆོག་ལ་ནམཿ	works	namaḥ, run together
+visarga	བཛྲ་ས་ཏྭ་ནསཿ	བཛྲ་ས་ཏྭ་ནསཿ	works	Sanskrit before it
+visarga	ཛ་ར་སཿ། པ་ཏཿ།	ཛ་ར་སཿ། པ་ཏཿ།	works	before a shad
+visarga	གནས་དེར་ནསཿ།	གནས་དེར་ནསཿ།	works	before a shad, whatever the syllable
+visarga	བརཿ	བརཿ	works	short syllable on its own
+visarga	སྐྱེས་བུ་ཀླེ་ཤཿ	སྐྱེས་བུ་ཀླེ་ཤཿ	works	Sanskrit word of the list
+visarga	དཔལ་ཀཿཐོག་དགོན།	དཔལ་ཀཿཐོག་དགོན།	works	Tibetan word of the list
+visarga	དཔལ་ཀ༔ཐོག་དགོན།	དཔལ་ཀཿཐོག་དགོན།	works	Tibetan word of the list, with ༔
+visarga	འཁོར་བའི་དུ༔ཁའི་མཚོན་	འཁོར་བའི་དུཿཁའི་མཚོན་	works	duḥkha, with a particle attached
+visarga	ལྷོ་རུ་དུ༔ཁྲག་མཚོ་	ལྷོ་རུ་དུ༔ཁྲག་མཚོ་	works	not the whole syllable of the word
+visarga	འགྲོ་བའི་དུཿ ཁ་དྲན་	འགྲོ་བའི་དུཿ ཁ་དྲན་	works	duḥkha cut in two
+visarga	ཨོཾ་ཨཱ༔ཧཱུྃ༔	ཨོཾ་ཨཱ༔ཧཱུྃ༔	works	only suggested
+visarga,abbreviation	སེམས་ཅན་ཐཾདཿ	སེམས་ཅན་ཐཾདཿ	works	an abbreviation is not a Tibetan syllable
+visarga	དཀྱིལ་འཁོར་ལྷ་ཚོགས་རྣམསཿ	དཀྱིལ་འཁོར་ལྷ་ཚོགས་རྣམས༔	works	ལྷ is Tibetan
+visarga	སློབ་དཔོན་པདྨ་བཞུགསཿ	སློབ་དཔོན་པདྨ་བཞུགས༔	works	and so is པདྨ

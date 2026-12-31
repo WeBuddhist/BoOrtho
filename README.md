@@ -38,14 +38,15 @@ wrote, always in this order:
 
 | | Pass | What it does | By default |
 |---|---|---|---|
-| 1 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
-| 2 | `tsheg` | finds a tsheg that was lost, or put inside a syllable | no |
-| 3 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
-| 4 | `archaic` | replaces archaic words by their modern form | yes |
-| 5 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
-| 6 | `look-alike` | finds a letter taken for another that looks like it | no |
-| 7 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 8 | `particle` | gives a particle the form the syllable before calls for | no |
+| 1 | `visarga` | tells a visarga (ཿ) from a terma shad (༔) where one is written for the other | no |
+| 2 | `abbreviation` | writes abbreviations (*bskungs yig*) out in full | yes |
+| 3 | `tsheg` | finds a tsheg that was lost, or put inside a syllable | no |
+| 4 | `old-tibetan` | writes Old Tibetan spellings the classical way | no |
+| 5 | `archaic` | replaces archaic words by their modern form | yes |
+| 6 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
+| 7 | `look-alike` | finds a letter taken for another that looks like it | no |
+| 8 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
+| 9 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -67,8 +68,24 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 
 ```
 
-`fix_abbreviations`, `fix_tshegs`, `fix_old_tibetan`, `fix_archaic`, `fix_variants`,
-`fix_lookalikes`, `fix_homophones` and `fix_particles` each run one pass.
+`fix_visarga`, `fix_abbreviations`, `fix_tshegs`, `fix_old_tibetan`, `fix_archaic`,
+`fix_variants`, `fix_lookalikes`, `fix_homophones` and `fix_particles` each run one
+pass.
+
+### Visarga and terma shad
+
+ཿ and ༔ look alike, and transcriptions of treasure texts often mix them up. The
+`visarga` pass puts back the terma shad after Tibetan words, and the visarga in
+the words that have one:
+
+```python
+>>> normalize("རྡོ་རྗེ་སེམས་དཔར་བསྐྱེདཿ ཀ༔ཐོག་དགོན།", types="visarga").text
+'རྡོ་རྗེ་སེམས་དཔར་བསྐྱེད༔ ཀཿཐོག་དགོན།'
+
+```
+
+Sanskrit keeps its ཿ, and so do the syllables of mantras: treasure texts write
+both ཧོཿ and ཧོ༔. See [ADR 8](docs/adr/0008-visarga-or-terma-shad.md).
 
 ### Tshegs
 
@@ -108,7 +125,7 @@ pip install "boortho[look-alikes] @ git+https://github.com/WeBuddhist/BoOrtho.gi
 ```
 
 It only ever suggests, because about half of what it finds is right:
-[ADR 8](docs/adr/0008-look-alike-letters-are-suggested.md). Use it for proofreading.
+[ADR 9](docs/adr/0009-look-alike-letters-are-suggested.md). Use it for proofreading.
 
 ### Homophones
 
@@ -206,6 +223,7 @@ A word list has one word per line; lines starting with `#` are comments. The
 lists are:
 
 - `da-drag`: syllables with an unwritten second suffix ད;
+- `visarga`: words written with ཿ, such as ཀཿཐོག;
 - `fixed-expressions`: expressions the particle pass never touches, and that a
   lexicon entry never cuts in two;
 - `final-sa`: forms that end in ས, to split a merged སྟེ correctly
