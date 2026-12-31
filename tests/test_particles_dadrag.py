@@ -38,3 +38,9 @@ class DaDragColumn(unittest.TestCase):
         self.assertIn("ཏམ", GROUP_SPECS["question"].variants[0].accepted("ཀུན", "ན"))
         self.assertIn("ཏོ", GROUP_SPECS["ending"].variants[0].accepted("དོན", "ན"))
         self.assertNotIn("དོ", GROUP_SPECS["ending"].variants[0].accepted("དོན", "ན"))
+
+    def test_what_the_corpus_shows(self):
+        v = GROUP_SPECS["quote"].variants[0]
+        self.assertEqual(v.accepted("གྱུར", "ར"), {"ཞེས", "ཅེས"})
+        self.assertEqual(v.accepted("འགྱུར", "ར"), {"ཞེས"})
+        self.assertEqual(GROUP_SPECS["ladon"].variants[0].accepted("རོལ", "ལ"), {"དུ", "ཏུ"})

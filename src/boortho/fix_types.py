@@ -15,6 +15,7 @@ from collections.abc import Iterable
 
 from boortho.homophones import SpellingModel
 from boortho.lexicon import LexiconPath
+from boortho.lookalikes import SyllableModel
 from boortho.normalize import NormalizationResult, normalize
 from boortho.segment import Segmenter
 from boortho.tshegs import TshegModel
@@ -126,4 +127,20 @@ def fix_tshegs(
         disable=disable,
         tsheg_model=tsheg_model,
         from_ocr=from_ocr,
+    )
+
+
+def fix_lookalikes(
+    text: str,
+    disable: Iterable[str] = (),
+    syllable_model: SyllableModel | None = None,
+) -> NormalizationResult:
+    """Find letters taken for similar ones; equal to
+    `normalize(text, types=["look-alike"])`.
+
+    They are only suggested. Needs the `look-alikes` extra, unless
+    `syllable_model` is given.
+    """
+    return normalize(
+        text, types=["look-alike"], disable=disable, syllable_model=syllable_model
     )

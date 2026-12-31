@@ -1,7 +1,7 @@
 """Protected spans and the applied/skipped report: ported from tibetan-particles tests/test_protect.py."""
 import unittest
 
-from boortho.protect import protected_spans
+from boortho.protect import NOT_TIBETAN, protected_spans
 from tests.helpers import fix, fixed
 
 PROSE = "བོད་གྱི་སྐད་ཡིག།"                      # wrong particle: ད takes ཀྱི
@@ -23,6 +23,12 @@ class TestProtectedSpans(unittest.TestCase):
     def test_om_opening_protects_the_clause(self):
         spans = protected_spans("ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།")
         self.assertEqual([s.kind for s in spans], ["mantra"])
+
+    def test_lha_is_tibetan_but_other_letters_over_ha_are_not(self):
+        self.assertIsNone(NOT_TIBETAN.search("ལྷ་ཁང་"))
+        for syllable in ("དྷ", "བྷ", "གྷ"):
+            with self.subTest(syllable=syllable):
+                self.assertIsNotNone(NOT_TIBETAN.search(syllable))
 
     def test_one_sanskrit_mark_in_prose_is_not_enough(self):
         text = "ཧཱུྃ་གི་སྐད་ཡིག།"

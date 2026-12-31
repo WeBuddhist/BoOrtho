@@ -18,9 +18,11 @@ from boortho.lexicon import LexiconPath, lexicons_for, load_lexicon
 from boortho.lexicon_format import as_paths, strip_tsheg
 from boortho.matching import Matcher, segmenter_provider
 from boortho.old_tibetan import OLD_TIBETAN_RULES, OldTibetanRule, rewritten
+from boortho.lookalikes import SyllableModel, lookalike_proposals
 from boortho.order import (
     DEFAULT_TYPES,
     HOMOPHONE,
+    LOOKALIKE,
     OLD_TIBETAN,
     PARTICLE,
     REPLACEMENT_TYPES,
@@ -83,6 +85,8 @@ class Normalizer:
     when it is left out, the default one is loaded the first time that pass runs.
     `tsheg_model` is the same for the tsheg pass (see `boortho.tshegs`).
 
+    `syllable_model` is the same for the look-alike pass (see `boortho.lookalikes`).
+
     `from_ocr` says that the text comes out of OCR. The tsheg pass then applies the
     changes it is sure of, instead of only suggesting them.
     """
@@ -101,12 +105,14 @@ class Normalizer:
         spelling_model: SpellingModel | None = None,
         tsheg_model: TshegModel | None = None,
         from_ocr: bool = False,
+        syllable_model: SyllableModel | None = None,
     ) -> None:
         self.types = in_pass_order(types)
         self._segmenter = segmenter
         self._spelling_model = spelling_model
         self._tsheg_model = tsheg_model
         self._from_ocr = from_ocr
+        self._syllable_model = syllable_model
         self._protect = protect
         self._groups = resolve_groups(groups)
         self._disabled = frozenset([disable] if isinstance(disable, str) else disable)
@@ -181,6 +187,8 @@ class Normalizer:
             return [self._homophone_proposals]
         if name == TSHEGS:
             return [self._tsheg_proposals]
+        if name == LOOKALIKE:
+            return [self._lookalike_proposals]
         rounds: list[Round] = [
             partial(syllable_proposals, rule=rule, final_sa=self._final_sa)
             for rule in self._coded_rules(name)
@@ -205,6 +213,13 @@ class Normalizer:
 
             self._tsheg_model = load()
         return tsheg_proposals(text, self._tsheg_model, self._disabled, self._from_ocr)
+
+    def _lookalike_proposals(self, text: str) -> list[Proposal]:
+        if self._syllable_model is None:
+            from boortho.lookalike_model import load
+
+            self._syllable_model = load()
+        return lookalike_proposals(text, self._syllable_model, self._disabled)
 
     def _homophone_proposals(self, text: str) -> list[Proposal]:
         if self._spelling_model is None:

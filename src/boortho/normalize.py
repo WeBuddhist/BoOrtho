@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 
 from boortho.homophones import SpellingModel
+from boortho.lookalikes import SyllableModel
 from boortho.normalizer import Normalizer, Paths
 from boortho.order import DEFAULT_TYPES
 from boortho.results import NormalizationResult
@@ -26,6 +27,7 @@ def normalize(
     spelling_model: SpellingModel | None = None,
     tsheg_model: TshegModel | None = None,
     from_ocr: bool = False,
+    syllable_model: SyllableModel | None = None,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
@@ -55,4 +57,5 @@ def normalize(
         spelling_model=spelling_model,
         tsheg_model=tsheg_model,
         from_ocr=from_ocr,
+        syllable_model=syllable_model,
     ).normalize(text)

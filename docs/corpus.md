@@ -75,6 +75,31 @@ The agentive was only counted in པས and བས, where the ས is sure to be 
   པའམ as one in 537 and as two in 1,386. That is why both counts are allowed.
   ལེའུ, ཁྱེའུ and the like were added after this measurement, on the same grounds.
 
+## The unwritten second suffix
+
+Counted on 2026-12-31. A syllable with an unwritten ད (ད་དྲག) takes ཏོ, པ, ཅིང, ཀྱང
+where its written letter would call for རོ, བ, ཞིང, ཡང. The corpus shows which ones do:
+
+| after | ཏོ | པ | ཅིང | ཀྱང | ཏུ |
+|---|---|---|---|---|---|
+| གྱུར | 98% | 98% | 94% | 96% | 3% |
+| བསྩལ | 98% | 62% | 57% | 60% | 1% |
+| ཟིན | 95% | (100%) | 91% | 96% | 1% |
+| བསྟན | 93% | (100%) | 81% | 78% | 1% |
+| རོལ | 3% | 94% | 34% | 10% | 82% |
+| འགྱུར | 0% | 1% | 0% | 11% | 0% |
+
+After ན, པ is the rule and says nothing.
+
+A syllable is in the `da-drag` list if it takes ཏོ more than half of the time, and
+also ཅིང or ཀྱང (after ན) or པ (after ར and ལ), each seen 20 times or more. རོལ is there
+because of ཏུ: the rule wrote ཕྱི་རོལ་དུ for ཕྱི་རོལ་ཏུ, with others like it some 10,000
+times (ཕ་རོལ་ཏུ was already a fixed expression), against 82% of the corpus.
+འགྱུར is not, although some dictionaries give it a ད: the corpus treats it as a plain ར.
+
+The rules leave both forms alone after these syllables, so a few hundred changes
+of a rare form (འཛིན་ཀྱི, བསྟན་ཏུ) are no longer made.
+
 ## What fired too much
 
 | Rule | What it hit | Now |
