@@ -14,6 +14,7 @@ from boortho.fix_particles import fix_particles
 from boortho.fix_types import (
     fix_abbreviations,
     fix_archaic,
+    fix_grammar,
     fix_homophones,
     fix_lookalikes,
     fix_old_tibetan,
@@ -91,6 +92,7 @@ __all__ = [
     "fix_archaic",
     "fix_homophones",
     "fix_lookalikes",
+    "fix_grammar",
     "fix_parallels",
     "fix_particles",
     "fix_tshegs",

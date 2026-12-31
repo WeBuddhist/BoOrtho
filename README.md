@@ -47,7 +47,8 @@ wrote, always in this order:
 | 7 | `variant-spelling` | replaces a variant spelling by the familiar one | yes |
 | 8 | `look-alike` | finds a letter taken for another that looks like it | no |
 | 9 | `homophone` | corrects a syllable that sounds right but is misspelt | no |
-| 10 | `particle` | gives a particle the form the syllable before calls for | no |
+| 10 | `grammar` | finds a verb or a particle that does not suit the words around it | no |
+| 11 | `particle` | gives a particle the form the syllable before calls for | no |
 
 You choose the passes, never their order. [docs/rules.md](docs/rules.md) says
 why each one runs where it does, and lists the rules.
@@ -70,8 +71,8 @@ Only ask for `old-tibetan` on a text that has Old Tibetan spellings:
 ```
 
 `fix_visarga`, `fix_abbreviations`, `fix_tshegs`, `fix_parallels`, `fix_old_tibetan`,
-`fix_archaic`, `fix_variants`, `fix_lookalikes`, `fix_homophones` and `fix_particles`
-each run one pass.
+`fix_archaic`, `fix_variants`, `fix_lookalikes`, `fix_homophones`, `fix_grammar` and
+`fix_particles` each run one pass.
 
 ### Visarga and terma shad
 
@@ -185,6 +186,26 @@ sure enough to change anything. སངས་རྒྱས་ཀྱི་བརྟ
 It changes about 1 correct syllable in 1,000, and is less reliable on technical
 texts, medical ones for example. See
 [ADR 5](docs/adr/0005-a-model-corrects-homophones.md).
+
+### Grammar
+
+The `grammar` pass finds a verb in a form that the words around it do not take, such
+as a past before པར་བྱ, and a few particles, such as ལས་སོགས for ལ་སོགས:
+
+```python
+>>> from boortho import fix_grammar
+>>> [(c.source, c.target, c.rule_id) for c in fix_grammar("བཅིངས་པར་བྱ།").change_log]
+[('བཅིངས་པར', 'བཅིང་བར', 'GRA-BYA')]
+
+```
+
+It needs no model and no other library. It only ever suggests: dictionaries and
+authors do not agree on the tenses of every verb. A verb is only suggested when the
+dictionaries and a corpus agree on it. The table can be made again from your own
+corpus with `scripts/build_verb_forms.py`. See
+[ADR 11](docs/adr/0011-verbs-agree-with-their-construction.md).
+
+### Metre
 
 In verse, the `particle` pass also suggests པ་ཡི for པའི (or the reverse) when that
 gives a line the length of the lines around it. It never applies this:

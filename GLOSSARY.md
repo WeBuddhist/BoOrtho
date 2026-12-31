@@ -9,7 +9,7 @@ Rewriting a Tibetan text so each matched form is replaced by its target form, pr
 _Avoid_: Cleaning, correction, standardization
 
 **Replacement type**:
-One of the kinds of rewrite BoOrtho performs: `visarga`, `abbreviation`, `tsheg`, `parallel`, `old-tibetan`, `archaic`, `variant-spelling`, `look-alike`, `homophone` or `particle`. Each can be enabled or disabled independently.
+One of the kinds of rewrite BoOrtho performs: `visarga`, `abbreviation`, `tsheg`, `parallel`, `old-tibetan`, `archaic`, `variant-spelling`, `look-alike`, `homophone`, `grammar` or `particle`. Each can be enabled or disabled independently.
 _Avoid_: Mode, category
 
 **Pass**:
@@ -75,6 +75,10 @@ _Avoid_: Quotation (the texts may both quote a third), witness (that is a whole 
 **Index of passages**:
 What the parallel pass reads: the passages of a corpus that several texts have, made by `boortho index`. The corpus is always the caller's.
 _Avoid_: Model, corpus
+
+**Construction**:
+The words around a verb that decide which of its forms is right: པར་བྱ takes the future, ནས the past.
+_Avoid_: Frame, context (that is any neighbour)
 
 **Metre**:
 The number of syllables a line of verse should have, taken from the lines around it. A line runs from one shad to the next.

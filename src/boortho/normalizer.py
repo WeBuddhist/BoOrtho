@@ -14,6 +14,7 @@ from functools import partial
 
 from boortho.canonical import canonicalize
 from boortho.changelog import SUGGESTED, ChangeRecord
+from boortho.grammar import grammar_proposals
 from boortho.homophones import SpellingModel, homophone_proposals
 from boortho.lexicon import LexiconPath, lexicons_for, load_lexicon
 from boortho.lexicon_format import as_paths, strip_tsheg
@@ -22,6 +23,7 @@ from boortho.old_tibetan import OLD_TIBETAN_RULES, OldTibetanRule, rewritten
 from boortho.lookalikes import SyllableModel, lookalike_proposals
 from boortho.order import (
     DEFAULT_TYPES,
+    GRAMMAR,
     HOMOPHONE,
     LOOKALIKE,
     OLD_TIBETAN,
@@ -198,6 +200,8 @@ class Normalizer:
             return [self._tsheg_proposals]
         if name == PARALLEL:
             return [self._parallel_proposals]
+        if name == GRAMMAR:
+            return [partial(grammar_proposals, disabled=self._disabled)]
         if name == LOOKALIKE:
             return [self._lookalike_proposals]
         rounds: list[Round] = [

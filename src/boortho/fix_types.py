@@ -160,3 +160,9 @@ def fix_lookalikes(
     return normalize(
         text, types=["look-alike"], disable=disable, syllable_model=syllable_model
     )
+
+
+def fix_grammar(text: str, disable: Iterable[str] = ()) -> NormalizationResult:
+    """Find verbs and particles that do not suit the words around them; equal to
+    `normalize(text, types=["grammar"])`. They are only suggested."""
+    return normalize(text, types=["grammar"], disable=disable)
