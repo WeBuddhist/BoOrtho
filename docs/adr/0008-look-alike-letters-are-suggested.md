@@ -65,3 +65,8 @@ some of these pages may have been counted in the table.
 - **A list of pairs made by hand** (ད/ང, པ/བ, ཅ/ཙ...), all given the same weight. For the
   same number of right suggestions it made several times more wrong ones.
 - **A separate table for each script**, chosen by the caller. The gain was small.
+- **A second opinion from ByT5** (`BDRC/Bo-Spell-Checker`), asked only about what KenLM
+  lets through. Keeping what it also prefers is right more often (dbu can 49 of 90,
+  dbu med 35 of 49) but loses four in ten of the right suggestions. A higher margin
+  gives nearly the same for the same number of suggestions (44 of 90, 37 of 49).
+  Adding its score to the margin changed little.

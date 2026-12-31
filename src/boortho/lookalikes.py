@@ -17,7 +17,7 @@ the reviewer wrote.
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterator, Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib.resources import files
@@ -145,12 +145,16 @@ def _better(syllables: Sequence[str], i: int, model: SyllableModel) -> str | Non
     return best if margin > MARGIN else None
 
 
-def _candidates(syllable: str) -> Iterator[tuple[str, float]]:
-    """The classical syllables that `syllable` becomes with one other letter."""
+@lru_cache(maxsize=1 << 16)
+def _candidates(syllable: str) -> tuple[tuple[str, float], ...]:
+    """The classical syllables that `syllable` becomes with one other letter. A
+    text repeats its syllables, so they are kept."""
+    found = []
     for i, letter in enumerate(syllable):
         for right, rate in confusions().get(plain(letter), ()):
             if _is_below(letter):
                 right = chr(ord(right) + _BELOW)
             candidate = syllable[:i] + right + syllable[i + 1 :]
             if is_classical(candidate):
-                yield candidate, rate
+                found.append((candidate, rate))
+    return tuple(found)
