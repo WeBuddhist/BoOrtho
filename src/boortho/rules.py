@@ -165,8 +165,8 @@ GROUP_SPECS = {g.name: g for g in (
         Variant("CON", frozenset({"ཏེ", "དེ", "སྟེ"}), _by_letters(("སནརལ", "ཏེ"), ("ངགབམ", "སྟེ")), da_drag="ཏེ",
                 suggested={"ད": "དེ"}),
     )),
-    Group("converb", (                                 # ཞིང is tagged as a conjunction, so it is never touched; ན has no rule (ཅིང and ཞིང both occur)
-        Variant("CNV", frozenset({"ཅིང", "ཤིང", "ཞིང"}), _by_letters(("ས", "ཤིང"), ("དགབ", "ཅིང")), da_drag="ཅིང"),
+    Group("converb", (                                 # ཞིང is also "field, realm" (སངས་རྒྱས་ཞིང་དུ), so it is never touched; ན has no rule (ཅིང and ཞིང both occur)
+        Variant("CNV", frozenset({"ཅིང", "ཤིང"}), _by_letters(("ས", "ཤིང"), ("དགབ", "ཅིང")), da_drag="ཅིང"),
     )),
     Group("indefinite", (                              # ཤིག is mostly the imperative (བཅོམ་ཤིག), so it is never touched
         Variant("IND", frozenset({"ཅིག", "ཞིག"}), _by_letters(("ད", "ཅིག")), da_drag="ཅིག",

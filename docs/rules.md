@@ -27,7 +27,8 @@ a persistent id. `record.rule_id` in the change log gives the id;
 | 7 | `variant-spelling` | Replace a variant spelling by the familiar one. | After the passes that can produce a variant spelling. | yes |
 | 8 | `look-alike` | Find a letter that was taken for another one that looks like it. | After the word lists, for the same reason as homophones. Before homophones, which only know words that sound like what is written. | no |
 | 9 | `homophone` | Correct a syllable that sounds right but is misspelt here. | After the word lists, because it judges a syllable by its neighbours, and reads them better once they have their usual spelling. | no |
-| 10 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
+| 10 | `grammar` | Find a verb or a particle that does not suit the words around it. | After the passes that correct spellings, because it only knows verbs that are spelt right; before particles, which agree with the verb before them. | no |
+| 11 | `particle` | Give a particle the form the syllable before it calls for. | Last, because it depends on the final letter of the syllable before, which every other pass can change. | no |
 
 ## `visarga`
 
@@ -134,6 +135,31 @@ Correct a syllable that sounds right but is misspelt here.
 | `HOM-SAME` | another spelling of exactly the same sound fits far better here | བརྟན → བསྟན | active |  | Decided by a model from the context. The margin is 3.9 (log10). |
 | `HOM-CLOSE` | a spelling that differs by tone, aspiration, nasalization or vowel length fits far better here | གང → ཁང | suggestion |  | Decided by a model from the context. The margin is 5 (log10). |
 
+## `grammar`
+
+Find a verb or a particle that does not suit the words around it.
+
+| Id | Rule | Example | Status | Source | Note |
+| --- | --- | --- | --- | --- | --- |
+| `GRA-BYA` | པར་བྱ takes the future | བཟུང་བར་བྱ → གཟུང་བར་བྱ | suggestion |  |  |
+| `GRA-GSOL` | a request with དུ་གསོལ takes the future | བརླབས་ཏུ་གསོལ → བརླབ་ཏུ་གསོལ | suggestion |  |  |
+| `GRA-RUNG` | དུ་རུང, དུ་ཡོད and དུ་མེད, what can or cannot be done, take the future | སྤོང་དུ་མེད → སྤང་དུ་མེད | suggestion |  |  |
+| `GRA-DKA` | པར་དཀའ takes the future | ཟློག་པར་དཀའ → བཟློག་པར་དཀའ | suggestion |  |  |
+| `GRA-BYED` | པར་བྱེད takes the present | བསྟན་པར་བྱེད → སྟོན་པར་བྱེད | suggestion |  |  |
+| `GRA-PAPO` | པ་པོ, the one who does it, takes the present | བསྒྲུབ་པ་པོ → སྒྲུབ་པ་པོ | suggestion |  |  |
+| `GRA-MA-CIG` | a prohibition, མ with ཅིག, takes the present | མ་བལྟ་ཞིག → མ་ལྟ་ཞིག | suggestion |  | Grammars do not all agree: some give the imperative. |
+| `GRA-CIG` | ཅིག at the end of an order takes the imperative | སྐྱོབ་ཅིག → སྐྱོབས་ཤིག | suggestion |  |  |
+| `GRA-NAS` | ནས takes the past | བླང་ནས → བླངས་ནས | suggestion |  |  |
+| `GRA-THAG` | མ་ཐག, as soon as, takes the past | འགག་མ་ཐག → འགགས་མ་ཐག | suggestion |  |  |
+| `GRA-ZIN` | ཟིན, already, takes the past | བསྒོམ་ཟིན → བསྒོམས་ཟིན | suggestion |  |  |
+| `GRA-MA` | མ before a verb that is not an order takes the past | མ་འཇིག་པའི → མ་ཞིག་པའི | suggestion |  |  |
+| `GRA-SHOG` | a wish with པར་ཤོག does not take the past | གྲུབ་པར་ཤོག → འགྲུབ་པར་ཤོག | suggestion |  |  |
+| `GRA-GYUR` | པར་འགྱུར does not take the past of a verb that has no agent | འགགས་པར་འགྱུར → འགག་པར་འགྱུར | suggestion |  | With an agent the past is right: བྱས་པར་འགྱུར, it will be as if it were done. |
+| `GRA-LA-SOGS` | སོགས takes ལ | པ་ལས་སོགས → པ་ལ་སོགས | suggestion |  |  |
+| `GRA-LA-BRTEN` | བརྟེན takes ལ | དེ་ལས་བརྟེན → དེ་ལ་བརྟེན | suggestion |  |  |
+| `GRA-LAS-DAS` | འདས, to go beyond, takes ལས | མྱ་ངན་ལ་འདས → མྱ་ངན་ལས་འདས | suggestion |  |  |
+| `GRA-BRLABS` | བརླབས takes the agentive | བྱིན་གྱི་བརླབས → བྱིན་གྱིས་བརླབས | suggestion |  |  |
+
 ## `particle`
 
 Give a particle the form the syllable before it calls for.
@@ -175,8 +201,8 @@ Give a particle the form the syllable before it calls for.
 | `PAR-CON-TE` | connective: after ས ན ར ལ, དེ སྟེ → ཏེ | -ས་དེ → -ས་ཏེ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CON-STE` | connective: after ང ག བ མ, ཏེ དེ → སྟེ | -ང་ཏེ → -ང་སྟེ | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-CON-DE-MAYBE` | connective: after ད, ཏེ སྟེ → དེ | -ད་ཏེ → -ད་དེ | suggestion | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-CNV-SHING` | converb: after ས, ཅིང ཞིང → ཤིང | -ས་ཅིང → -ས་ཤིང | active | buda-base/BoSpell, tibetan-particles |  |
-| `PAR-CNV-CING` | converb: after ད ག བ, ཞིང ཤིང → ཅིང | -ད་ཞིང → -ད་ཅིང | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-CNV-SHING` | converb: after ས, ཅིང → ཤིང | -ས་ཅིང → -ས་ཤིང | active | buda-base/BoSpell, tibetan-particles |  |
+| `PAR-CNV-CING` | converb: after ད ག བ, ཤིང → ཅིང | -ད་ཤིང → -ད་ཅིང | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-CIG` | indefinite: after ད, ཞིག → ཅིག | -ད་ཞིག → -ད་ཅིག | active | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-IND-ZHIG` | indefinite: after མ, ཅིག → ཞིག | -མ་ཅིག → -མ་ཞིག | suggestion | buda-base/BoSpell, tibetan-particles |  |
 | `PAR-MET-GEN-SEPARATE` | genitive: in a line of verse one syllable too short, -འི → -་ཡི | པའི → པ་ཡི | suggestion | docs/corpus.md |  |

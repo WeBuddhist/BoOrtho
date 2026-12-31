@@ -2,6 +2,7 @@
 
 Ported from tibetan-particles tests/test_groups.py."""
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -141,10 +142,11 @@ BOTOK_UNCHANGED = [
 ]
 
 
-# ཞིང is "field" as often as it is the converb, and Botok never tags it as a particle: it is never swapped
-# for ཅིང or ཤིང, whatever letter comes before it.
+# ཞིང is "field, realm" as often as it is the converb: it is never swapped for ཅིང or ཤིང, whatever letter
+# comes before it, and whether or not the tagger calls it a particle (botok 1.1.7 does).
 ZHING = ["ཁོང་གསུངས་ཞིང་བསྡད།", "ཁོང་བསྡད་ཞིང་བསྡད།", "ཁོང་ཕྱིན་ཞིང་བསྡད།", "ཁོང་ཀློག་ཞིང་བསྡད།",
-         "ཁོང་བསྒྲུབ་ཞིང་བསྡད།", "ཞིང་ཁའི་ལོ་ཏོག་བསྡུས།", "ཞིང་པ་ཁོང་ནི་ཡོད།"]
+         "ཁོང་བསྒྲུབ་ཞིང་བསྡད།", "ཞིང་ཁའི་ལོ་ཏོག་བསྡུས།", "ཞིང་པ་ཁོང་ནི་ཡོད།",
+         "སངས་རྒྱས་ཞིང་དུ་སྐྱེ།", "འགྲོ་ཀུན་རྣམ་དག་ཞིང་ལ་སྤྱོད།"]
 
 
 class TestZhingIsNeverSwapped(unittest.TestCase):
@@ -153,6 +155,15 @@ class TestZhingIsNeverSwapped(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(fixed(text), text)
                 self.assertEqual(edits(text, ["converb"]), [])
+
+    def test_zhing_stays_when_it_is_tagged_as_a_particle(self):
+        class ZhingIsAParticle(RecordedTokenSegmenter):
+            def tokens(self, text):
+                return [replace(t, pos="PART") if t.text == "ཞིང་" else t for t in super().tokens(text)]
+
+        for text in ZHING:
+            with self.subTest(text=text):
+                self.assertEqual(apply_particles(text, ZhingIsAParticle(), ["converb"]).text, text)
 
 
 class TestBotokOnlyGroups(unittest.TestCase):

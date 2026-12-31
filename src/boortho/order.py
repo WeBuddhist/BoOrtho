@@ -20,6 +20,7 @@ ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
 LOOKALIKE = "look-alike"
 HOMOPHONE = "homophone"
+GRAMMAR = "grammar"
 PARTICLE = "particle"
 
 
@@ -135,6 +136,17 @@ PASSES = (
         why_here=(
             "After the word lists, because it judges a syllable by its neighbours, "
             "and reads them better once they have their usual spelling."
+        ),
+    ),
+    PassSpec(
+        GRAMMAR,
+        "GRA",
+        has_lexicon=False,
+        default=False,
+        summary="Find a verb or a particle that does not suit the words around it.",
+        why_here=(
+            "After the passes that correct spellings, because it only knows verbs that "
+            "are spelt right; before particles, which agree with the verb before them."
         ),
     ),
     PassSpec(

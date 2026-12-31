@@ -23,10 +23,12 @@ from importlib.resources import files
 from boortho.changelog import APPLIED
 from boortho.lexicon import load_bundled_lexicon
 from boortho.lexicon_format import read_lexicon_file, read_rows
+from boortho.grammar import GRAMMAR_RULES
 from boortho.homophones import HOMOPHONE_RULES
 from boortho.old_tibetan import OLD_TIBETAN_RULES
 from boortho.metre import METRE_RULES
 from boortho.order import (
+    GRAMMAR,
     HOMOPHONE,
     OLD_TIBETAN,
     LOOKALIKE,
@@ -165,6 +167,21 @@ def _parallel_rules() -> list[Rule]:
     ]
 
 
+def _grammar_rules() -> list[Rule]:
+    return [
+        Rule(
+            id=rule.id,
+            replacement_type=GRAMMAR,
+            status=SUGGESTION,
+            source=rule.source,
+            target=rule.target,
+            description=rule.description,
+            note=rule.note,
+        )
+        for rule in GRAMMAR_RULES
+    ]
+
+
 def _lookalike_rules() -> list[Rule]:
     rule = LOOKALIKE_RULE
     return [
@@ -260,6 +277,8 @@ def _catalogue() -> dict[str, Rule]:
             found += _lookalike_rules()
         if spec.name == HOMOPHONE:
             found += _homophone_rules()
+        if spec.name == GRAMMAR:
+            found += _grammar_rules()
         if spec.name == PARTICLE:
             found += _particle_rules()
             found += _metre_rules()
