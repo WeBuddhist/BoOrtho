@@ -14,6 +14,7 @@ from dataclasses import dataclass
 VISARGA = "visarga"
 ABBREVIATION = "abbreviation"
 TSHEGS = "tsheg"
+PARALLEL = "parallel"
 OLD_TIBETAN = "old-tibetan"
 ARCHAIC = "archaic"
 VARIANT_SPELLING = "variant-spelling"
@@ -71,6 +72,17 @@ PASSES = (
         why_here=(
             "Before every pass that reads syllables, because a lost tsheg hides "
             "two of them; after abbreviations, which are short on purpose."
+        ),
+    ),
+    PassSpec(
+        PARALLEL,
+        "PLL",
+        has_lexicon=False,
+        default=False,
+        summary="Find a syllable that other texts write otherwise in the same passage.",
+        why_here=(
+            "After tshegs, because it reads syllables; before the passes that "
+            "change spellings, because the other texts still have the old ones."
         ),
     ),
     PassSpec(

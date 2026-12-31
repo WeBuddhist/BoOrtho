@@ -12,6 +12,7 @@ import dataclasses
 import json
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from boortho.catalogue import explain, rules
 from boortho.changelog import ChangeRecord
@@ -131,6 +132,7 @@ def _run_normalize(args: argparse.Namespace) -> int:
             disable=args.disable,
             word_lists=_word_lists(args),
             from_ocr=args.from_ocr,
+            passages=args.passages,
         )
     except (
         OSError,
@@ -198,8 +200,64 @@ def _add_normalize(subparsers: argparse._SubParsersAction) -> None:
             "instead of only suggesting it"
         ),
     )
+    parser.add_argument(
+        "--passages",
+        metavar="DIR",
+        help=(
+            "index of the texts the parallel pass compares with (see `boortho index`); "
+            "that pass needs it"
+        ),
+    )
     _add_rule_options(parser)
     parser.set_defaults(run=_run_normalize)
+
+
+def _text_files(paths: Sequence[str]) -> list[Path]:
+    """The files among `paths`, and the .txt files under the directories."""
+    files: list[Path] = []
+    for path in map(Path, paths):
+        files += sorted(path.rglob("*.txt")) if path.is_dir() else [path]
+    return files
+
+
+def _run_index(args: argparse.Namespace) -> int:
+    from boortho.passage_index import build_index
+
+    try:
+        files = _text_files(args.corpus)
+        texts = (path.read_text(encoding="utf-8") for path in files)
+        counts = build_index(texts, args.output)
+    except (OSError, ValueError, ModelUnavailable) as error:
+        print(f"boortho index: error: {error}", file=sys.stderr)
+        return 2
+    print(", ".join(f"{n:,} {what}" for what, n in counts.items()), file=sys.stderr)
+    return 0
+
+
+def _add_index(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "index",
+        help="index a corpus for the parallel pass",
+        description=(
+            "Index the passages of your own corpus, for the parallel pass: "
+            "`boortho normalize --types parallel --passages DIR`. While it runs it "
+            "needs 80 bytes of disk for each syllable of the corpus."
+        ),
+    )
+    parser.add_argument(
+        "corpus",
+        nargs="+",
+        metavar="CORPUS",
+        help="UTF-8 text files, or directories of .txt files; one file is one text",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        metavar="DIR",
+        required=True,
+        help="directory to write the index to",
+    )
+    parser.set_defaults(run=_run_index)
 
 
 def _write_text(path: str | None, text: str) -> None:
@@ -389,6 +447,7 @@ def _parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_check(subparsers)
     _add_normalize(subparsers)
+    _add_index(subparsers)
     _add_particles(subparsers)
     _add_rules(subparsers)
     _add_explain(subparsers)

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable, Mapping
 
 from boortho.homophones import SpellingModel
 from boortho.lookalikes import SyllableModel
 from boortho.normalizer import Normalizer, Paths
 from boortho.order import DEFAULT_TYPES
+from boortho.parallels import Passages
 from boortho.results import NormalizationResult
 from boortho.segment import Segmenter
 from boortho.tshegs import TshegModel
@@ -28,6 +30,7 @@ def normalize(
     tsheg_model: TshegModel | None = None,
     from_ocr: bool = False,
     syllable_model: SyllableModel | None = None,
+    passages: Passages | str | os.PathLike[str] | None = None,
 ) -> NormalizationResult:
     """Normalize a Tibetan text.
 
@@ -58,4 +61,5 @@ def normalize(
         tsheg_model=tsheg_model,
         from_ocr=from_ocr,
         syllable_model=syllable_model,
+        passages=passages,
     ).normalize(text)
